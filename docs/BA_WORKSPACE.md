@@ -34,7 +34,7 @@ cd EveSense-Workspace
 pnpm run setup
 ```
 
-Xưởng nằm trong `workshops/drawio-diagram-skills/`. Submodule là một repo Git riêng, nhưng mặc định checkout đúng commit ghim (detached HEAD); tạo nhánh tính năng trước khi chỉnh sửa. File mở nhiều folder và quy trình sync được bổ sung trên nhánh master.
+Xưởng nằm trong `workshops/drawio-diagram-skills/`. Submodule là một repo Git riêng, nhưng mặc định checkout đúng commit ghim (detached HEAD); tạo nhánh tính năng trước khi chỉnh sửa. Mở `EveSense-BA-Master.code-workspace`; xem [workshops/README.md](../workshops/README.md) cho phát triển, clone xưởng độc lập và sync snapshot. `pnpm run ba:source:check` chạy tests ở xưởng; `pnpm run ba:sync` cập nhật runtime sau khi source đã commit và sạch.
 
 Mỗi máy có `.env.local`, SDK, Chrome, draw.io và credentials riêng. Git chuyển mã nguồn/commit, không chuyển dữ liệu AVD, webhook, token, đề riêng hoặc font/cỡ nút đang lưu trong app.
 

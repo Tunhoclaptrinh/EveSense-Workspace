@@ -6,3 +6,7 @@
 	path = server
 	url = git@github.com:Tunhoclaptrinh/EveSense-Gateway.git
 	branch = main
+[submodule "workshops/drawio-diagram-skills"]
+	path = workshops/drawio-diagram-skills
+	url = git@github.com:Tunhoclaptrinh/drawio-diagram-skills.git
+	branch = main

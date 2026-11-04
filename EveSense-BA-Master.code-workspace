@@ -1,0 +1,12 @@
+{
+  "folders": [
+    { "name": "EveSense Workspace", "path": "." },
+    { "name": "BA Skill Workshop", "path": "workshops/drawio-diagram-skills" }
+  ],
+  "settings": {
+    "search.exclude": {
+      "**/.local/**": true,
+      "**/ba-output/**": true
+    }
+  }
+}

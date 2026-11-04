@@ -500,3 +500,5 @@ Workspace/Gateway remotes are now provided by the owner: git@github.com:Tunhocla
 ## BA user branch — 04/11/2026
 
 feat/ba-user ships a hash-locked published bpmn-drawio snapshot under .agents/skills/bpmn-drawio. Use pnpm run ba:verify and pnpm run ba:check; Python >=3.10 is required. feat/ba-master adds an independent skill workshop submodule. Read docs/BA_WORKSPACE.md. Keep app Core protected; skill development does not authorize app changes. Never ship .local/ba-archive, private coursework/PDFs or generated ba-output/ba-work data.
+
+BA master adds workshops/drawio-diagram-skills as an independent Git submodule and EveSense-BA-Master.code-workspace. pnpm run ba:source:check tests workshop source; pnpm run ba:sync requires a clean committed workshop, checks a packaged manifest and updates runtime/lock with rollback. setup-workspace.cjs now checks all declared submodules before checkout, including workshop edits. See workshops/README.md for standalone cloning and source-first push order; never publish the private BA-Exam archive.

@@ -25,9 +25,9 @@ Nguồn đề/yêu cầu riêng đặt ở `ba-work/<ten-tac-vu>/`; ảnh, báo 
 ```bash
 pnpm run ba:verify
 pnpm run ba:check
-pnpm run ba:doctor -- --drawio-root /path/to/drawio --output-dir ba-output/doctor
-pnpm run ba:render -- ba-work/example/model.drawio --drawio-root /path/to/drawio --output-dir ba-output/example
-pnpm run ba:package -- --output-dir ba-output/candidate
+pnpm run ba:doctor --drawio-root /path/to/drawio --output-dir ba-output/doctor
+pnpm run ba:render ba-work/example/model.drawio --drawio-root /path/to/drawio --output-dir ba-output/example
+pnpm run ba:package --output-dir ba-output/candidate
 ```
 
 Các lệnh chuyển tiếp tùy chọn tới script của skill. Xem [README skill](../.agents/skills/bpmn-drawio/README.md) cho toàn bộ tham số, Chrome/Chromium và giới hạn renderer. Renderer cần nguồn draw.io phù hợp; nguồn đã kiểm tra là commit `17b367b91dbab91804f852645788d7ffb46dcb79` của `jgraph/drawio`. Tải/cài nguồn trên máy mới là thao tác riêng có chủ đích; đường dẫn máy được truyền bằng cờ, không ghi vào repo.

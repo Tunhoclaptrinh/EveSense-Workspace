@@ -14,8 +14,10 @@ function setup(root, { skipInstall = false } = {}) {
   if (major < 22 || (major === 22 && minor < 11)) throw new Error('Cần Node.js >=22.11.');
   if (!fs.existsSync(path.join(root, '.gitmodules'))) throw new Error('Hãy clone repo workspace rồi chạy npm run setup tại thư mục gốc.');
 
-  // Check both children before changing anything; preserve existing local work.
-  for (const name of ['app', 'server']) {
+  // Check every declared child, including optional workshops, before checkout.
+  const modules = git(root, ['config', '--file', '.gitmodules', '--get-regexp', '^submodule\\..*\\.path$']);
+  for (const row of modules.split('\n')) {
+    const name = row.replace(/^\S+\s+/, '');
     const child = path.join(root, name);
     if (!fs.existsSync(path.join(child, '.git'))) continue;
     if (git(child, ['status', '--porcelain'])) throw new Error(`${name}/ có thay đổi local. Commit hoặc stash trước khi setup.`);
