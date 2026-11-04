@@ -2,7 +2,7 @@
 
 ## Tổ chức đã thực hiện
 
-- `feat/ba-user`: snapshot skill BPMN đã publish tại `.agents/skills/bpmn-drawio/`, license/NOTICE đầy đủ, commit/hashes tại `ba/skill-lock.json`. Commit nền `d0017ab`, bổ sung cú pháp pnpm ở `abb8099`.
+- `feat/ba-user`: snapshot skill BPMN đã publish tại `.agents/skills/bpmn-drawio/`, license/NOTICE đầy đủ, commit/hashes tại `ba/skill-lock.json`. Commit nền `d0017ab`, bổ sung cú pháp pnpm ở `abb8099`, bảo vệ xưởng còn trên đĩa ở `68f2371`.
 - `feat/ba-master`: kế thừa user, thêm xưởng Git submodule tại `workshops/drawio-diagram-skills/`, file mở nhiều folder, meta-skill `ba-skill-maintainer`, sync có kiểm tra và rollback. Commit triển khai `fc6c4e5`; tài liệu/meta-skill được bổ sung sau đó.
 - Skill source trong hai repo của ZIP giống hệt nhau ở **36 file / 485308 bytes**. Xưởng dùng repo đã publish `Tunhoclaptrinh/drawio-diagram-skills`, ghim `9cd44648c0aa908a79732322f2d6b2c1c71285bc`, không cần tạo remote mới.
 - `main` của EveSense Workspace giữ ở `8644639`. App/server giữ gitlinks `e883c98` và `2acd897f`; không sửa Core/Base, store hoặc native/dependencies của mobile. Không push/merge/tag/release mới trong repo skill công khai.
@@ -33,6 +33,7 @@
 - User: verify và 75 runtime checks pass, không có xưởng hay `.local`, `.env.local` chỉ lấy từ template, root/app/server sạch.
 - Master: app/server/xưởng khớp SHA ghim, source checks và `ba:sync` pass; cả bốn working tree sạch. Submodule có `.git` là file trỏ về cha theo Git thông thường.
 - Clone riêng xưởng bằng `git clone --no-hardlinks` sang folder ngoài, đặt lại origin GitHub: `.git/` là thư mục độc lập, không có objects alternates; chạy 75 tests pass mà không cần workspace app.
+- Sau khi cập nhật bản clone master tới commit mới, tạo một file xưởng chưa commit, chuyển sang user rồi quay lại master: file vẫn nguyên, user không báo untracked xưởng, setup master từ chối checkout khi xưởng còn dirty. Xóa riêng file fixture của phép thử sau đó, các repo lại sạch. Git có thể báo không xóa được directory xưởng khi đổi nhánh; đây là việc giữ lại checkout local, không phải mất dữ liệu.
 
 Thử nghiệm trên cùng máy Ubuntu ở các thư mục clone mới, với pnpm cache sẵn có; chưa chứng minh mọi OS/thiết bị hoặc tài khoản team đã được cấp quyền. Máy khác cần Python, Git/SSH và dependencies phù hợp; renderer cần Chrome/nguồn draw.io riêng. Không đưa vendor draw.io hoặc PDF chuẩn vào Git mới. Setup backend vẫn dùng `npm ci` bên trong theo package-lock hiện có; toàn bộ lệnh điều phối cho người dùng là pnpm, chưa migrate backend lockfile.
 
