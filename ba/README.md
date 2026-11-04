@@ -41,4 +41,4 @@ git switch feat/ba-master
 git submodule update --init --recursive
 ```
 
-Nếu chưa có nhánh local: `git switch --track origin/feat/ba-master`. Commit/stash công việc trước khi đổi nhánh. Đọc [hướng dẫn hai vai trò](../docs/BA_WORKSPACE.md). Khi rời nhánh master, thư mục xưởng đã checkout có thể còn trên máy; không xóa cưỡng bức hoặc coi phần còn lại là file để thêm vào nhánh user.
+Nếu chưa có nhánh local: `git switch --track origin/feat/ba-master`. Commit/stash công việc trước khi đổi nhánh. Đọc [hướng dẫn hai vai trò](../docs/BA_WORKSPACE.md). Khi rời nhánh master, thư mục xưởng đã checkout có thể còn trên máy; nhánh user ignore riêng đường dẫn đó để giữ công việc local. Không xóa cưỡng bức hoặc thêm lại xưởng vào nhánh user. Trên master, gitlink vẫn được theo dõi bình thường.

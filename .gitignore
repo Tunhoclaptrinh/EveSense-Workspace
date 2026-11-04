@@ -30,3 +30,7 @@ Thumbs.db
 /ba-work/
 __pycache__/
 *.pyc
+
+# Preserve an optional workshop left on disk when switching to the user branch.
+# BA master tracks this path explicitly as a gitlink.
+/workshops/drawio-diagram-skills/
