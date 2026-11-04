@@ -493,3 +493,5 @@ Validation messages (AppInput/AppSelect/AppDateTimeInput) and destructive list l
 ## Parent workspace onboarding — 04/11/2026
 
 The orchestration repo tracks app/ and server/ as Git submodules with independent histories. Canonical deployment assets live in server/deploy/. Follow docs/TEAM_SETUP.md at workspace root. Run npm run setup once (Corepack pnpm frozen lockfile for mobile, npm ci for server); npm run dev starts Android, Metro and Gateway. Setup refuses dirty or mismatched existing child repositories and preserves .env.local. Commit/push child revisions before updating parent gitlinks. Never publish personal secrets, app backups or chat history. Run npm run workspace:test for workspace scripts and the mobile gates for app changes.
+
+Workspace/Gateway remotes are now provided by the owner: git@github.com:Tunhoclaptrinh/EveSense-Workspace.git and git@github.com:Tunhoclaptrinh/EveSense-Gateway.git. Use SSH Git for push/fetch/clone; gh authentication is not required for these operations. Keep parent push.recurseSubmodules=check, push children first, and verify with a real remote recursive clone. Gateway ignores local .env files independently of the parent.

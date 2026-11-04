@@ -1,6 +1,8 @@
 # EveSense: repo workspace và thiết lập cho team
 
-Cập nhật 04/11/2026. Tên repo mới được chọn cho cấu hình này là `Tunhoclaptrinh/EveSense-Workspace` và `Tunhoclaptrinh/EveSense-Gateway`. Hai repo này cần được chủ tài khoản tạo trước khi team có thể clone đầy đủ. Repo mobile hiện có giữ nguyên.
+Cập nhật 04/11/2026. Hai repo đã được chủ tài khoản tạo: [EveSense-Workspace](https://github.com/Tunhoclaptrinh/EveSense-Workspace) và [EveSense-Gateway](https://github.com/Tunhoclaptrinh/EveSense-Gateway). Repo mobile [App-CrossPlatform](https://github.com/Tunhoclaptrinh/App-CrossPlatform/tree/feat/evesense) giữ nguyên lịch sử và nhánh `feat/evesense`. Git remotes dùng SSH; `.gitmodules` trỏ về đúng repo con.
+
+Git push/pull/clone dùng SSH đang hoạt động, **không cần GitHub CLI đăng nhập**. GitHub CLI chỉ cần khi muốn tạo repo hoặc quản lý repo qua API; không chạy lại lệnh tạo hai repo này. Phần tạo repo dưới đây được giữ làm tham khảo cho workspace khác.
 
 ## Chủ repo: tạo và đẩy lên GitHub lần đầu
 
@@ -38,11 +40,12 @@ Hướng dẫn launcher đã kiểm tra trên Ubuntu; macOS cần Android SDK t�
 git clone --recurse-submodules git@github.com:Tunhoclaptrinh/EveSense-Workspace.git
 cd EveSense-Workspace
 npm run setup
+git config --local push.recurseSubmodules check
 npm run dev:doctor
 npm run dev
 ```
 
-`setup` khởi tạo hai submodule đúng commit đã ghim, tạo `.env.local` với quyền riêng tư khi chưa có, chạy `corepack pnpm install --frozen-lockfile` trong app và `npm ci` trong server. Cần mạng để tải dependencies. Root không cần `npm install`. Nếu lỗi giữa chừng, sửa môi trường rồi chạy lại; không xóa dữ liệu app. `npm run setup -- --skip-install` chỉ khởi tạo submodule/cấu hình, dùng khi đã có dependencies hoặc kiểm tra clone.
+`setup` khởi tạo hai submodule đúng commit đã ghim, tạo `.env.local` với quyền riêng tư khi chưa có, chạy `corepack pnpm install --frozen-lockfile` trong app và `npm ci` trong server. Lệnh `git config` bật kiểm tra commit submodule trước mọi lần push repo cha trên máy đó. Cần mạng để tải dependencies. Root không cần `npm install`. Nếu lỗi giữa chừng, sửa môi trường rồi chạy lại; không xóa dữ liệu app. `npm run setup -- --skip-install` chỉ khởi tạo submodule/cấu hình, dùng khi đã có dependencies hoặc kiểm tra clone.
 
 Nếu repo con có thay đổi local hoặc khác commit được ghim, setup dừng trước khi checkout; commit/stash và đọc quy trình đồng bộ bên dưới. Script không tự chuyển nhánh phát triển. Nó không cài Android SDK, Docker hay CocoaPods.
 

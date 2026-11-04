@@ -1,17 +1,17 @@
 # EveSense Workspace
 
-Repo điều phối cho team, chứa hai Git submodule với lịch sử riêng:
+[Repo điều phối cho team](https://github.com/Tunhoclaptrinh/EveSense-Workspace), chứa hai Git submodule với lịch sử riêng:
 
 | Thư mục | Repo | Nhánh phát triển |
 | --- | --- | --- |
-| `app/` | [App-CrossPlatform](https://github.com/Tunhoclaptrinh/App-CrossPlatform) | `feat/evesense` |
-| `server/` | `Tunhoclaptrinh/EveSense-Gateway` | `main` |
+| `app/` | [App-CrossPlatform](https://github.com/Tunhoclaptrinh/App-CrossPlatform/tree/feat/evesense) | `feat/evesense` |
+| `server/` | [EveSense-Gateway](https://github.com/Tunhoclaptrinh/EveSense-Gateway) | `main` |
 
 Workspace ghim **commit cụ thể** của mỗi repo con. Deploy/Make chính thức nằm ở `server/deploy/`; bản `deploy/` cũ trên máy không được đưa vào Git cha.
 
 ## Team clone và chạy
 
-Sau khi chủ repo tạo hai repo private và cấp quyền cho team theo [hướng dẫn thiết lập](docs/TEAM_SETUP.md):
+Sau khi được cấp quyền truy cập cả ba repo theo [hướng dẫn thiết lập](docs/TEAM_SETUP.md):
 
 ```bash
 git clone --recurse-submodules git@github.com:Tunhoclaptrinh/EveSense-Workspace.git
@@ -44,6 +44,6 @@ Trước khi sửa repo con, chuyển khỏi detached HEAD sang nhánh của mì
 
 - [Thiết lập repo GitHub và onboarding team](docs/TEAM_SETUP.md)
 - [Hướng dẫn mobile](app/README.md), [bàn giao hiện tại](app/HANDOVER_CONTEXT.md)
-- [Gateway](server/docs/DOCKER_GATEWAY_GUIDE.md), [Make blueprints](server/deploy/make/)
+- [Gateway](server/README.md), [Make blueprints](server/deploy/make/)
 - [Quy chuẩn lập trình](app/docs/CONVENTIONS.md), [quy tắc workspace](AGENTS.md)
 - [Tham chiếu workspace lịch sử](docs/WORKSPACE_REFERENCE_LEGACY.md)
