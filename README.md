@@ -77,3 +77,6 @@ multi-model benchmark. Xem [hướng dẫn và kế hoạch](docs/BA_DIAGRAM_SKI
 `ba:diagram:packet` xử lý form/report; `ba:diagram:package` đóng gói candidate.
 Cần xưởng private được chuyển riêng; các lệnh mới chỉ ở master local, không thay
 snapshot/user branch đã phát hành. Không push master hoặc tự export candidate.
+
+Đầu ra riêng của app được tập trung tại [hồ sơ EveSense](app/docs/eveSense/ho-so-du-an/README.md):
+tài liệu, báo cáo, biểu đồ và tài nguyên xem độc lập với xưởng. Source skill vẫn ở BA-Exam.

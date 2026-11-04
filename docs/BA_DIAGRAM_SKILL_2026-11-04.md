@@ -14,6 +14,11 @@ mới. Sổ yêu cầu/form là phụ trợ để vẽ đúng. Không cần chuy
 Các liên kết trên cần xưởng local; clone user từ GitHub chưa có candidate này.
 Không đưa BA-Exam, project dossier, vendor hay PDFs vào runtime snapshot.
 
+Đầu ra riêng của **ứng dụng** đã có bản chọn lọc tại
+[app/docs/eveSense/ho-so-du-an/](../app/docs/eveSense/ho-so-du-an/README.md), xem được
+độc lập với xưởng: tài liệu, báo cáo, sáu nguồn diagram và ảnh/PDF/gallery. Đây là
+hồ sơ sản phẩm mobile, không phải phân phối source skill hoặc dữ liệu BA-Exam.
+
 ## Khả năng hiện tại
 
 | Loại | Trạng thái | Kiểm tra / giới hạn |

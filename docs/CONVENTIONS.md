@@ -531,3 +531,8 @@ package chỉ skill và synthetic fixtures. Screenshot/render phải gắn sourc
 đã mở xem ảnh; không dùng BPMN auditor như bằng chứng UML/ERD đầy đủ. Đổi loại diagram
 cần notation reference, positive/negative tests và ví dụ render thật. Tham khảo
 [hướng dẫn](BA_DIAGRAM_SKILL_2026-11-04.md). Không có thay đổi mobile Core/Base.
+
+Hồ sơ dự án app dùng `app/docs/eveSense/ho-so-du-an/` với bốn nhóm tai-lieu,
+bao-cao, bieu-do và tai-nguyen. Chuyển có chọn lọc đầu ra EveSense cùng provenance;
+không đưa môi trường xưởng, mã skill/vendor hoặc tài liệu private vào app. Gallery
+và chỉ mục trong hồ sơ phải hoạt động khi clone riêng mobile.
