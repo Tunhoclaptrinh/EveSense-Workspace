@@ -80,3 +80,8 @@ snapshot/user branch đã phát hành. Không push master hoặc tự export can
 
 Đầu ra riêng của app được tập trung tại [hồ sơ EveSense](app/docs/eveSense/ho-so-du-an/README.md):
 tài liệu, báo cáo, biểu đồ và tài nguyên xem độc lập với xưởng. Source skill vẫn ở BA-Exam.
+
+Đợt [nghiệp vụ chi tiết](app/docs/eveSense/ho-so-du-an/bieu-do/2026-11-04-chi-tiet/README.md)
+có 5 BPMN view mới, 34 probe offline và báo cáo findings, quyết định/UAT/pilot forms.
+Scripts tái tạo ở case local BA-Exam/bai-tap/evesense-business-flows; không đổi source
+skill, runtime app hoặc blueprint. Chưa UAT đích và chưa chạy multi-model benchmark.

@@ -536,3 +536,9 @@ Hồ sơ dự án app dùng `app/docs/eveSense/ho-so-du-an/` với bốn nhóm t
 bao-cao, bieu-do và tai-nguyen. Chuyển có chọn lọc đầu ra EveSense cùng provenance;
 không đưa môi trường xưởng, mã skill/vendor hoặc tài liệu private vào app. Gallery
 và chỉ mục trong hồ sơ phải hoạt động khi clone riêng mobile.
+
+Case nghiệp vụ chi tiết dùng scripts riêng của đề trong BA-Exam, hỗ trợ --workspace
+khi xưởng ở máy/vị trí khác. Export chỉ artifact dự án; audit path chuyển thành
+relative, cache/renderer/source xưởng không vào app. Chỉ diễn giải các operator
+filter được hỗ trợ với dữ liệu tổng hợp, fail khi gặp operator lạ; phát hiện gap
+không đồng nghĩa Make production đã chạy lỗi. Mock/local checks không ký thay UAT.

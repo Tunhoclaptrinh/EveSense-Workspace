@@ -530,3 +530,9 @@ central index (tai-lieu, bao-cao, bieu-do, tai-nguyen). The selected EveSense di
 handover is copied there with provenance and portable links; it works without the
 private factory. Keep reusable skill source/vendor in BA-Exam and project drafts
 clearly labeled. No runtime behavior or Core change is implied by this docs layout.
+
+The detailed EveSense case in BA-Exam/bai-tap/evesense-business-flows creates five
+new BPMN views, restricted offline filter probes, findings and review/UAT/pilot
+forms. Its app-owned outputs live under dated *2026-11-04-chi-tiet* dossier groups.
+Use --workspace for private-factory portability. Keep production/multi-model runs
+pending, preserve the original diagrams and skill versions, and keep master local.

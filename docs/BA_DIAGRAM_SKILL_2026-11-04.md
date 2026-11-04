@@ -94,3 +94,18 @@ Checkpoint xưởng local: `9b7a6f7` (skill/case/package/docs). Ba sửa dở pr
 trước trong BA-Exam được giữ ngoài commit. ZIP có 21 entries, SHA-256
 `7c68c7928fc4f071cf27a91ad1dd464e3ec5f448e5c32cc6c70e4e3397ef4fc6`.
 Không có push/tag/release hoặc thay gitlink app/server/sản phẩm trong lượt này.
+
+## Đợt tiếp theo — nghiệp vụ chi tiết
+
+[5 BPMN view mới](../app/docs/eveSense/ho-so-du-an/bieu-do/2026-11-04-chi-tiet/README.md)
+và [gallery/ảnh thật](../app/docs/eveSense/ho-so-du-an/tai-nguyen/preview-2026-11-04-chi-tiet/index.html)
+đã được thêm theo yêu cầu thực hiện phần còn thiếu. Tổng hai đợt: 8 view / 16 nguồn
+thường-màu. Nguồn lần này khóa app `baf46d6…` và server commit trong sources.json;
+không ghi đè baseline cũ. Skill helpers/phiên bản/published snapshot giữ nguyên.
+
+[Findings](../app/docs/eveSense/ho-so-du-an/bao-cao/ba-2026-11-04-chi-tiet/FINDINGS.md)
+ghi 34 probe typed-input offline, 30 trường hợp khớp contract và 4 phản ví dụ filter;
+chưa test Make runtime/Gemini prompt compliance. Có 18 dòng UAT, 12 nhóm local Jest
+evidence có mocks và 6 nhóm chờ UAT đích/thiết bị. App gates 21 suites/203 tests,
+BPMN regression 75 và 10 strict audits pass. Chưa owner approval hoặc multi-model
+run; packet author/review/run-record giữ planned/null theo các phụ thuộc đã nêu.
