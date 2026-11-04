@@ -1,5 +1,13 @@
 # Quy Chuẩn Lập Trình & Bảo Trì (Code Conventions & Maintenance Rules)
 
+## Kho minh chứng: thiết kế chưa áp dụng — 05/11/2026
+
+App dossier có form/patch review cho Local + Drive và 4 mẫu mới; chưa được phép
+sửa Core/protocol. Blueprint 06 canonical nằm ở server/deploy/make, gated opt-in,
+ghi ảnh/snapshot Drive trước khi ghi link Sheets. Kiểm tra offline/fixtures không
+được mô tả là Make runtime, ledger đã triển khai, full conversation hoặc video.
+Xem [thiết kế](../app/docs/eveSense/ho-so-du-an/tai-lieu/kho-minh-chung-2026-11-05/README.md).
+
 ## Chống mất bản nháp — 05/11/2026
 
 Guard đóng chat là state cục bộ EveSenseHome: giữ cả composer đang sửa/đang gõ,

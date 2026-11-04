@@ -5,6 +5,15 @@ description: Standard architectural patterns, unified state management, code con
 
 # React Native Universal Base App Skill
 
+### Evidence archive design — 2026-11-05
+
+Owner chose both local and Drive. App dossier holds an unapplied four-file
+Core/protocol proposal; Rule 0 approval is required before runtime changes.
+Gateway blueprint 06 uploads expense photo/request snapshot then links both in
+Sheets, with opt-in gates. Static checks are not Make deployment, full chat
+history, local archive or video support. Preserve Edge Local/no network and
+configuration-only backups. See app/docs/eveSense/ho-so-du-an/tai-lieu/kho-minh-chung-2026-11-05/README.md.
+
 ### Mobile draft guard — 2026-11-05
 
 EveSenseHome asks before discarding unsent drafts, including file-only/unfinished

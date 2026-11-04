@@ -2,6 +2,10 @@
 
 # EveSense Workspace
 
+[Thiết kế kho hội thoại/minh chứng Local + Drive và 4 mẫu mới](app/docs/eveSense/ho-so-du-an/tai-lieu/kho-minh-chung-2026-11-05/README.md):
+form/Core patch review chưa áp dụng; [blueprint 06](server/deploy/make/06_EVIDENCE_SETUP.md)
+đã qua offline checks/6 tests, chưa triển khai Make hoặc hỗ trợ video.
+
 Mobile 05/11: Chat hỏi trước khi bỏ bản nháp, giữ chữ/ảnh/tệp khi tiếp tục sửa;
 Home có frame ảnh vuông, sửa/xóa lời nhắn và xem ảnh lớn với Chụp lại/Đổi ảnh.
 [Hướng dẫn và kiểm chứng mới](app/docs/eveSense/ho-so-du-an/bao-cao/ui-bao-ve-ban-nhap-2026-11-05/README.md):
