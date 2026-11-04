@@ -5,6 +5,15 @@ description: Standard architectural patterns, unified state management, code con
 
 # React Native Universal Base App Skill
 
+### Mobile checkpoint — 2026-11-04
+
+EveSense Home's dispatch history adds local metadata search, counted status
+filters and expandable receipts using existing common components. This feature
+does not authorize store/native/common changes. Keep query, filters and paging
+in screen-local state; reading history must not replay or call Cloud. See the
+app skill/conventions and app/docs/eveSense/ho-so-du-an/bao-cao/ui-nhat-ky-2026-11-04/README.md.
+App gates: 22 suites / 210 tests pass, lint/TypeScript clean; Android verified.
+
 This skill documents the conventions, directory structure, state protocols, and development workflows for this project. Any AI assistant or developer working on this codebase must follow these guidelines.
 
 ## 0. Intact Mobile Repository & Decoupled Architecture

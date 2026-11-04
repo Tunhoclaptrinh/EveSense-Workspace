@@ -1,5 +1,13 @@
 # Quy Chuẩn Lập Trình & Bảo Trì (Code Conventions & Maintenance Rules)
 
+## Checkpoint mobile — 04/11/2026
+
+Nhật ký gửi được mở rộng cục bộ tại `app/src/screens/EveSenseHome`, chỉ đọc
+metadata; bộ lọc/từ khóa/phân trang không thêm store, mạng hoặc replay. Quy ước
+và ảnh kiểm chứng ở [báo cáo app](../app/docs/eveSense/ho-so-du-an/bao-cao/ui-nhat-ky-2026-11-04/README.md).
+Commit repo app trước, sau đó cập nhật gitlink tại workspace; checkpoint này giữ
+local theo chính sách nhánh hiện tại.
+
 ## 0. Quy Tắc Bất Khả Xâm Phạm: Không Tự Ý Sửa Đổi Code Base & Component Core (Phải Xin Phép Trước)
 
 - **TUYỆT ĐỐI KHÔNG TỰ Ý SỬA ĐỔI, XÓA BỎ HOẶC THAY ĐỔI HÀNH VI** của các Component Core (`src/components/common/`: `AppHeader`, `AppButton`, `AppScreenLayout`, `ScreenWrapper`, `AppCard`, `AppText`, `AppInput`, `AppBottomNav`, `AppSearchBar`...), các hooks nền tảng hoặc cấu trúc Base khi chưa được người dùng cho phép rõ ràng.
