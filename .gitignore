@@ -23,3 +23,10 @@ Thumbs.db
 
 # Legacy local deployment copy; canonical version is server/deploy/.
 /deploy/
+
+# Private BA archive and generated analysis/render output.
+/.local/
+/ba-output/
+/ba-work/
+__pycache__/
+*.pyc

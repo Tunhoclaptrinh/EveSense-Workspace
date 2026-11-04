@@ -35,3 +35,8 @@ Detailed specifications are available in `.agents/rules/codebase-protection.md`,
 ## Parent workspace Git (04/11/2026)
 
 Root is the orchestration repository; `app/` and `server/` are submodules with independent histories. Read `docs/TEAM_SETUP.md` before changing Git state. Commit/push child repositories first, then update parent gitlinks. Never force-push, reset a child, or run submodule update over uncommitted work. Canonical deployment assets are `server/deploy/`; root `deploy/` is an ignored legacy local mirror. Keep personal credentials, backups and chat history ignored. Run `npm run workspace:test` for workspace tooling, plus app quality gates for mobile changes.
+
+
+## BA branches
+
+Read docs/BA_WORKSPACE.md on feat/ba-user or feat/ba-master. Use pnpm for root commands. The hash-locked bpmn-drawio skill is for BPMN tasks; load its SKILL.md when applicable. Do not edit the published snapshot for feature development; work in the workshop on the master branch and sync explicitly after review. Keep private .local archives and BA inputs/results ignored. These workflows do not grant permission to change mobile Core/Base.

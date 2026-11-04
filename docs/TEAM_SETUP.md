@@ -22,7 +22,7 @@ Trong GitHub → từng repo → Settings → Collaborators/Manage access, mời
 
 Hướng dẫn launcher đã kiểm tra trên Ubuntu; macOS cần Android SDK tương ứng. Windows nên dùng môi trường phát triển React Native phù hợp; chưa xác minh launcher native Windows. iOS chỉ build trên macOS với Xcode/CocoaPods theo hướng dẫn trong `app/`.
 
-1. Cài Git, Node >=22.11 và Corepack. Khuyến nghị cùng Node 22.23.4 với máy đã kiểm tra. `npm run setup` gọi `corepack pnpm` để lấy đúng phiên bản từ `app/package.json`; không dùng `npm install` trong mobile hoặc sửa lockfile để né lỗi cài đặt. Nếu Node không kèm Corepack, cài Corepack trước.
+1. Cài Git, Node >=22.11 và Corepack. Khuyến nghị cùng Node 22.23.4 với máy đã kiểm tra. `pnpm run setup` gọi `corepack pnpm` để lấy đúng phiên bản từ `app/package.json`; không dùng `npm install` trong mobile hoặc sửa lockfile để né lỗi cài đặt. Nếu Node không kèm Corepack, cài Corepack trước.
 2. Cấu hình tên/email Git của riêng mình và SSH key GitHub, chấp nhận lời mời truy cập repo. Kiểm tra `ssh -T git@github.com`. SSH key hoặc passphrase không được commit. Lần đầu gặp host mới, đối chiếu fingerprint với tài liệu GitHub chính thức.
 3. Cài JDK 17, Android Studio/SDK theo cấu hình `app/android/`; đặt `JAVA_HOME`, `ANDROID_HOME` và đưa `platform-tools`, `emulator` vào PATH. Tạo AVD hoặc nối điện thoại bật USB debugging. Các đường dẫn SDK thuộc máy cá nhân, không commit `android/local.properties`.
 4. Clone và bootstrap:
@@ -30,13 +30,13 @@ Hướng dẫn launcher đã kiểm tra trên Ubuntu; macOS cần Android SDK t�
 ```bash
 git clone --recurse-submodules git@github.com:Tunhoclaptrinh/EveSense-Workspace.git
 cd EveSense-Workspace
-npm run setup
+pnpm run setup
 git config --local push.recurseSubmodules check
-npm run dev:doctor
-npm run dev
+pnpm run dev:doctor
+pnpm run dev
 ```
 
-`setup` khởi tạo hai submodule đúng commit đã ghim, tạo `.env.local` với quyền riêng tư khi chưa có, chạy `corepack pnpm install --frozen-lockfile` trong app và `npm ci` trong server. Lệnh `git config` bật kiểm tra commit submodule trước mọi lần push repo cha trên máy đó. Cần mạng để tải dependencies. Root không cần `npm install`. Nếu lỗi giữa chừng, sửa môi trường rồi chạy lại; không xóa dữ liệu app. `npm run setup -- --skip-install` chỉ khởi tạo submodule/cấu hình, dùng khi đã có dependencies hoặc kiểm tra clone.
+`setup` khởi tạo hai submodule đúng commit đã ghim, tạo `.env.local` với quyền riêng tư khi chưa có, chạy `corepack pnpm install --frozen-lockfile` trong app và `npm ci` trong server. Lệnh `git config` bật kiểm tra commit submodule trước mọi lần push repo cha trên máy đó. Cần mạng để tải dependencies. Root không cần `npm install`. Nếu lỗi giữa chừng, sửa môi trường rồi chạy lại; không xóa dữ liệu app. `pnpm run setup -- --skip-install` chỉ khởi tạo submodule/cấu hình, dùng khi đã có dependencies hoặc kiểm tra clone.
 
 Nếu repo con có thay đổi local hoặc khác commit được ghim, setup dừng trước khi checkout; commit/stash và đọc quy trình đồng bộ bên dưới. Script không tự chuyển nhánh phát triển. Nó không cài Android SDK, Docker hay CocoaPods.
 
@@ -48,12 +48,12 @@ Không chép cấu hình cá nhân của chủ repo sang máy team. Mỗi ngư�
 
 | Lệnh tại workspace | Thành phần |
 | --- | --- |
-| `npm run dev` | Android + Metro + Gateway Node |
-| `npm run dev:app` | Android + Metro |
-| `npm run dev:server` | Gateway Node |
-| `npm run dev:metro` | Metro |
-| `npm run dev:docker` | Android + Metro + Gateway Docker + n8n |
-| `npm run dev:services` | Gateway Docker + n8n |
+| `pnpm run dev` | Android + Metro + Gateway Node |
+| `pnpm run dev:app` | Android + Metro |
+| `pnpm run dev:server` | Gateway Node |
+| `pnpm run dev:metro` | Metro |
+| `pnpm run dev:docker` | Android + Metro + Gateway Docker + n8n |
+| `pnpm run dev:services` | Gateway Docker + n8n |
 
 Docker chỉ cần cho hai chế độ Docker. `dev:doctor` cũng kiểm tra Docker, nên có thể báo thiếu Docker dù bạn chỉ chạy app. Chi tiết ports, localhost và dừng: [LOCAL_DEVELOPMENT.md](LOCAL_DEVELOPMENT.md). Make/Gemini và dịch vụ ngoài cần cấu hình riêng trong `server/deploy/`; khởi động local không tự kích hoạt các workflow đó.
 
@@ -76,7 +76,7 @@ Nếu local chưa có nhánh, dùng `git -C app switch --track origin/feat/evese
 git pull --ff-only
 git submodule sync --recursive
 git submodule update --init --recursive
-npm run setup
+pnpm run setup
 ```
 
 `submodule update` có thể đưa repo con về detached HEAD. Giữ commit cá nhân trên nhánh trước khi chạy. Không dùng `--force`, `reset --hard` hoặc `submodule update --remote` như cách đồng bộ thường ngày: workspace phải dùng đúng commit được review. Sau khi sync, chuyển lại nhánh thích hợp nếu tiếp tục phát triển.
@@ -94,9 +94,9 @@ Nếu repo con chưa có thay đổi thì không cần commit nó. `git add app`
 ## Kiểm định
 
 ```bash
-npm run workspace:test
+pnpm run workspace:test
 cd app
-npm run lint
+pnpm run lint
 npx tsc --noEmit
 npm test -- --runInBand
 ```
@@ -108,7 +108,7 @@ Sau lần push đầu, kiểm tra từ thư mục mới để phát hiện thi�
 ```bash
 git clone --recurse-submodules git@github.com:Tunhoclaptrinh/EveSense-Workspace.git EveSense-team-check
 cd EveSense-team-check
-npm run setup
+pnpm run setup
 git submodule status --recursive
 ```
 

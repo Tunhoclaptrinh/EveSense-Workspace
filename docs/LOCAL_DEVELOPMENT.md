@@ -7,7 +7,7 @@ Cập nhật 03/11/2026. Các lệnh này là tiện ích riêng của **workspa
 Mở terminal ở `/đường/dẫn/tới/EveSense-Workspace` rồi chạy:
 
 ```bash
-npm run dev
+pnpm run dev
 ```
 
 Lệnh này mở **Gateway Node/NestJS ở cổng 4000**, chờ health check đúng EveSense, dùng Android đang online hoặc mở AVD đầu tiên, rồi chạy **Metro 8081 + build/cài/mở app Android**. Giữ terminal này mở trong khi phát triển. JS/TS của app dùng Fast Refresh; Gateway chạy chế độ watch.
@@ -24,15 +24,15 @@ AVD được phát hiện trên máy khi kiểm tra: `Small_Phone_20_9`. Launche
 
 | Lệnh tại workspace | Thành phần được mở |
 | --- | --- |
-| `npm run dev` hoặc `npm run dev:all` | Android + Metro + Gateway Node, không cần Docker |
-| `npm run dev:app` | Android + Metro; phù hợp Edge Offline hoặc gọi Make trực tiếp |
-| `npm run dev:server` | Gateway Node/NestJS có watch, Admin Dashboard và Swagger |
-| `npm run dev:metro` | Chỉ Metro; không build app, không mở máy ảo |
-| `npm run dev:docker` | Android + Metro + Gateway Docker + n8n |
-| `npm run dev:services` | Chỉ Gateway Docker + n8n |
-| `npm run dev:doctor` | Kiểm tra Java, dependencies, ADB, AVD, Docker và Compose |
-| `npm run dev:services:stop` | Dừng stack Docker mang project name `evesense-local`, giữ volumes |
-| `npm run dev:test` | Kiểm thử launcher workspace |
+| `pnpm run dev` hoặc `pnpm run dev:all` | Android + Metro + Gateway Node, không cần Docker |
+| `pnpm run dev:app` | Android + Metro; phù hợp Edge Offline hoặc gọi Make trực tiếp |
+| `pnpm run dev:server` | Gateway Node/NestJS có watch, Admin Dashboard và Swagger |
+| `pnpm run dev:metro` | Chỉ Metro; không build app, không mở máy ảo |
+| `pnpm run dev:docker` | Android + Metro + Gateway Docker + n8n |
+| `pnpm run dev:services` | Chỉ Gateway Docker + n8n |
+| `pnpm run dev:doctor` | Kiểm tra Java, dependencies, ADB, AVD, Docker và Compose |
+| `pnpm run dev:services:stop` | Dừng stack Docker mang project name `evesense-local`, giữ volumes |
+| `pnpm run dev:test` | Kiểm thử launcher workspace |
 
 **“Tất cả” ở chế độ Docker** là stack có trong repo: mobile, Metro, Gateway và n8n. Make.com, Gemini, Google Sheets/Calendar/Drive và Slack là dịch vụ bên ngoài; launcher không tạo tài khoản, tự bật scenario hay gửi dữ liệu đến đó.
 
@@ -40,7 +40,7 @@ AVD được phát hiện trên máy khi kiểm tra: `Small_Phone_20_9`. Launche
 
 Cần Node >= 22.11, JDK 17, Android SDK phù hợp với project và một AVD hoặc điện thoại bật USB debugging. Không phải cài lại các công cụ này mỗi lần chạy.
 
-Nếu đã có `app/node_modules` và `server/node_modules`, bỏ qua bước cài dependencies. Nếu clone mới, ưu tiên `npm run setup` tại workspace root (xem [onboarding team](TEAM_SETUP.md)). Hoặc cài riêng theo lockfiles:
+Nếu đã có `app/node_modules` và `server/node_modules`, bỏ qua bước cài dependencies. Nếu clone mới, ưu tiên `pnpm run setup` tại workspace root (xem [onboarding team](TEAM_SETUP.md)). Hoặc cài riêng theo lockfiles:
 
 ```bash
 cd app && corepack pnpm install --frozen-lockfile
@@ -54,7 +54,7 @@ Hai lệnh trên chạy từ workspace trong hai lượt riêng. Có thể thay 
 
 Muốn dùng `dev:docker`/`dev:services`, Docker daemon phải chạy và tài khoản hiện tại có quyền sử dụng Docker; lần đầu có thể cần tải image và build Gateway. `dev:app`, `dev:server` và `dev:metro` không cần Docker. `dev:doctor` kiểm tra tất cả nên vẫn báo Docker chưa đạt nếu bạn chỉ phát triển app; không đồng nghĩa app không chạy được.
 
-Trên macOS, các lệnh cũ `npm run app:ios` hoặc `cd app && npm run ios` vẫn dùng được sau khi chuẩn bị Xcode/CocoaPods. Launcher “chạy tất” hiện dành cho Android, không tự chạy iOS trên Ubuntu.
+Trên macOS, các lệnh cũ `pnpm run app:ios` hoặc `cd app && pnpm run ios` vẫn dùng được sau khi chuẩn bị Xcode/CocoaPods. Launcher “chạy tất” hiện dành cho Android, không tự chạy iOS trên Ubuntu.
 
 ## Cấu hình riêng của máy
 
@@ -72,13 +72,13 @@ Biến môi trường đang có ưu tiên hơn `.env.local`; cờ dòng lệnh �
 Một vài biến thể vẫn là một lệnh:
 
 ```bash
-npm run dev -- --avd Small_Phone_20_9
-npm run dev:app -- --no-emulator
-npm run dev -- --gateway-port 4100 --port 8082
-npm run dev:docker -- --n8n-port 5680
+pnpm run dev -- --avd Small_Phone_20_9
+pnpm run dev:app -- --no-emulator
+pnpm run dev -- --gateway-port 4100 --port 8082
+pnpm run dev:docker -- --n8n-port 5680
 ```
 
-`--avd` chỉ chọn máy ảo khi chưa có Android online. `--no-emulator` yêu cầu thiết bị đang online, không tự mở AVD. Khi nhiều thiết bị cùng online, dùng `npm run dev:app -- --device <tên-thiết-bị>` theo React Native CLI. Các cờ Android còn lại như `--mode`, `--extra-params`, `--port` được chuyển tiếp cho launcher gốc.
+`--avd` chỉ chọn máy ảo khi chưa có Android online. `--no-emulator` yêu cầu thiết bị đang online, không tự mở AVD. Khi nhiều thiết bị cùng online, dùng `pnpm run dev:app -- --device <tên-thiết-bị>` theo React Native CLI. Các cờ Android còn lại như `--mode`, `--extra-params`, `--port` được chuyển tiếp cho launcher gốc.
 
 ## Địa chỉ local và cấu hình trong app
 
@@ -108,7 +108,7 @@ n8n lần đầu cần tạo tài khoản, import workflow và bật workflow th
 - Android launcher gốc tự dọn Metro/CLI do nó sở hữu. Gateway/Metro/container/emulator đã chạy trước phiên được dùng lại và không bị dừng bởi Ctrl+C của phiên mới.
 - Dịch vụ đã có sẵn có thể ghi log tại terminal cũ. Không chiếm hoặc giết tiến trình khác khi cổng bị dùng sai project.
 - Chế độ Docker dùng project `evesense-local`. Các container mang tên cố định từ Compose cũ có thể xung đột nếu bạn đang chạy stack ở project khác; kiểm tra `docker ps` và chọn một cách chạy, không dùng hai stack Gateway cùng cổng.
-- Ctrl+C không xóa Docker volume, app đã cài hoặc dữ liệu người dùng. Muốn dừng stack local từ terminal khác dùng `npm run dev:services:stop`; lệnh này dừng cả stack local đã chọn, không xóa volume.
+- Ctrl+C không xóa Docker volume, app đã cài hoặc dữ liệu người dùng. Muốn dừng stack local từ terminal khác dùng `pnpm run dev:services:stop`; lệnh này dừng cả stack local đã chọn, không xóa volume.
 
 ## Xử lý nhanh
 
@@ -128,4 +128,4 @@ n8n lần đầu cần tạo tài khoản, import workflow và bật workflow th
 - Kiểm tra cú pháp launcher và 10 test hành vi (cổng/arguments, tái sử dụng dịch vụ, chặn cổng sai, chờ health, thoát lỗi, dọn tiến trình sở hữu, giữ container cũ).
 - Hai file Docker Compose parse hợp lệ; sửa build context từ `../server` sai sang `..`, trỏ đúng repo `server`.
 - App: lint 0 lỗi/cảnh báo, TypeScript 0 lỗi, Jest 15/15 suites — 134/134 tests PASS. Gateway build và test PASS; đã xác nhận `dist/public/index.html` được copy.
-- **Cập nhật lượt rà UI tiếp theo:** `npm run dev:app` đã build/cài/mở app thành công trên emulator-5554, tái sử dụng Metro 8081 đúng workspace. Đã rà giao diện bằng ảnh thực tế. Gateway/Docker chưa được xác minh runtime ở lượt này; lỗi sandbox/token trước đó là lịch sử và không còn áp dụng cho lần mở app đã thành công.
+- **Cập nhật lượt rà UI tiếp theo:** `pnpm run dev:app` đã build/cài/mở app thành công trên emulator-5554, tái sử dụng Metro 8081 đúng workspace. Đã rà giao diện bằng ảnh thực tế. Gateway/Docker chưa được xác minh runtime ở lượt này; lỗi sandbox/token trước đó là lịch sử và không còn áp dụng cho lần mở app đã thành công.

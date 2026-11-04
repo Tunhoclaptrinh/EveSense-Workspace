@@ -16,21 +16,21 @@ Sau khi được cấp quyền truy cập cả ba repo theo [hướng dẫn thi�
 ```bash
 git clone --recurse-submodules git@github.com:Tunhoclaptrinh/EveSense-Workspace.git
 cd EveSense-Workspace
-npm run setup
-npm run dev
+pnpm run setup
+pnpm run dev
 ```
 
 Cần Git, Node >=22.11, Corepack, JDK 17, Android SDK và AVD/thiết bị Android. `setup` dùng phiên bản pnpm trong `app/package.json`, cài theo hai lockfiles và chỉ tạo `.env.local` khi chưa có. Mỗi thành viên tự xác thực GitHub và tự cấu hình Android SDK; xem chi tiết trong hướng dẫn team.
 
 | Lệnh | Chức năng |
 | --- | --- |
-| `npm run dev` | Android + Metro + Gateway Node |
-| `npm run dev:app` | Android + Metro |
-| `npm run dev:server` | Gateway Node |
-| `npm run dev:docker` | Android + Metro + Gateway Docker + n8n |
-| `npm run dev:services` | Gateway Docker + n8n |
-| `npm run dev:doctor` | Kiểm tra môi trường |
-| `npm run workspace:test` | Kiểm thử launcher và bootstrap |
+| `pnpm run dev` | Android + Metro + Gateway Node |
+| `pnpm run dev:app` | Android + Metro |
+| `pnpm run dev:server` | Gateway Node |
+| `pnpm run dev:docker` | Android + Metro + Gateway Docker + n8n |
+| `pnpm run dev:services` | Gateway Docker + n8n |
+| `pnpm run dev:doctor` | Kiểm tra môi trường |
+| `pnpm run workspace:test` | Kiểm thử launcher và bootstrap |
 
 Chi tiết chạy đơn/chạy tất, ports và Ctrl+C: [LOCAL_DEVELOPMENT.md](docs/LOCAL_DEVELOPMENT.md). Launcher không tự cấu hình Make/Gemini, không phục hồi dữ liệu app từ Git và không tự xóa dữ liệu máy ảo.
 
@@ -47,3 +47,7 @@ Trước khi sửa repo con, chuyển khỏi detached HEAD sang nhánh của mì
 - [Gateway](server/README.md), [Make blueprints](server/deploy/make/)
 - [Quy chuẩn lập trình](app/docs/CONVENTIONS.md), [quy tắc workspace](AGENTS.md)
 - [Tham chiếu workspace lịch sử](docs/WORKSPACE_REFERENCE_LEGACY.md)
+
+## BA skill branches
+
+Nhánh `feat/ba-user` kèm skill BPMN đã phát hành; `feat/ba-master` thêm xưởng Git độc lập, dùng để phát triển và tạo skill mới. Dùng `pnpm run ba:verify`, `pnpm run ba:check`; xem [hướng dẫn BA](ba/README.md) và [kiến trúc nhiều thiết bị](docs/BA_WORKSPACE.md). App/server không thay đổi.
