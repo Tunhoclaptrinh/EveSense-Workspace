@@ -30,3 +30,6 @@ Thumbs.db
 /ba-work/
 __pycache__/
 *.pyc
+
+# Optional workshop checkout may remain after switching from BA master.
+/workshops/drawio-diagram-skills/
