@@ -36,7 +36,7 @@ pnpm run dev:doctor
 pnpm run dev
 ```
 
-`setup` khởi tạo mọi submodule được khai báo đúng commit đã ghim (app/server và repo sản phẩm skill trên nhánh BA master), tạo `.env.local` với quyền riêng tư khi chưa có, chạy `corepack pnpm install --frozen-lockfile` trong app và `npm ci` trong server. Lệnh `git config` bật kiểm tra commit submodule trước mọi lần push repo cha trên máy đó. Cần mạng để tải dependencies. Root không cần `npm install`. Nếu lỗi giữa chừng, sửa môi trường rồi chạy lại; không xóa dữ liệu app. `pnpm run setup -- --skip-install` chỉ khởi tạo submodule/cấu hình, dùng khi đã có dependencies hoặc kiểm tra clone.
+`setup` khởi tạo mọi submodule được khai báo đúng commit đã ghim (app/server và repo sản phẩm skill trên nhánh BA master), tạo `.env.local` với quyền riêng tư khi chưa có, chạy `corepack pnpm install --frozen-lockfile` trong app và `npm ci` trong server. Lệnh `git config` bật kiểm tra commit submodule trước mọi lần push repo cha trên máy đó. Cần mạng để tải dependencies. Root không cần `npm install`. Nếu lỗi giữa chừng, sửa môi trường rồi chạy lại; không xóa dữ liệu app. `pnpm run setup --skip-install` chỉ khởi tạo submodule/cấu hình, dùng khi đã có dependencies hoặc kiểm tra clone.
 
 Nếu bất kỳ repo con nào, kể cả repo sản phẩm skill, có thay đổi local hoặc khác commit được ghim, setup dừng trước khi checkout; commit/stash và đọc quy trình đồng bộ bên dưới. Script không tự chuyển nhánh phát triển. Nó không cài Android SDK, Docker hay CocoaPods.
 

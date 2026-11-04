@@ -34,3 +34,5 @@ Lần sửa này không đổi mã skill/renderer; render smoke của bản skil
 ## Máy khác
 
 Clone repo tổng nhận adapter/docs/product submodule, **không nhận BA-Exam local**. Cần chuyển full folder/ZIP private riêng, gồm cả vendor bị ignore và trạng thái chưa commit nếu cần, hoặc dùng --factory/BA_FACTORY_ROOT trỏ tới factory có sẵn. Root setup không tải nguồn draw.io hay chuyển dữ liệu xưởng. Xem workshops/README.md.
+
+Đã kiểm tra lại trên bản clone GitHub không có factory: setup --skip-install, snapshot verify và product checks pass; lệnh ba:source:check báo rõ Full local BA-Exam factory not found, không tự dùng nhầm repo sản phẩm hoặc tạo/tải xưởng. Cả root và product Git sạch. Tài liệu nhánh user cũng được sửa để phân biệt đúng xưởng local và sản phẩm.
