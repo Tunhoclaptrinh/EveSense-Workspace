@@ -2,9 +2,12 @@
 
 # EveSense Workspace
 
-[Thiết kế kho hội thoại/minh chứng Local + Drive và 4 mẫu mới](app/docs/eveSense/ho-so-du-an/tai-lieu/kho-minh-chung-2026-11-05/README.md):
-form/Core patch review chưa áp dụng; [blueprint 06](server/deploy/make/06_EVIDENCE_SETUP.md)
-đã qua offline checks/6 tests, chưa triển khai Make hoặc hỗ trợ video.
+[Kho hội thoại/minh chứng Local + Drive và 4 mẫu mới](app/docs/eveSense/ho-so-du-an/tai-lieu/kho-minh-chung-2026-11-05/IMPLEMENTATION_STATUS.md):
+mobile có lưu bền private files, gallery ảnh/TXT/hội thoại và metadata index v2;
+archive mặc định OFF. Lint/tsc sạch, **24 suites / 255 tests**, workspace **17/17**.
+[Blueprint 06](server/deploy/make/06_EVIDENCE_SETUP.md) có opt-in messages + ảnh/Sheets,
+8 tests offline; [guide policy khác](server/deploy/make/07_ARCHIVE_POLICY_GUIDE.md).
+Chưa import/chạy Google thật, chưa tự đồng bộ lại hoặc hỗ trợ video.
 
 Mobile 05/11: Chat hỏi trước khi bỏ bản nháp, giữ chữ/ảnh/tệp khi tiếp tục sửa;
 Home có frame ảnh vuông, sửa/xóa lời nhắn và xem ảnh lớn với Chụp lại/Đổi ảnh.

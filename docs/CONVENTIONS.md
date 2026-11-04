@@ -1,12 +1,16 @@
 # Quy Chuẩn Lập Trình & Bảo Trì (Code Conventions & Maintenance Rules)
 
-## Kho minh chứng: thiết kế chưa áp dụng — 05/11/2026
+## Kho minh chứng Local + Drive — 05/11/2026
 
-App dossier có form/patch review cho Local + Drive và 4 mẫu mới; chưa được phép
-sửa Core/protocol. Blueprint 06 canonical nằm ở server/deploy/make, gated opt-in,
-ghi ảnh/snapshot Drive trước khi ghi link Sheets. Kiểm tra offline/fixtures không
-được mô tả là Make runtime, ledger đã triển khai, full conversation hoặc video.
-Xem [thiết kế](../app/docs/eveSense/ho-so-du-an/tai-lieu/kho-minh-chung-2026-11-05/README.md).
+Mobile triển khai 4 preset opt-in, private files và metadata index Zustand v2 theo
+đúng 4 file Core/protocol được duyệt. Không sửa common/navigation/native/dependencies.
+Không thêm storage listeners hoặc đưa raw media/hội thoại vào store/config backup.
+Lưu local trước Cloud; receipt phải khớp event/policy và đủ file IDs. Edge và thao tác
+Chỉ lưu hồ sơ trên máy không gọi Cloud; không tự replay khi timeout/mất receipt.
+Blueprint 06 canonical ở server/deploy/make hỗ trợ hóa đơn một ảnh, snapshot lời nhắn
+opt-in và Sheets links. Ba policy khác có guide, chưa có scenario đã triển khai.
+Không gọi static checks là Make/OCR/Google UAT. Video và preview PDF/audio tách sau.
+Xem [kiểm chứng app](../app/docs/eveSense/ho-so-du-an/tai-lieu/kho-minh-chung-2026-11-05/IMPLEMENTATION_STATUS.md).
 
 ## Chống mất bản nháp — 05/11/2026
 

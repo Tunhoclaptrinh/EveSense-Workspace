@@ -5,14 +5,22 @@ description: Standard architectural patterns, unified state management, code con
 
 # React Native Universal Base App Skill
 
-### Evidence archive design — 2026-11-05
+### Evidence archive implementation — 2026-11-05
 
-Owner chose both local and Drive. App dossier holds an unapplied four-file
-Core/protocol proposal; Rule 0 approval is required before runtime changes.
-Gateway blueprint 06 uploads expense photo/request snapshot then links both in
-Sheets, with opt-in gates. Static checks are not Make deployment, full chat
-history, local archive or video support. Preserve Edge Local/no network and
-configuration-only backups. See app/docs/eveSense/ho-so-du-an/tai-lieu/kho-minh-chung-2026-11-05/README.md.
+Owner approved exactly types/evesense.ts, constants/evesenseTemplates.ts,
+utils/evesense.ts and hooks/useAppStore.ts. Four new presets stay opt-in/OFF.
+Persist v2 migrates v0/v1 and keeps only a bounded metadata index; immutable
+private files hold messages/media, with SHA-256, quota and transactional rollback.
+Local commit precedes Cloud. Never replay attempted events after timeout; require
+correlated event/policy and every requested Drive file ID before cloud_saved.
+Edge/local save avoids Cloud, legacy queue and history; Drive-only retains metadata
+without raw local messages/media. Backup remains configuration-only. Preserve
+common/navigation/native/dependencies and existing capture/draft guards.
+Gallery previews images/TXT and real captured messages/replies; PDF/audio are raw
+storage only, video is deferred. Blueprint 06 is a manual expense setup sample;
+other policies need configured workflows. Gates: 24 suites / 255 tests, lint and
+TypeScript clean. See app dossier kho-minh-chung-2026-11-05/IMPLEMENTATION_STATUS.md
+(use docs/eveSense/ho-so-du-an in app; prefix app/ in workspace).
 
 ### Mobile draft guard — 2026-11-05
 
