@@ -505,3 +505,5 @@ Remote workspace: `git@github.com:Tunhoclaptrinh/EveSense-Workspace.git`; remote
 Dùng pnpm tại workspace root (pnpm run setup, pnpm run dev; không dùng pnpm setup vì trùng lệnh tích hợp của pnpm). feat/ba-user chứa snapshot .agents/skills/bpmn-drawio theo ba/skill-lock.json; xác minh bằng pnpm run ba:verify. feat/ba-master bổ sung xưởng Git riêng, không sửa trực tiếp snapshot để phát triển. Runtime skill giữ license/NOTICE. .local/, ba-work/ và ba-output/ chứa dữ liệu local bị ignore. Tham khảo docs/BA_WORKSPACE.md; không đưa BA-Exam/PDF/bài nộp lên Git team.
 
 BA master: xưởng workshops/drawio-diagram-skills là submodule được ghim; tạo nhánh source trước khi sửa. pnpm run ba:sync chỉ đọc xưởng đã commit/sạch và bảo vệ runtime/lock bằng kiểm tra hashes + rollback. Setup phải kiểm tra mọi submodule khai báo trong .gitmodules, gồm xưởng, trước checkout. Không merge cả nhánh master vào user; chuyển riêng snapshot/lock đã review.
+
+Master có meta-skill ba-skill-maintainer cho nhiệm vụ phát triển skill; tác vụ vẽ/rà quy trình dùng bpmn-drawio. Metadata/README không thay thế tests hoặc xác nhận nghiệp vụ.

@@ -53,3 +53,5 @@ Trước khi sửa repo con, chuyển khỏi detached HEAD sang nhánh của mì
 Nhánh `feat/ba-user` kèm skill BPMN đã phát hành; `feat/ba-master` thêm xưởng Git độc lập, dùng để phát triển và tạo skill mới. Dùng `pnpm run ba:verify`, `pnpm run ba:check`; xem [hướng dẫn BA](ba/README.md) và [kiến trúc nhiều thiết bị](docs/BA_WORKSPACE.md). App/server không thay đổi.
 
 Nhánh hiện tại `feat/ba-master`: mở `EveSense-BA-Master.code-workspace` để làm việc với app và [xưởng skill độc lập](workshops/README.md). Dùng `pnpm run ba:source:check` và `pnpm run ba:sync` sau khi commit source đã review. Clone xưởng riêng từ GitHub vẫn dùng được ở dự án khác.
+
+Master còn có [ba-skill-maintainer](.agents/skills/ba-skill-maintainer/SKILL.md), hướng dẫn agent phát triển/đóng gói/đồng bộ skill thay vì sửa bản runtime. Kết quả clone và kiểm thử: [BA_WORKSPACE_VERIFICATION_2026-11-04.md](docs/BA_WORKSPACE_VERIFICATION_2026-11-04.md).

@@ -56,3 +56,5 @@ Lệnh này không tự đổi con trỏ submodule của workspace. Nếu dùng 
 ## Kho gốc trong ZIP
 
 `.local/ba-archive/BA-Exam/` là bản sao local giữ nguyên repo gốc và các chỉnh sửa chưa commit. Có thể mở riêng folder đó khi cần tư liệu cũ. Không có archive trên clone team; không push repo đó công khai hoặc biến nó thành dependency chung. ZIP trong Downloads được giữ nguyên. Những thay đổi nghiệp vụ/skill mới được đưa vào xưởng sạch bằng review từng phần, không chép toàn bộ đề/PDF/bài nộp.
+
+Agent trên nhánh master có thể dùng [ba-skill-maintainer](../.agents/skills/ba-skill-maintainer/SKILL.md) cho công việc phát triển skill. Khi clone xưởng ra ngoài, CONTRIBUTING.md và RELEASING.md trong repo nguồn là tài liệu độc lập để thực hiện cùng quy trình.
