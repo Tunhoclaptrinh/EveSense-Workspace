@@ -507,3 +507,5 @@ Dùng pnpm tại workspace root (pnpm run setup, pnpm run dev; không dùng pnpm
 BA master: xưởng workshops/drawio-diagram-skills là submodule được ghim; tạo nhánh source trước khi sửa. pnpm run ba:sync chỉ đọc xưởng đã commit/sạch và bảo vệ runtime/lock bằng kiểm tra hashes + rollback. Setup phải kiểm tra mọi submodule khai báo trong .gitmodules, gồm xưởng, trước checkout. Không merge cả nhánh master vào user; chuyển riêng snapshot/lock đã review.
 
 Master có meta-skill ba-skill-maintainer cho nhiệm vụ phát triển skill; tác vụ vẽ/rà quy trình dùng bpmn-drawio. Metadata/README không thay thế tests hoặc xác nhận nghiệp vụ.
+
+BA Master hỗ trợ push source đã kiểm thử trực tiếp main của repo skill khi được người dùng cho phép chia sẻ trong tác vụ và quyền GitHub cho phép. Không suy ra quyền từ tên nhánh/role, không bắt buộc PR nếu repo không yêu cầu. Push source trước, cập nhật snapshot/lock/gitlink rồi push repo cha; tag/release là thao tác riêng.

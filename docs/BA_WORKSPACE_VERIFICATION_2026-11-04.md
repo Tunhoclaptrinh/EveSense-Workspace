@@ -38,3 +38,7 @@
 Thử nghiệm trên cùng máy Ubuntu ở các thư mục clone mới, với pnpm cache sẵn có; chưa chứng minh mọi OS/thiết bị hoặc tài khoản team đã được cấp quyền. Máy khác cần Python, Git/SSH và dependencies phù hợp; renderer cần Chrome/nguồn draw.io riêng. Không đưa vendor draw.io hoặc PDF chuẩn vào Git mới. Setup backend vẫn dùng `npm ci` bên trong theo package-lock hiện có; toàn bộ lệnh điều phối cho người dùng là pnpm, chưa migrate backend lockfile.
 
 Bằng chứng render/doctor/smoke nằm trong `ba-output/` bị ignore. Giữ cảnh báo dependency server đã ghi trong báo cáo Git workspace trước đó; tác vụ này không nâng dependencies. Cách dùng: [BA_WORKSPACE.md](BA_WORKSPACE.md), [workshops/README.md](../workshops/README.md), [ba/README.md](../ba/README.md).
+
+## Luồng chủ repo/BA Master push trực tiếp
+
+Đã bổ sung luồng push source đã review/kiểm thử trực tiếp lên main của repo skill khi người dùng cho phép chia sẻ và quyền GitHub/branch protection cho phép. Kiểm tra git push --dry-run origin main từ xưởng trả Everything up-to-date, xác nhận đường SSH push đang hoạt động; dry-run khi không có commit mới không chứng minh khả năng vượt mọi branch protection. Đây là thay đổi hướng dẫn ở workspace, source public skill giữ nguyên commit 9cd4464. Meta-skill hợp lệ, snapshot verify pass; app lint/TypeScript và 21 suites/203 tests pass lại. Không tạo tag/GitHub Release.

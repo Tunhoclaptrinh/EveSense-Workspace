@@ -55,3 +55,5 @@ Nhánh `feat/ba-user` kèm skill BPMN đã phát hành; `feat/ba-master` thêm x
 Nhánh hiện tại `feat/ba-master`: mở `EveSense-BA-Master.code-workspace` để làm việc với app và [xưởng skill độc lập](workshops/README.md). Dùng `pnpm run ba:source:check` và `pnpm run ba:sync` sau khi commit source đã review. Clone xưởng riêng từ GitHub vẫn dùng được ở dự án khác.
 
 Master còn có [ba-skill-maintainer](.agents/skills/ba-skill-maintainer/SKILL.md), hướng dẫn agent phát triển/đóng gói/đồng bộ skill thay vì sửa bản runtime. Kết quả clone và kiểm thử: [BA_WORKSPACE_VERIFICATION_2026-11-04.md](docs/BA_WORKSPACE_VERIFICATION_2026-11-04.md).
+
+BA Master/chủ repo có thể [push trực tiếp source skill lên main](workshops/README.md#ba-master-push-trực-tiếp-repo-skill-đã-publish) khi quyền GitHub cho phép; sau đó sync và push workspace để cập nhật bản được ghim.

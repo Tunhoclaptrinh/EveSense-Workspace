@@ -34,7 +34,7 @@ cd EveSense-Workspace
 pnpm run setup
 ```
 
-Xưởng nằm trong `workshops/drawio-diagram-skills/`. Submodule là một repo Git riêng, nhưng mặc định checkout đúng commit ghim (detached HEAD); tạo nhánh tính năng trước khi chỉnh sửa. Mở `EveSense-BA-Master.code-workspace`; xem [workshops/README.md](../workshops/README.md) cho phát triển, clone xưởng độc lập và sync snapshot. `pnpm run ba:source:check` chạy tests ở xưởng; `pnpm run ba:sync` cập nhật runtime sau khi source đã commit và sạch.
+Xưởng nằm trong `workshops/drawio-diagram-skills/`. Submodule là một repo Git riêng, nhưng mặc định checkout đúng commit ghim (detached HEAD); chọn nhánh trước khi chỉnh sửa (nhánh tính năng hoặc `main` theo luồng BA Master/chủ repo). Mở `EveSense-BA-Master.code-workspace`; xem [workshops/README.md](../workshops/README.md) cho phát triển, clone xưởng độc lập và sync snapshot. `pnpm run ba:source:check` chạy tests ở xưởng; `pnpm run ba:sync` cập nhật runtime sau khi source đã commit và sạch.
 
 Mỗi máy có `.env.local`, SDK, Chrome, draw.io và credentials riêng. Git chuyển mã nguồn/commit, không chuyển dữ liệu AVD, webhook, token, đề riêng hoặc font/cỡ nút đang lưu trong app.
 
@@ -43,3 +43,7 @@ Mỗi máy có `.env.local`, SDK, Chrome, draw.io và credentials riêng. Git ch
 Master có thêm cấu hình xưởng; không merge toàn bộ nhánh master vào user. Sau khi review skill, đồng bộ snapshot trên master, rồi cập nhật riêng thư mục `.agents/skills/<skill>/` và `ba/skill-lock.json` trên user bằng PR/commit. Nhánh user tiếp tục không cần clone xưởng.
 
 Tài liệu và nguồn phát hành skill được giữ giấy phép Apache-2.0/NOTICE. Chỉ publish thay đổi source sau review và quyền push thích hợp; không tạo tag/release tự động trong setup. Cách dùng pnpm và Git submodules của app/server vẫn theo [TEAM_SETUP.md](TEAM_SETUP.md).
+
+## BA Master có thể push source trực tiếp
+
+BA Master/chủ repo có thể push source đã review/kiểm thử trực tiếp lên `main` của `Tunhoclaptrinh/drawio-diagram-skills` khi quyền GitHub và branch protection cho phép. `feat/ba-master` là nhánh của repo EveSense Workspace; `main` được push ở đây là nhánh của repo skill, hai repo khác nhau. Push source trước, sync snapshot/lock và con trỏ xưởng, rồi push workspace. Không tự cập nhật nhánh user hoặc tạo tag/release. Xem [quy trình đầy đủ](../workshops/README.md#ba-master-push-trực-tiếp-repo-skill-đã-publish).
