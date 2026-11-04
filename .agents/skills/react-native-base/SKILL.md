@@ -12,7 +12,11 @@ filters and expandable receipts using existing common components. This feature
 does not authorize store/native/common changes. Keep query, filters and paging
 in screen-local state; reading history must not replay or call Cloud. See the
 app skill/conventions and app/docs/eveSense/ho-so-du-an/bao-cao/ui-nhat-ky-2026-11-04/README.md.
-App gates: 22 suites / 210 tests pass, lint/TypeScript clean; Android verified.
+The friendly UI pass labels capture actions, presents short activity statuses and
+keeps technical receipts expandable. Mic press-out is not a completed press.
+Copilot owns its Modal status-bar/keyboard fix locally; do not change shared
+ScreenWrapper/native. Evidence: app/docs/eveSense/ho-so-du-an/bao-cao/ui-than-thien-2026-11-04/README.md.
+App gates: 22 suites / 212 tests pass, lint/TypeScript clean; Android verified.
 
 This skill documents the conventions, directory structure, state protocols, and development workflows for this project. Any AI assistant or developer working on this codebase must follow these guidelines.
 

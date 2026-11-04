@@ -4,7 +4,10 @@
 
 Nhật ký gửi được mở rộng cục bộ tại `app/src/screens/EveSenseHome`, chỉ đọc
 metadata; bộ lọc/từ khóa/phân trang không thêm store, mạng hoặc replay. Quy ước
-và ảnh kiểm chứng ở [báo cáo app](../app/docs/eveSense/ho-so-du-an/bao-cao/ui-nhat-ky-2026-11-04/README.md).
+và ảnh kiểm chứng ở [báo cáo UI app](../app/docs/eveSense/ho-so-du-an/bao-cao/ui-than-thien-2026-11-04/README.md).
+Các nút Home có nhãn; mic chỉ chạy ở completed press, hoạt động có nhãn ngắn
+và chi tiết đầy đủ. Xử lý keyboard/status bar của Copilot chỉ áp dụng trong modal
+tính năng, không đổi Base/native.
 Commit repo app trước, sau đó cập nhật gitlink tại workspace; checkpoint này giữ
 local theo chính sách nhánh hiện tại.
 
