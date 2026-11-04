@@ -1,4 +1,4 @@
-"""Refresh a runtime snapshot from a clean, committed skill workshop."""
+"""Refresh a runtime snapshot from the clean, committed published-skill repo."""
 import argparse
 import hashlib
 import json
@@ -24,15 +24,15 @@ def sync(root, source, name='bpmn-drawio'):
     lock = verify(root)  # Refuse to overwrite unrecorded runtime edits.
     source = source.resolve()
     if not (source / '.git').exists():
-        raise ValueError('Workshop must be an independent Git repository/submodule')
+        raise ValueError('Published skill source must be an independent Git repository/submodule')
     if git(source, 'status', '--porcelain'):
-        raise ValueError('Workshop has local changes; review and commit them before sync')
+        raise ValueError('Published skill source has local changes; review and commit them before sync')
     commit = git(source, 'rev-parse', 'HEAD')
     remote = git(source, 'remote', 'get-url', 'origin')
     url = urlsplit(remote)
     if not re.fullmatch(r'git@[A-Za-z0-9.-]+:[A-Za-z0-9_./-]+', remote):
         if url.scheme != 'https' or not url.hostname or url.username or url.password or url.query or url.fragment:
-            raise ValueError('Workshop origin must be an SSH Git URL or HTTPS URL without credentials; local machine paths cannot be recorded')
+            raise ValueError('Published skill origin must be an SSH Git URL or HTTPS URL without credentials; local machine paths cannot be recorded')
     skill = source / 'skills' / name
     version = (skill / 'VERSION').read_text(encoding='utf-8').strip()
     subprocess.run([sys.executable, '-B', str(skill / 'scripts/run_checks.py')], cwd=source, check=True, stdout=subprocess.DEVNULL)
@@ -48,7 +48,7 @@ def sync(root, source, name='bpmn-drawio'):
             manifest = json.loads(package.read(f'{name}/MANIFEST.json'))
             hashes = manifest['files']
             if manifest['name'] != name or manifest['version'] != version:
-                raise ValueError('Candidate identity differs from workshop')
+                raise ValueError('Candidate identity differs from published source')
             if set(package.namelist()) != set(hashes) | {f'{name}/MANIFEST.json'}:
                 raise ValueError('Candidate contains undeclared files')
             files = {}

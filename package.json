@@ -36,8 +36,13 @@
     "ba:render": "python3 -B scripts/ba_skills.py render",
     "ba:audit": "python3 -B scripts/ba_skills.py audit",
     "ba:test": "python3 -B -m unittest discover -s scripts/tests -p 'test_ba*.py'",
-    "ba:source:check": "python3 -B workshops/drawio-diagram-skills/skills/bpmn-drawio/scripts/run_checks.py",
-    "ba:sync": "python3 -B scripts/sync_ba_skill.py"
+    "ba:source:check": "python3 -B scripts/ba_factory.py check",
+    "ba:sync": "python3 -B scripts/sync_ba_skill.py",
+    "ba:factory:check": "python3 -B scripts/ba_factory.py check",
+    "ba:factory:package": "python3 -B scripts/ba_factory.py package",
+    "ba:factory:doctor": "python3 -B scripts/ba_factory.py doctor",
+    "ba:export": "python3 -B scripts/ba_factory.py export",
+    "ba:published:check": "python3 -B workshops/drawio-diagram-skills/skills/bpmn-drawio/scripts/run_checks.py"
   },
   "engines": {
     "node": ">=22.11.0"

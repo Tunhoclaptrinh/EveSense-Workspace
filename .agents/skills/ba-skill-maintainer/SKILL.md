@@ -1,34 +1,34 @@
 ---
 name: ba-skill-maintainer
-description: Develop, extend, validate and package BA/drawio skills in the independent skill workshop on EveSense Workspace's BA master branch. Use for creating or improving skills and their checks, packaging or runtime synchronization. Ordinary BPMN modeling uses bpmn-drawio instead.
+description: Develop, validate, package and export BA/drawio skills from the full local BA-Exam factory, then update the separate published skill repository and EveSense runtime snapshot. Use for skill authoring and release-workflow tasks. Ordinary BPMN modeling uses bpmn-drawio.
 ---
 
-# Maintain BA skills
+# Develop skills in the actual BA-Exam factory
 
-The runtime copy under `.agents/skills/bpmn-drawio/` is hash-locked. Develop source in `workshops/drawio-diagram-skills/`, an independent Git submodule. Read `workshops/README.md`, the source repository's `CONTRIBUTING.md`, and the target skill before edits. For an external workshop, use its own CONTRIBUTING and pass its path explicitly when syncing.
+Locate the **full local factory** at `workshops/BA-Exam/`, or the user's external `--factory PATH` / `BA_FACTORY_ROOT`. Read its `AGENTS.md`, README and `phat-hanh/README.md` first. It contains its own Git history, `vendor/drawio/`, reference PDFs/docs, assignments, `by-gpt/by-claude/by-gemini` answer areas, tests/fixtures and release tooling. These are part of the authoring environment, not merely optional archives.
 
-## Establish scope
+`workshops/drawio-diagram-skills/` is the **published-product repository** and Git submodule. It is not a substitute for BA-Exam. `.agents/skills/bpmn-drawio/` is the hash-locked runtime copy of that product. Keep these three roles distinct.
 
-Identify the actual requested capability and examples. Preserve supported behavior, user edits, licenses and source attribution. Do not invent support for another notation merely by creating an empty skill folder. Resolve routine choices; clarify when missing requirements materially change the skill's behavior.
+The user currently keeps BA-Exam local with no remote. Preserve its Git and unfinished work; never push its history, assignments, PDFs or vendor into the parent/public repository. The original ZIP and `.local/ba-archive/BA-Exam/` are backups. On a new device the GitHub clone lacks BA-Exam; ask for or use the user's separately transferred full factory rather than claiming the product clone contains it. Preserve vendor Git/upstream and the pinned draw.io source; no silent fetch or upgrade.
 
-Inspect Git status and branch in the workshop. A submodule often starts detached: choose a branch before authoring. Contributors may use feature branches; the BA Master/repository owner may use main for reviewed direct publishing when the current task authorizes sharing and GitHub permissions/branch protection allow it. Do not require a PR solely because this is a submodule. Keep unrelated local work. The private `.local/ba-archive/BA-Exam/` is optional research material on the original machine, not a dependency, source of public fixtures or an implicit authorization to publish coursework.
+## Author in the factory
 
-## Create or revise
+Identify the requested capability and actual use cases. Preserve supported behavior, licenses and user changes. Develop `BA-Exam/skills/<name>/`, not the runtime snapshot. Follow the factory's assignment/agent-output conventions and preserve independent evidence. Use focused SKILL.md frontmatter/name/description, references for conditional detail, scripts for reusable deterministic work and synthetic fixtures for public tests.
 
-Use `skills/<lowercase-hyphenated-name>/SKILL.md` as the entrypoint, with a precise `name` and `description` in YAML frontmatter. Keep the entrypoint focused on decisions that matter. Put conditional detail in linked references, reusable deterministic operations in scripts, and output templates in assets only when needed.
+Adding a skill requires working behavior and appropriate checks; an empty folder does not establish UML/ERD support. For notation/checker changes use authoritative standards and valid/invalid cases. Do not alter correct business logic to satisfy a checker. Distinguish automated findings, unsupported cases, manual review and business approval.
 
-For a new distributable skill, follow the repository's CONTRIBUTING contract for VERSION, license/NOTICE, coverage, scripts and tests. Copy no private inputs, copyrighted PDFs, vendor clones, machine paths or old submission identifiers. Keep examples synthetic or already approved for publication. Extend the repository index and CI only for functionality actually implemented.
+Inspect Git status before edits/commits. Unrelated private assignment changes may remain in BA-Exam and must not be swept into a commit. The local factory does not need an origin remote to run its tools.
 
-For a notation/checker change, use the relevant authoritative standard and add both a valid case that passes and an invalid case that fails. Do not change correct business logic merely to satisfy a checker. Separate automatic findings, unsupported cases, manual review and business approval.
+## Validate and export products
 
-## Validate source and candidate
+From workspace root, `pnpm run ba:source:check` (or `ba:factory:check`) runs factory source tests. `pnpm run ba:factory:doctor` uses its vendor checkout; `ba:factory:package` writes the original `phat-hanh/<skill>/<version>/` candidate. Run the source smoke helper from the extracted ZIP and render/inspect affected visuals with the factory's draw.io source when relevant. Report checks actually run and skipped rendering.
 
-For existing BPMN source, `pnpm run ba:source:check` runs its source tests. For another skill, run that skill's documented checks from the workshop. Test added scripts by observable behavior. Package using the source skill's package helper, smoke-test the extracted ZIP from a neutral folder, and render/inspect affected visual examples when the change concerns rendering or notation. Read the source RELEASING instructions when preparing a release. Report the checks actually run and disclose skipped rendering.
+`pnpm run ba:export` calls the factory's original `dong_bo_repo_cong_khai.py` with the actual product path and `--khong-vi-du`. The source exporter checks current tests, the archived candidate against a new package, and the explicit allowlist before copying only skill output/dist. It does not copy the factory or rewrite existing published examples. Private/example export is not implied by skill export; review requested example changes separately using the original exporter options.
 
-## Update the workspace runtime
+Review diffs in the published repo. Commit/push only the reviewed product within the user's sharing authorization. BA Master/owner may push tested product directly to its main when GitHub permissions/branch protection allow it; contributors may use feature branches. Do not require a PR solely because the product repo is a submodule. Follow RELEASING.md for versions; tags/GitHub Releases are separate requested actions, not side effects of local checks/export.
 
-Review source changes and commit them within the user's authorized scope before `pnpm run ba:sync` (or `pnpm run ba:sync --skill <name> --source <external-workshop>`). Sync requires a clean committed source, runs its checks/package helper, verifies candidate hashes, refuses runtime edits and rolls back runtime if writing the lock fails. Run `pnpm run ba:verify` and the runtime checks afterward. Review both snapshot and `ba/skill-lock.json` diffs.
+## Update EveSense's pinned product
 
-If sharing is authorized, push the selected source branch first (main for the BA Master direct-push workflow, or the contributor feature branch), then update the parent's workshop gitlink, snapshot and lock; push the parent with submodule checking. Follow the direct-push sequence in workshops/README.md when using main. Respect existing authorization without repeatedly asking for approval; do not infer publishing authority merely from a role label or successful local sync. For an external source, align the workshop submodule to the same commit before sharing. Tags/GitHub Releases are separate from source pushes and require the requested release scope. Private evidence stays local.
+After the published product is clean and committed, run `pnpm run ba:sync`, `pnpm run ba:verify` and runtime checks. Sync reads the published repo and records its public commit/hashes; it refuses runtime edits and rolls back on lock-write failure. It must not require the private factory to acquire a remote or upload private evidence.
 
-Transfer only reviewed runtime snapshot/lock changes to `feat/ba-user`; keep workshop-only tooling on `feat/ba-master`. Mobile Core protection still applies: skill development does not authorize changing app components, store, native code or dependencies.
+Push reviewed product commits first, then commit/push the parent's product gitlink, snapshot and lock with submodule checking. Transfer only reviewed runtime changes to feat/ba-user. Keep factory-only commands on feat/ba-master. Mobile Core protection remains in force.

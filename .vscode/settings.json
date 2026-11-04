@@ -1,0 +1,14 @@
+{
+  "git.scanRepositories": [
+    "app",
+    "server",
+    "workshops/BA-Exam",
+    "workshops/drawio-diagram-skills"
+  ],
+  "git.detectSubmodules": true,
+  "files.watcherExclude": {
+    "**/.local/**": true,
+    "**/workshops/BA-Exam/vendor/drawio/**": true,
+    "**/ba-output/**": true
+  }
+}

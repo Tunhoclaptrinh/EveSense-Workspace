@@ -40,3 +40,8 @@ Root is the orchestration repository; `app/` and `server/` are submodules with i
 ## BA branches
 
 Read docs/BA_WORKSPACE.md on feat/ba-user or feat/ba-master. Use pnpm for root commands. The hash-locked bpmn-drawio skill is for BPMN tasks; load its SKILL.md when applicable. Do not edit the published snapshot for feature development; work in the workshop on the master branch and sync explicitly after review. Keep private .local archives and BA inputs/results ignored. These workflows do not grant permission to change mobile Core/Base.
+
+
+## Full BA factory versus published product
+
+BA-Exam at workshops/BA-Exam is the actual full local factory; read its AGENTS.md before work. It is ignored, has no remote, and must not be pushed. workshops/drawio-diagram-skills is the published-product submodule. Use ba:source:check / ba:factory:package in the factory, ba:export to export only allowed products, and ba:sync from committed published output. GitHub clones do not include the private local factory.

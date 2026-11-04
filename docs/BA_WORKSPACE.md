@@ -1,19 +1,16 @@
-# BA user và BA master: kiến trúc dùng trên nhiều thiết bị
+# BA user và BA master: đúng xưởng, đúng sản phẩm
 
-Hai nhánh đều thuộc `EveSense-Workspace`, giữ app/server và lịch sử độc lập hiện có. `main` là nền chưa tích hợp BA; không merge tính năng BA vào đó trong tác vụ này.
+Nhánh `main` của EveSense giữ nền hiện có. Hai nhánh BA dùng app/server cùng gitlinks; không sửa Core mobile.
 
-| Nhánh | Người dùng | Nội dung |
+| Thành phần | Vai trò | Chia sẻ hiện tại |
 | --- | --- | --- |
-| `feat/ba-user` | BA dùng skill để làm nghiệp vụ | Snapshot `.agents/skills/bpmn-drawio/`, hashes/commit nguồn, lệnh `pnpm run ba:*` |
-| `feat/ba-master` | Người phát triển và tạo skill | Mọi thứ của user + submodule `workshops/drawio-diagram-skills/`, kiểm thử/đóng gói/đồng bộ và file mở nhiều folder |
+| `workshops/BA-Exam/` | Xưởng gốc đầy đủ, có Git local, vendor draw.io, tài liệu, bài tập, tests và các folder agent | Local, không remote, không push |
+| `workshops/drawio-diagram-skills/` | Repo sản phẩm skill công khai đã đóng gói/lọc | Git submodule tới GitHub |
+| `.agents/skills/bpmn-drawio/` | Snapshot sản phẩm để dùng trong app workspace | Commit trong repo cha, có lock/hashes |
 
-## Nguồn chung, hai mục đích
+Trước đây đã gọi nhầm repo sản phẩm là xưởng. BA-Exam mới là nơi phát triển đầy đủ; việc 36 file skill giống nhau không có nghĩa hai workspace tương đương. BA Master còn cần nguồn draw.io, tài liệu tham khảo, các đề/bài làm theo agent, công cụ phat-hanh và bằng chứng kiểm thử trong BA-Exam.
 
-Runtime snapshot được đưa trực tiếp vào repo tổng để agent dùng đúng phiên bản ngay sau clone. Nó độc lập với xưởng và được kiểm tra bằng `ba/skill-lock.json`. Master dùng repo GitHub `Tunhoclaptrinh/drawio-diagram-skills` làm submodule cho xưởng; repo đó đã có source, tests, scripts đóng gói, CONTRIBUTING và RELEASING. Skill trong xưởng `BA-Exam` ở ZIP đã được đối chiếu: 36 file giống hệt bản công khai đang dùng. Vì vậy không cần nhân đôi source vào một repo mới hoặc đưa toàn bộ bài tập/PDF vào repo team.
-
-`BA-Exam` gốc được giữ nguyên Git và thay đổi chưa commit tại `.local/ba-archive/BA-Exam/` trên máy chủ workspace. Đây là tư liệu local, không phải dependency Git của team; không được tự động push hoặc đồng bộ vào repo công khai. ZIP gốc trong Downloads không bị sửa.
-
-## Máy BA sử dụng
+## Nhánh BA user
 
 ```bash
 git clone --branch feat/ba-user --recurse-submodules git@github.com:Tunhoclaptrinh/EveSense-Workspace.git
@@ -21,12 +18,11 @@ cd EveSense-Workspace
 pnpm run setup
 pnpm run ba:verify
 pnpm run ba:check
-pnpm run dev
 ```
 
-Nếu chỉ làm sơ đồ, không cần chạy `setup`/`dev` hay cài SDK Android; clone và Python >=3.10 là đủ cho unit checks. Rendering vẫn cần Chrome/Chromium và nguồn draw.io riêng, xem [ba/README.md](../ba/README.md).
+Nhánh này dùng snapshot, không có xưởng. Nếu chỉ dùng sơ đồ thì clone và Python >=3.10 đủ cho unit checks; renderer cần Chrome/nguồn draw.io riêng. Setup/dev của app vẫn cần Node/Corepack/pnpm và SDK/JDK phù hợp.
 
-## Máy BA master
+## Nhánh BA master
 
 ```bash
 git clone --branch feat/ba-master --recurse-submodules git@github.com:Tunhoclaptrinh/EveSense-Workspace.git
@@ -34,16 +30,21 @@ cd EveSense-Workspace
 pnpm run setup
 ```
 
-Xưởng nằm trong `workshops/drawio-diagram-skills/`. Submodule là một repo Git riêng, nhưng mặc định checkout đúng commit ghim (detached HEAD); chọn nhánh trước khi chỉnh sửa (nhánh tính năng hoặc `main` theo luồng BA Master/chủ repo). Mở `EveSense-BA-Master.code-workspace`; xem [workshops/README.md](../workshops/README.md) cho phát triển, clone xưởng độc lập và sync snapshot. `pnpm run ba:source:check` chạy tests ở xưởng; `pnpm run ba:sync` cập nhật runtime sau khi source đã commit và sạch.
+Clone nhận app/server, repo sản phẩm và công cụ điều phối. Theo lựa chọn của chủ repo, **xưởng BA-Exam chỉ giữ local**, nên phải chuyển riêng toàn bộ folder/ZIP private sang máy khác để có đầy đủ tài liệu, vendor và dữ liệu thực hành. Không hứa clone repo tổng là có đủ xưởng private.
 
-Mỗi máy có `.env.local`, SDK, Chrome, draw.io và credentials riêng. Git chuyển mã nguồn/commit, không chuyển dữ liệu AVD, webhook, token, đề riêng hoặc font/cỡ nút đang lưu trong app.
+Trên máy hiện tại xưởng đã được đưa ra `workshops/BA-Exam/`, giữ nguyên Git và thay đổi chưa commit; bản sao `.local/ba-archive/BA-Exam/` và ZIP gốc được giữ nguyên. `.vscode/settings.json` scan các repo ngay trong workspace đang mở. File `EveSense-BA-Master.code-workspace` là lựa chọn mở riêng các folder xưởng/sản phẩm.
 
-## Giữ nhánh user gọn
+## Luồng source tới sản phẩm
 
-Master có thêm cấu hình xưởng; không merge toàn bộ nhánh master vào user. Sau khi review skill, đồng bộ snapshot trên master, rồi cập nhật riêng thư mục `.agents/skills/<skill>/` và `ba/skill-lock.json` trên user bằng PR/commit. Nhánh user tiếp tục không cần clone xưởng.
+```text
+BA-Exam/skills/<skill> + bài/test/tài liệu + vendor draw.io
+  → factory checks, package, smoke/render
+  → ba:export (allowlist, chỉ sản phẩm)
+  → drawio-diagram-skills (review, commit, push public main)
+  → ba:sync (snapshot + public commit/hashes)
+  → EveSense feat/ba-master, rồi cập nhật snapshot riêng cho feat/ba-user
+```
 
-Tài liệu và nguồn phát hành skill được giữ giấy phép Apache-2.0/NOTICE. Chỉ publish thay đổi source sau review và quyền push thích hợp; không tạo tag/release tự động trong setup. Cách dùng pnpm và Git submodules của app/server vẫn theo [TEAM_SETUP.md](TEAM_SETUP.md).
+BA Master/chủ repo có thể push sản phẩm đã review/kiểm thử trực tiếp lên main của repo sản phẩm khi quyền GitHub cho phép. Các lệnh cụ thể và cách chuyển đúng xưởng sang máy khác: [hướng dẫn trên nhánh master](https://github.com/Tunhoclaptrinh/EveSense-Workspace/blob/feat/ba-master/workshops/README.md).
 
-## BA Master có thể push source trực tiếp
-
-BA Master/chủ repo có thể push source đã review/kiểm thử trực tiếp lên `main` của `Tunhoclaptrinh/drawio-diagram-skills` khi quyền GitHub và branch protection cho phép. `feat/ba-master` là nhánh của repo EveSense Workspace; `main` được push ở đây là nhánh của repo skill, hai repo khác nhau. Push source trước, sync snapshot/lock và con trỏ xưởng, rồi push workspace. Không tự cập nhật nhánh user hoặc tạo tag/release. Xem [quy trình đầy đủ](../workshops/README.md#ba-master-push-trực-tiếp-repo-skill-đã-publish).
+Xưởng local không phải submodule nên không có chữ S. Repo sản phẩm có chữ S. Không tự push BA-Exam, đề/PDF, tài liệu riêng hoặc vendor lên repo cha/public. Không tạo tag/release từ setup. Credentials, dữ liệu AVD và tùy chỉnh giao diện app vẫn thuộc từng máy.

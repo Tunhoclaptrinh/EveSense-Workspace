@@ -509,3 +509,8 @@ BA master: xưởng workshops/drawio-diagram-skills là submodule được ghim;
 Master có meta-skill ba-skill-maintainer cho nhiệm vụ phát triển skill; tác vụ vẽ/rà quy trình dùng bpmn-drawio. Metadata/README không thay thế tests hoặc xác nhận nghiệp vụ.
 
 BA Master hỗ trợ push source đã kiểm thử trực tiếp main của repo skill khi được người dùng cho phép chia sẻ trong tác vụ và quyền GitHub cho phép. Không suy ra quyền từ tên nhánh/role, không bắt buộc PR nếu repo không yêu cầu. Push source trước, cập nhật snapshot/lock/gitlink rồi push repo cha; tag/release là thao tác riêng.
+
+
+## Sửa mô hình xưởng BA — 04/11/2026
+
+Các ghi chú trước đây gọi workshops/drawio-diagram-skills là xưởng được thay bằng: workshops/BA-Exam mới là xưởng local gốc đầy đủ, có .git và vendor/tài liệu/bài tập/agent fixtures; không có remote, không push. workshops/drawio-diagram-skills là submodule sản phẩm public. ba:source:check đọc BA-Exam; ba:factory:package đóng gói; ba:export gọi exporter gốc với --repo rõ ràng và --khong-vi-du; ba:sync chỉ đọc sản phẩm đã commit để lưu public SHA/hashes. Không yêu cầu xưởng local có origin. Trước khi làm việc trong xưởng phải đọc AGENTS.md của BA-Exam; giữ dữ liệu riêng và ba file sửa dở.

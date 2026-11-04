@@ -506,3 +506,8 @@ BA master adds workshops/drawio-diagram-skills as an independent Git submodule a
 On BA master, ba-skill-maintainer routes skill-development work; bpmn-drawio handles ordinary BPMN modeling. Cross-machine clone/setup and standalone workshop clone were verified; results are in docs/BA_WORKSPACE_VERIFICATION_2026-11-04.md.
 
 BA Master/owner may push reviewed/tested skill source directly to the skill repository main when sharing is authorized and GitHub permits it; see workshops/README.md. Push the source first, then sync snapshot/lock/gitlink and push the workspace. Workspace branch names do not grant GitHub permissions, and source push does not imply tag/release creation.
+
+
+## Correct full BA factory integration — 04/11/2026
+
+Earlier notes naming the public-product submodule as the full workshop are superseded. The actual full factory is workshops/BA-Exam: local independent Git without remote, including draw.io vendor, private reference docs/PDFs, assignments and agent work areas. It is ignored and is never pushed. The submodule workshops/drawio-diagram-skills is only the published product. ba:source:check now runs the local factory; ba:factory:package and ba:export use its original release tools, exporting only allowed skill products. ba:sync still pins the clean committed public product. Read factory AGENTS.md and workshops/README.md; preserve its original unfinished work. GitHub clones need a separate private factory transfer.

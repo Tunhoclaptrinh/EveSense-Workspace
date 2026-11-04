@@ -1,7 +1,8 @@
 {
   "folders": [
     { "name": "EveSense Workspace", "path": "." },
-    { "name": "BA Skill Workshop", "path": "workshops/drawio-diagram-skills" }
+    { "name": "BA-Exam — xưởng local", "path": "workshops/BA-Exam" },
+    { "name": "Published Skills — sản phẩm", "path": "workshops/drawio-diagram-skills" }
   ],
   "settings": {
     "search.exclude": {

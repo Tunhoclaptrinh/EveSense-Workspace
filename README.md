@@ -50,10 +50,12 @@ Trước khi sửa repo con, chuyển khỏi detached HEAD sang nhánh của mì
 
 ## BA skill branches
 
-Nhánh `feat/ba-user` kèm skill BPMN đã phát hành; `feat/ba-master` thêm xưởng Git độc lập, dùng để phát triển và tạo skill mới. Dùng `pnpm run ba:verify`, `pnpm run ba:check`; xem [hướng dẫn BA](ba/README.md) và [kiến trúc nhiều thiết bị](docs/BA_WORKSPACE.md). App/server không thay đổi.
+`feat/ba-user` dùng snapshot skill đã publish. `feat/ba-master` điều phối xưởng thật **BA-Exam** và repo sản phẩm riêng:
 
-Nhánh hiện tại `feat/ba-master`: mở `EveSense-BA-Master.code-workspace` để làm việc với app và [xưởng skill độc lập](workshops/README.md). Dùng `pnpm run ba:source:check` và `pnpm run ba:sync` sau khi commit source đã review. Clone xưởng riêng từ GitHub vẫn dùng được ở dự án khác.
+- `workshops/BA-Exam/`: đầy đủ Git local, vendor draw.io, tài liệu, bài tập, tests và khu vực agent. Giữ local, không remote/push.
+- `workshops/drawio-diagram-skills/`: submodule **sản phẩm phát hành**, không thay thế xưởng.
+- `.agents/skills/bpmn-drawio/`: bản sản phẩm được ghim cho người dùng; `ba-skill-maintainer` hướng dẫn phát triển trong BA-Exam.
 
-Master còn có [ba-skill-maintainer](.agents/skills/ba-skill-maintainer/SKILL.md), hướng dẫn agent phát triển/đóng gói/đồng bộ skill thay vì sửa bản runtime. Kết quả clone và kiểm thử: [BA_WORKSPACE_VERIFICATION_2026-11-04.md](docs/BA_WORKSPACE_VERIFICATION_2026-11-04.md).
+`pnpm run ba:source:check` kiểm tra xưởng; `pnpm run ba:factory:package` đóng gói; `pnpm run ba:export` xuất chỉ skill sang sản phẩm; review/commit/push sản phẩm trước khi `pnpm run ba:sync`. BA Master có quyền có thể push trực tiếp main của repo sản phẩm.
 
-BA Master/chủ repo có thể [push trực tiếp source skill lên main](workshops/README.md#ba-master-push-trực-tiếp-repo-skill-đã-publish) khi quyền GitHub cho phép; sau đó sync và push workspace để cập nhật bản được ghim.
+Giữ workspace hiện tại: VS Code scan các repo qua `.vscode/settings.json`. Có thể mở `EveSense-BA-Master.code-workspace` để hiển thị folder riêng. **Clone GitHub không mang theo xưởng local BA-Exam**; chuyển folder private riêng khi dùng máy khác. Xem [kiến trúc hiện hành](docs/BA_WORKSPACE.md) và [hướng dẫn xưởng/sản phẩm](workshops/README.md).

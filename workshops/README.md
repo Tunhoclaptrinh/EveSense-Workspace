@@ -1,100 +1,107 @@
-# Xưởng BA skill có thể dùng độc lập
+# Xưởng BA-Exam và sản phẩm skill
 
-`drawio-diagram-skills/` là Git submodule của repo đã publish. Folder này có source `skills/`, tests, công cụ đóng gói, ví dụ công khai và hướng dẫn góp ý/phát hành. Nó không phụ thuộc app/server hay đường dẫn máy hiện tại.
+**BA-Exam mới là xưởng đầy đủ.** Repo `drawio-diagram-skills` là sản phẩm phát hành. Trước đây đã gọi nhầm repo sản phẩm là xưởng; cấu trúc hiện hành được sửa như sau:
 
-## Mở trong workspace
-
-Mở `EveSense-BA-Master.code-workspace` từ VS Code/Cursor. File chỉ dùng đường dẫn tương đối; folder EveSense và folder xưởng có mục Git riêng. Hoặc mở riêng `workshops/drawio-diagram-skills/` bằng Open Folder.
-
-## Làm việc trong xưởng
-
-Submodule mặc định là detached HEAD. Chọn nhánh trước khi sửa: BA Master/chủ repo có thể làm trực tiếp trên `main` theo luồng bên dưới; người đóng góp có thể tạo nhánh tính năng:
-
-```bash
-git -C workshops/drawio-diagram-skills switch -c feat/my-skill-change
-pnpm run ba:source:check
+```text
+workshops/
+├── BA-Exam/                      # Xưởng local có .git/, chưa có remote
+│   ├── skills/                   # Phát triển/chỉnh sửa skill tại đây
+│   ├── vendor/drawio/            # Nguồn draw.io và Git upstream riêng
+│   ├── tai-lieu/                 # Chuẩn PDF, hướng dẫn, báo cáo tham khảo
+│   ├── bai-tap/                  # Đề, bài làm, khu vực từng agent
+│   │   └── .../bai-lam/by-gpt|by-claude|by-gemini/
+│   ├── ra-soat-bpmn/             # Kiểm thử, fixture, bằng chứng
+│   ├── bo-vi-du-bpmn/            # Bộ ví dụ dùng trong xưởng
+│   └── phat-hanh/               # Gói ứng viên và bộ xuất sản phẩm
+└── drawio-diagram-skills/         # Repo sản phẩm public, submodule chữ S
+    ├── skills/                   # Skill đã đóng gói/xuất qua allowlist
+    ├── docs/, examples/          # Tài liệu/ví dụ công khai đã duyệt
+    └── CONTRIBUTING.md, RELEASING.md
 ```
 
-Chỉnh source tại `workshops/drawio-diagram-skills/skills/<skill>/`, không sửa snapshot `.agents/skills/` trực tiếp. Đọc CONTRIBUTING.md, RELEASING.md và coverage của skill. Thêm skill mới theo cấu trúc `skills/<ten-skill>/` được mô tả trong CONTRIBUTING; cập nhật README/tests/CI/giấy phép thích hợp. Chỉ giữ skill BPMN đã triển khai; không tạo skill rỗng và tuyên bố hỗ trợ UML/ERD.
+`.agents/skills/bpmn-drawio/` là snapshot sản phẩm được dùng trong EveSense, có lock/hashes. Bản nguồn để phát triển là `BA-Exam/skills/bpmn-drawio/`, không phải snapshot runtime. Repo sản phẩm không mang nguồn draw.io, tài liệu riêng, PDF đề hay toàn bộ môi trường agent của xưởng.
 
-Kiểm thử và commit thay đổi source, rồi mới sync bản dùng trong app workspace:
+## Mở và dùng ngay trong workspace hiện tại
+
+`workshops/BA-Exam/` đã được chép đầy đủ từ bản gốc trong ZIP, giữ nguyên `.git`, vendor và các file sửa chưa commit. Bản sao lưu `.local/ba-archive/BA-Exam/` và ZIP Downloads vẫn còn nguyên. Đọc `BA-Exam/AGENTS.md` trước khi làm việc trong xưởng; quy tắc bài làm và bằng chứng nằm ở đó.
+
+Folder BA-Exam có Git riêng nhưng **không có chữ S**: nó là repo local được ignore, chưa có remote/submodule chia sẻ. Chữ S ở `drawio-diagram-skills` là repo sản phẩm. VS Code được cấu hình scan cả hai repo trong cửa sổ hiện tại; file `EveSense-BA-Master.code-workspace` có mục riêng cho xưởng và sản phẩm nếu muốn mở nhiều folder.
+
+## Luồng phát triển và phát hành
+
+Từ workspace root:
 
 ```bash
+pnpm run ba:factory:doctor
 pnpm run ba:source:check
-git -C workshops/drawio-diagram-skills add skills
-git -C workshops/drawio-diagram-skills commit -m "feat: improve reviewed skill behavior"
-pnpm run ba:sync
-pnpm run ba:verify
-pnpm run ba:check
+pnpm run ba:factory:package
 ```
 
-`ba:sync` yêu cầu xưởng sạch, đã commit và có origin SSH/HTTPS không chứa credentials. Script chạy source tests, đóng gói theo allowlist của skill, kiểm tra manifest/hashes rồi cập nhật snapshot và lock. Nó từ chối ghi đè runtime đã sửa tay, rollback runtime nếu ghi lock thất bại, không push/tag/release. Xem diff snapshot/lock trước khi chấp nhận. Với skill khác đã triển khai đầy đủ: `pnpm run ba:sync --skill <ten-skill>`.
+`ba:source:check` và `ba:factory:check` đều chạy tests trong BA-Exam. Doctor dùng `BA-Exam/vendor/drawio` hiện có; package ghi vào `BA-Exam/phat-hanh/<skill>/<version>/` theo cơ chế của xưởng. Phát triển source, tài liệu và tests trong BA-Exam; giữ đề/bài làm theo các folder agent nguyên gốc.
 
-Để team clone lại được: push nhánh source trước (`git -C workshops/drawio-diagram-skills push -u origin feat/my-skill-change`), sau đó commit con trỏ `workshops/drawio-diagram-skills`, snapshot và lock tại repo cha; push cha bằng `--recurse-submodules=check`. Nếu repo yêu cầu PR hoặc bảo vệ nhánh, tuân theo cấu hình đó. BA Master/chủ repo có quyền ghi được push source đã kiểm thử và review trực tiếp lên `main`; tên vai trò hoặc nhánh `feat/ba-master` không tự cấp quyền GitHub.
+Khi cần kiểm chứng gói, dùng `BA-Exam/skills/<skill>/scripts/smoke_package.py` với `--drawio-root BA-Exam/vendor/drawio`, `--work-dir` rỗng và `--report` riêng; xem quy trình gốc ở `BA-Exam/phat-hanh/README.md`. Với thay đổi hiển thị/ký pháp, render và xem ảnh. Không dùng kết quả unit checks để tuyên bố nghiệp vụ đã được duyệt.
 
-## BA Master: push trực tiếp repo skill đã publish
-
-Bạn là chủ repo/BA Master thì có thể dùng luồng này khi có quyền ghi và branch protection cho phép. Đây là lựa chọn ngoài luồng nhánh tính năng; không bắt buộc tạo PR chỉ vì dùng xưởng trong workspace. Mỗi thành viên dùng SSH key/tài khoản riêng; không chia sẻ private key.
-
-Từ workspace root, khi xưởng sạch và các commit đang làm đã được giữ trên nhánh thích hợp:
+Sau khi package/smoke đã đạt, xuất **chỉ sản phẩm skill** sang repo công khai:
 
 ```bash
-git -C workshops/drawio-diagram-skills status
+pnpm run ba:export
+pnpm run ba:published:check
+git -C workshops/drawio-diagram-skills diff
+```
+
+`ba:export` gọi chính `BA-Exam/phat-hanh/dong_bo_repo_cong_khai.py` với `--repo` chính xác và `--khong-vi-du`: chỉ xuất skill theo allowlist/manifest và gói dist. Nó yêu cầu sản phẩm Git sạch và gói lưu trong phat-hanh trùng source đóng gói hiện tại. Không chép bài tập, tài liệu riêng, vendor; giữ nguyên bộ examples hiện có, không tự xuất lại ví dụ học phần. Khi thực sự muốn thay examples công khai, chạy exporter gốc với tùy chọn thích hợp sau khi review phạm vi.
+
+BA Master/chủ repo có thể review/commit/push trực tiếp sản phẩm lên `main` khi quyền GitHub và branch protection cho phép:
+
+```bash
 git -C workshops/drawio-diagram-skills switch main
-git -C workshops/drawio-diagram-skills pull --ff-only origin main
-```
-
-Nếu clone submodule chưa có nhánh local: `git -C workshops/drawio-diagram-skills switch --track origin/main`. Sau khi chỉnh source trong xưởng, chạy checks và chọn đúng file để commit, ví dụ:
-
-```bash
-pnpm run ba:source:check
-git -C workshops/drawio-diagram-skills add skills docs CHANGELOG.md
+git -C workshops/drawio-diagram-skills add skills
 git -C workshops/drawio-diagram-skills diff --cached
-git -C workshops/drawio-diagram-skills commit -m "feat(skill): update reviewed BA skill"
+git -C workshops/drawio-diagram-skills commit -m "feat(skill): publish reviewed factory output"
 git -C workshops/drawio-diagram-skills push origin main
-```
-
-Chỉ stage các file bạn thực sự đã review; ví dụ trên không bao gồm mọi loại thay đổi. Thay đổi renderer/ký pháp cần thêm render/smoke checks theo CONTRIBUTING. Repo skill chứa nội dung công khai, nên không đưa đề riêng, PDF hoặc archive BA-Exam vào commit.
-
-Sau khi source đã push, cập nhật bản dùng và con trỏ xưởng trong EveSense:
-
-```bash
 pnpm run ba:sync
 pnpm run ba:verify
 pnpm run ba:check
-git add workshops/drawio-diagram-skills .agents/skills/bpmn-drawio ba/skill-lock.json
-git diff --cached
-git commit -m "chore(ba): sync published skill revision"
-git push --recurse-submodules=check origin feat/ba-master
 ```
 
-Dùng đường dẫn skill tương ứng nếu đang cập nhật skill khác. Workspace vẫn ghim commit cụ thể: push repo skill không tự đổi snapshot hoặc nhánh `feat/ba-user`. Muốn BA user nhận bản mới, chuyển riêng snapshot/lock đã review sang nhánh user theo [BA_WORKSPACE.md](../docs/BA_WORKSPACE.md).
+Chỉ switch khi đã giữ công việc trên nhánh và kiểm tra trạng thái Git. Cập nhật VERSION/CHANGELOG/docs khi phiên bản/hành vi thay đổi. Tag/Release có ZIP là bước riêng theo RELEASING.md của repo sản phẩm.
 
-**Push source lên GitHub** và **tạo phiên bản release có ZIP/tag** là hai thao tác riêng. Khi muốn phát hành phiên bản, cập nhật VERSION/CHANGELOG, kiểm thử gói và làm theo RELEASING.md trong xưởng. Setup/sync không tự tạo tag hoặc GitHub Release.
+`ba:sync` lấy từ repo **sản phẩm đã commit**, ghi đúng public commit vào lock và bảo vệ runtime bằng hashes/rollback. BA-Exam local không cần remote hoặc sạch toàn repo để dùng các công cụ xưởng; các sửa dở ở bài tập được giữ lại. Cuối cùng review rồi commit/push gitlink sản phẩm + snapshot + lock ở EveSense Workspace. Nhánh `feat/ba-user` chỉ nhận riêng snapshot/lock đã duyệt.
 
-## Clone xưởng ra ngoài, dùng cho dự án khác
+## Đem đúng xưởng sang máy/dự án khác
+
+Theo lựa chọn hiện tại, BA-Exam giữ **local**, không push lên GitHub. Vì vậy clone repo tổng hoặc repo skill công khai **không tự tải BA-Exam**. `pnpm run setup` vẫn chuẩn bị app/server và repo sản phẩm; lệnh factory báo rõ nếu xưởng local chưa được nhập.
+
+Để mang đầy đủ vendor, `.git`, tài liệu, bài tập và cả sửa dở, sao chép/đóng gói **toàn bộ folder BA-Exam**, truyền qua kênh riêng. Ví dụ từ workspace root:
 
 ```bash
-git clone git@github.com:Tunhoclaptrinh/drawio-diagram-skills.git BA-Skill-Workshop
-cd BA-Skill-Workshop
-git switch -c feat/my-skill-change
+mkdir -p .local/exports
+tar -czf .local/exports/BA-Exam-private.tar.gz -C workshops BA-Exam
+chmod 600 .local/exports/BA-Exam-private.tar.gz
+```
+
+Trên máy đích giải nén vào `workshops/` khi chưa có folder cùng tên, hoặc đặt ở bất kỳ đường dẫn riêng nào. Không ghi đè xưởng đang có công việc. Folder BA-Exam có `.git/` thực, nên có thể mở độc lập như workspace gốc. `git clone` đơn thuần không mang vendor bị ignore hoặc thay đổi chưa commit.
+
+Lệnh cũng hỗ trợ xưởng đặt ngoài repo tổng:
+
+```bash
+pnpm run ba:source:check --factory /path/to/BA-Exam
+pnpm run ba:factory:package --factory /path/to/BA-Exam
+pnpm run ba:export --factory /path/to/BA-Exam
+```
+
+Có thể đặt biến môi trường `BA_FACTORY_ROOT`; adapter không tự đọc biến này từ `.env.local`. Repo sản phẩm ngoài workspace có thể truyền `--published /path/to/drawio-diagram-skills` cho ba:export. Không cần sửa remote của BA-Exam hoặc vendor draw.io để dùng ở dự án khác.
+
+Đường dẫn mặc định cũ `../../Personal/...` trong tài liệu gốc được thay bằng `--repo` rõ ràng qua adapter của workspace; source gốc được giữ nguyên. Meta-skill `ba-skill-maintainer` dùng đúng BA-Exam làm xưởng và đọc AGENTS của nó.
+
+## Dùng BA-Exam hoàn toàn độc lập với EveSense
+
+Mở folder BA-Exam riêng rồi dùng các script gốc, không cần Node/pnpm hoặc adapter của repo app để chạy Python tooling:
+
+```bash
 python3 -B skills/bpmn-drawio/scripts/run_checks.py
+python3 -B skills/bpmn-drawio/scripts/package_skill.py --output-dir phat-hanh/bpmn-drawio/1.0.0-rc.2
+python3 -B phat-hanh/dong_bo_repo_cong_khai.py --repo /path/to/drawio-diagram-skills --khong-vi-du
 ```
 
-Folder clone này có `.git/` độc lập. Thêm nó vào bất kỳ file `.code-workspace` hoặc mở như repo thường. Không kéo thả nguyên submodule sang máy khác: bản clone submodule của team thường có `.git` là file trỏ về repo cha, nên di chuyển riêng có thể làm hỏng đường dẫn Git.
-
-Nếu cần đem **commit local chưa push** ra ngoài: commit trên nhánh nguồn trước, rồi `git clone --no-hardlinks /duong/dan/toi/xuong BA-Skill-Workshop`. Đặt origin của clone mới về repo GitHub phù hợp, kiểm tra nhánh/HEAD trước khi sửa hoặc push. Clone không mang theo thay đổi chưa commit.
-
-Đồng bộ snapshot từ xưởng độc lập đã review/commit:
-
-```bash
-pnpm run ba:sync --source /path/to/BA-Skill-Workshop
-```
-
-Lệnh này không tự đổi con trỏ submodule của workspace. Nếu dùng nguồn ngoài, hãy cập nhật submodule về cùng commit trước khi chia sẻ repo cha; `ba/skill-lock.json` ghi chính xác commit nguồn để đối chiếu.
-
-## Kho gốc trong ZIP
-
-`.local/ba-archive/BA-Exam/` là bản sao local giữ nguyên repo gốc và các chỉnh sửa chưa commit. Có thể mở riêng folder đó khi cần tư liệu cũ. Không có archive trên clone team; không push repo đó công khai hoặc biến nó thành dependency chung. ZIP trong Downloads được giữ nguyên. Những thay đổi nghiệp vụ/skill mới được đưa vào xưởng sạch bằng review từng phần, không chép toàn bộ đề/PDF/bài nộp.
-
-Agent trên nhánh master có thể dùng [ba-skill-maintainer](../.agents/skills/ba-skill-maintainer/SKILL.md) cho công việc phát triển skill. Khi clone xưởng ra ngoài, CONTRIBUTING.md và RELEASING.md trong repo nguồn là tài liệu độc lập để thực hiện cùng quy trình.
+Thay phiên bản bằng VERSION hiện tại; trước export chạy smoke/render phù hợp theo phat-hanh/README.md. Tham số --repo (hoặc DRAWIO_SKILLS_REPO) giúp tránh đường dẫn máy cũ trong mặc định. Các tác vụ bài làm/agent vẫn theo AGENTS.md và README nguyên gốc của xưởng.

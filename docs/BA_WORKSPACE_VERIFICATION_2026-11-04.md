@@ -1,3 +1,5 @@
+> Báo cáo lịch sử trước khi sửa nhầm lẫn xưởng/sản phẩm. Mô hình hiện hành: BA-Exam là xưởng full local, drawio-diagram-skills là repo sản phẩm. Xem BA_WORKSPACE.md và workshops/README.md; việc 36 file skill giống nhau không chứng minh hai workspace tương đương.
+
 # Kiểm định hai nhánh BA — 04/11/2026
 
 ## Tổ chức đã thực hiện
