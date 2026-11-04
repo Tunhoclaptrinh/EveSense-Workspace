@@ -503,3 +503,5 @@ Remote workspace: `git@github.com:Tunhoclaptrinh/EveSense-Workspace.git`; remote
 ## BA skill integration — 04/11/2026
 
 Dùng pnpm tại workspace root (pnpm run setup, pnpm run dev; không dùng pnpm setup vì trùng lệnh tích hợp của pnpm). feat/ba-user chứa snapshot .agents/skills/bpmn-drawio theo ba/skill-lock.json; xác minh bằng pnpm run ba:verify. feat/ba-master bổ sung xưởng Git riêng, không sửa trực tiếp snapshot để phát triển. Runtime skill giữ license/NOTICE. .local/, ba-work/ và ba-output/ chứa dữ liệu local bị ignore. Tham khảo docs/BA_WORKSPACE.md; không đưa BA-Exam/PDF/bài nộp lên Git team.
+
+Mô hình BA hiện hành: xưởng đầy đủ workshops/BA-Exam chỉ local/no remote; workshops/drawio-diagram-skills là repo sản phẩm trên master; nhánh user chỉ dùng snapshot. Các ghi chú trước đây coi product submodule là toàn bộ xưởng được thay bởi docs/BA_WORKSPACE.md.

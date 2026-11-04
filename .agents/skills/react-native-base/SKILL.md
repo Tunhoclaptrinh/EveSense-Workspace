@@ -500,3 +500,5 @@ Workspace/Gateway remotes are now provided by the owner: git@github.com:Tunhocla
 ## BA user branch — 04/11/2026
 
 feat/ba-user ships a hash-locked published bpmn-drawio snapshot under .agents/skills/bpmn-drawio. Use pnpm run ba:verify and pnpm run ba:check; Python >=3.10 is required. feat/ba-master adds an independent skill workshop submodule. Read docs/BA_WORKSPACE.md. Keep app Core protected; skill development does not authorize app changes. Never ship .local/ba-archive, private coursework/PDFs or generated ba-output/ba-work data.
+
+Correction: the full BA factory is local workshops/BA-Exam (Git, draw.io vendor, docs, assignments and agent tests), not the published-product submodule. The owner keeps the factory local/no remote. User branches ship only a pinned product snapshot. Read docs/BA_WORKSPACE.md.

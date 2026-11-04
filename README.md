@@ -51,3 +51,5 @@ Trước khi sửa repo con, chuyển khỏi detached HEAD sang nhánh của mì
 ## BA skill branches
 
 Nhánh `feat/ba-user` kèm skill BPMN đã phát hành; `feat/ba-master` thêm xưởng Git độc lập, dùng để phát triển và tạo skill mới. Dùng `pnpm run ba:verify`, `pnpm run ba:check`; xem [hướng dẫn BA](ba/README.md) và [kiến trúc nhiều thiết bị](docs/BA_WORKSPACE.md). App/server không thay đổi.
+
+BA-Exam mới là xưởng đầy đủ (Git local, vendor draw.io, tài liệu/bài tập, tests và khu vực agent); drawio-diagram-skills là sản phẩm. Theo lựa chọn hiện tại BA-Exam chỉ giữ local, clone GitHub không chuyển xưởng. Xem docs/BA_WORKSPACE.md và hướng dẫn trên nhánh master.
