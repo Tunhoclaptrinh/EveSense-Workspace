@@ -1,5 +1,13 @@
 # Quy Chuẩn Lập Trình & Bảo Trì (Code Conventions & Maintenance Rules)
 
+## Photo và draft chat — 04/11/2026
+
+Phát triển cục bộ trong EveSenseHome: hook React quản lý draft, không thêm store
+hoặc persist protocol. Sửa phải giữ composer chưa hoàn tất; xóa cần xác nhận,
+không tác động dữ liệu tại đích. Viewer là overlay của modal hiện có, ẩn nội dung
+phía sau khỏi touch/trợ năng. Không đổi Core/native/dependencies. Tài liệu và ảnh:
+[đợt Telegram/Locket](../app/docs/eveSense/ho-so-du-an/bao-cao/ui-telegram-locket-2026-11-04/README.md).
+
 ## Checkpoint mobile — 04/11/2026
 
 Nhật ký gửi được mở rộng cục bộ tại `app/src/screens/EveSenseHome`, chỉ đọc

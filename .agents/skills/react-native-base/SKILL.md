@@ -16,7 +16,13 @@ The friendly UI pass labels capture actions, presents short activity statuses an
 keeps technical receipts expandable. Mic press-out is not a completed press.
 Copilot owns its Modal status-bar/keyboard fix locally; do not change shared
 ScreenWrapper/native. Evidence: app/docs/eveSense/ho-so-du-an/bao-cao/ui-than-thien-2026-11-04/README.md.
-App gates: 22 suites / 212 tests pass, lint/TypeScript clean; Android verified.
+Photo/draft-chat pass: Home has a square photo-first frame; useDialogueDraft
+preserves parked composer text during edits and requires confirmation to delete.
+CapturePhotoViewer stays inside the existing modal, hides background accessibility
+and preserves bytes/notes on cancelled retakes. Block opening during audio capture
+so stop controls stay visible. No Core/store/native changes.
+See app/docs/eveSense/ho-so-du-an/bao-cao/ui-telegram-locket-2026-11-04/README.md.
+App gates: 22 suites / 217 tests pass, lint/TypeScript clean; Android verified.
 
 This skill documents the conventions, directory structure, state protocols, and development workflows for this project. Any AI assistant or developer working on this codebase must follow these guidelines.
 

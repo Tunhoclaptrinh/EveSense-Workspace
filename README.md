@@ -2,9 +2,9 @@
 
 # EveSense Workspace
 
-Mobile 04/11: Tác vụ có ba nút Chụp ảnh/Ghi âm/Viết lời nhắn, Hoạt động gần đây
-có tìm kiếm/lọc/biên nhận. [Ảnh Android và kết quả kiểm định](app/docs/eveSense/ho-so-du-an/bao-cao/ui-than-thien-2026-11-04/README.md):
-22 suites / 212 tests pass, lint/TypeScript sạch. Thay đổi nằm trong repo app;
+Mobile 04/11: Tác vụ có frame ảnh vuông, sửa/xóa lời nhắn trong draft và trình xem
+ảnh lớn với Chụp lại/Đổi ảnh. [Tham khảo Telegram/Locket và kiểm chứng](app/docs/eveSense/ho-so-du-an/bao-cao/ui-telegram-locket-2026-11-04/README.md):
+22 suites / 217 tests pass, lint/TypeScript sạch. Thay đổi nằm trong repo app;
 không cần cập nhật native hoặc dependencies.
 
 [Repo điều phối cho team](https://github.com/Tunhoclaptrinh/EveSense-Workspace), chứa hai Git submodule với lịch sử riêng:
