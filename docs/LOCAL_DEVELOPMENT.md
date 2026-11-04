@@ -72,13 +72,13 @@ Biến môi trường đang có ưu tiên hơn `.env.local`; cờ dòng lệnh �
 Một vài biến thể vẫn là một lệnh:
 
 ```bash
-pnpm run dev -- --avd Small_Phone_20_9
-pnpm run dev:app -- --no-emulator
-pnpm run dev -- --gateway-port 4100 --port 8082
-pnpm run dev:docker -- --n8n-port 5680
+pnpm run dev --avd Small_Phone_20_9
+pnpm run dev:app --no-emulator
+pnpm run dev --gateway-port 4100 --port 8082
+pnpm run dev:docker --n8n-port 5680
 ```
 
-`--avd` chỉ chọn máy ảo khi chưa có Android online. `--no-emulator` yêu cầu thiết bị đang online, không tự mở AVD. Khi nhiều thiết bị cùng online, dùng `pnpm run dev:app -- --device <tên-thiết-bị>` theo React Native CLI. Các cờ Android còn lại như `--mode`, `--extra-params`, `--port` được chuyển tiếp cho launcher gốc.
+`--avd` chỉ chọn máy ảo khi chưa có Android online. `--no-emulator` yêu cầu thiết bị đang online, không tự mở AVD. Khi nhiều thiết bị cùng online, dùng `pnpm run dev:app --device <tên-thiết-bị>` theo React Native CLI. Các cờ Android còn lại như `--mode`, `--extra-params`, `--port` được chuyển tiếp cho launcher gốc.
 
 ## Địa chỉ local và cấu hình trong app
 
