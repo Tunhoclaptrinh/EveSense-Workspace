@@ -65,3 +65,15 @@ Giữ workspace hiện tại: VS Code scan các repo qua `.vscode/settings.json`
 ## Khởi tạo BA eval local (stage 0)
 
 Bộ `workshops/BA-Exam/bo-ba-agent-eval/` gồm kế hoạch, cấu hình, nguồn chính thức, rubric, prompt/schema và hồ sơ EveSense đầu tiên. Dùng `pnpm run ba:eval:validate`, `pnpm run ba:eval:plan`, `pnpm run ba:eval:docs`. Chưa chạy model hoặc chấm điểm. Bộ này chỉ local, không đưa vào sản phẩm user hoặc push master. Xem docs/BA_EVAL_INIT_2026-11-04.md.
+
+## Skill BA tập trung biểu đồ — local rc.1
+
+`ba-diagram-design` trong xưởng BA-Exam bổ sung **Use Case và ERD khái niệm**;
+BPMN dùng skill hiện có. Mẫu EveSense đã có ba diagram, sáu bản `.drawio`, PNG/SVG/PDF
+và gallery chụp thật. Form/truy vết chỉ hỗ trợ biểu đồ, chưa có owner signoff hay
+multi-model benchmark. Xem [hướng dẫn và kế hoạch](docs/BA_DIAGRAM_SKILL_2026-11-04.md).
+
+`pnpm run ba:diagram:check` kiểm tra source; `ba:diagram:build` tạo `.drawio` từ spec;
+`ba:diagram:packet` xử lý form/report; `ba:diagram:package` đóng gói candidate.
+Cần xưởng private được chuyển riêng; các lệnh mới chỉ ở master local, không thay
+snapshot/user branch đã phát hành. Không push master hoặc tự export candidate.

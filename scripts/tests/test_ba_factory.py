@@ -74,6 +74,15 @@ a=p.parse_args()
         run_factory('eval-plan', root=self.root, factory=self.factory)
         self.assertEqual((self.root / 'eval-design-check.txt').read_text(), 'plan')
 
+    def test_diagram_adapter_uses_selected_local_skill_and_forwards_paths(self):
+        scripts = self.factory / 'skills/ba-diagram-design/scripts'
+        scripts.mkdir(parents=True)
+        for command, filename in [('diagram', 'diagrams.py'), ('packet', 'packet.py')]:
+            (scripts / filename).write_text('import sys\nfrom pathlib import Path\nPath(sys.argv[1]).write_text(sys.argv[2])\n')
+            destination = self.root / f'{command}.ok'
+            run_factory(command, root=self.root, factory=self.factory, name='ba-diagram-design', extra=(destination, 'forwarded argument with spaces'))
+            self.assertEqual(destination.read_text(), 'forwarded argument with spaces')
+
 
 if __name__ == '__main__':
     unittest.main()

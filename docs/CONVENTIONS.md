@@ -519,3 +519,15 @@ Các ghi chú trước đây gọi workshops/drawio-diagram-skills là xưởng 
 ## User-only delivery và BA eval stage 0 — 04/11/2026
 
 Chỉ push feat/ba-user theo yêu cầu mới; master mới chỉ commit local. Hook pre-push local của repo cha chặn ref khác và các đường dẫn master/private lẫn vào user; không sửa hook repo sản phẩm hay Git global. Xưởng/kit eval nằm local. Stage 0 chỉ validate config/evidence hashes, dry plan và render tài liệu; model profiles disabled, score/cost/latency null, không có runner API. Không merge kit hoặc meta-skill master vào user. Nguồn chính thức, hồ sơ EveSense, rubric và readiness gates nằm trong BA-Exam/bo-ba-agent-eval.
+
+## BA diagram candidate — 04/11/2026
+
+Theo yêu cầu làm rõ, đầu ra BA chính là biểu đồ. Source mới ở
+`workshops/BA-Exam/skills/ba-diagram-design`: Use Case/ERD editable normal/color,
+form ngắn và kiểm tra có phạm vi; BPMN tiếp tục dùng bpmn-drawio. `ba_factory.py`
+thêm diagram/packet để pnpm chuyển đúng arguments tới source local, không tự
+download/publish/sync runtime. Các bài thật nằm trong `bai-tap/<case>/bai-lam/by-<author>`;
+package chỉ skill và synthetic fixtures. Screenshot/render phải gắn source hashes,
+đã mở xem ảnh; không dùng BPMN auditor như bằng chứng UML/ERD đầy đủ. Đổi loại diagram
+cần notation reference, positive/negative tests và ví dụ render thật. Tham khảo
+[hướng dẫn](BA_DIAGRAM_SKILL_2026-11-04.md). Không có thay đổi mobile Core/Base.

@@ -18,6 +18,8 @@ def run_factory(command, root=ROOT, factory=None, published=None, name='bpmn-dra
     skill = factory / 'skills' / name
     if command == 'check':
         args = [skill / 'scripts/run_checks.py', *extra]
+    elif command in ('diagram', 'packet'):
+        args = [skill / 'scripts' / ('diagrams.py' if command == 'diagram' else 'packet.py'), *extra]
     elif command == 'package':
         version = (skill / 'VERSION').read_text(encoding='utf-8').strip()
         if not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+(?:-[a-z0-9.]+)?', version):
@@ -50,7 +52,7 @@ def run_factory(command, root=ROOT, factory=None, published=None, name='bpmn-dra
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['check', 'package', 'export', 'doctor', 'eval-validate', 'eval-plan', 'eval-docs'])
+    parser.add_argument('command', choices=['check', 'diagram', 'packet', 'package', 'export', 'doctor', 'eval-validate', 'eval-plan', 'eval-docs'])
     parser.add_argument('--factory', type=Path)
     parser.add_argument('--published', type=Path)
     parser.add_argument('--skill', type=skill_name, default='bpmn-drawio')

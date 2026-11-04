@@ -38,3 +38,11 @@ Push reviewed product commits first, then commit/push the parent's product gitli
 Latest owner instruction: push only feat/ba-user; keep all new master/factory/eval work local. Earlier remote master exists; do not delete it without an explicit request. Existing parent push instructions are subordinate to this restriction. No new public release is authorized by stage-0 initialization.
 
 The full factory now contains bo-ba-agent-eval: read its README/AGENTS and IMPLEMENTATION_PLAN for preparing a multi-model BA protocol with EveSense as the first project. Use validate/plan/render-docs only. Model profiles stay disabled and all metrics remain unknown; do not run agents/API providers or turn proposed thresholds into measured results. Official sources and local research references are indexed there; keep raw documents/evidence private. Only create a distributable new evaluation skill after later milestones establish working behavior and package evidence.
+
+The separate local candidate skills/ba-diagram-design focuses on Use Case/ERD;
+bpmn-drawio supplies BPMN. Read its SKILL.md for actual supported types and helpers.
+The EveSense case under bai-tap/evesense-ba-diagrams has editable variants and real
+renders; forms/registers support the diagrams. It is a single-author draft, not an
+eval run or approved baseline. Test and smoke the candidate locally; do not run the
+generic public exporter for it without checking exporter compatibility and an
+explicit product-sharing request. The existing published snapshot remains unchanged.

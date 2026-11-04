@@ -513,3 +513,14 @@ BA Master/owner may push reviewed/tested skill source directly to the skill repo
 Earlier notes naming the public-product submodule as the full workshop are superseded. The actual full factory is workshops/BA-Exam: local independent Git without remote, including draw.io vendor, private reference docs/PDFs, assignments and agent work areas. It is ignored and is never pushed. The submodule workshops/drawio-diagram-skills is only the published product. ba:source:check now runs the local factory; ba:factory:package and ba:export use its original release tools, exporting only allowed skill products. ba:sync still pins the clean committed public product. Read factory AGENTS.md and workshops/README.md; preserve its original unfinished work. GitHub clones need a separate private factory transfer.
 
 Current user-only publication policy: only feat/ba-user may be pushed; all new master work stays local. The parent pre-push hook blocks other refs and known master/private paths. BA-Exam/bo-ba-agent-eval is an initialized local design kit with config/evidence validation, dry planning and docs preview only; no live model execution or BA scoring. Root pnpm ba:eval:validate/plan/docs commands route to it. Keep app and runtime skill unchanged; do not publish this kit as a completed skill.
+
+BA diagram-first candidate (04/11/2026): the owner clarified that BA skills mainly
+produce diagrams. Local BA-Exam/skills/ba-diagram-design now builds editable UML Use
+Case and conceptual ERD with normal/color variants, source mapping and review forms.
+BPMN remains in bpmn-drawio. Root pnpm ba:diagram:check/build/packet/package commands
+route to this private source through ba_factory.py; no automatic export/runtime sync.
+EveSense has a draft case with three diagrams, six variants and actual PNG/SVG/PDF
+plus a captured gallery. Selected structural checks, image inspection, owner signoff
+and model evaluation are distinct; this is not a full UML validator or benchmark.
+Read docs/BA_DIAGRAM_SKILL_2026-11-04.md. The candidate/factory/master remain local;
+no mobile code, Core or existing user snapshot is changed.
