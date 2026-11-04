@@ -2,30 +2,21 @@
 
 Cập nhật 04/11/2026. Hai repo đã được chủ tài khoản tạo: [EveSense-Workspace](https://github.com/Tunhoclaptrinh/EveSense-Workspace) và [EveSense-Gateway](https://github.com/Tunhoclaptrinh/EveSense-Gateway). Repo mobile [App-CrossPlatform](https://github.com/Tunhoclaptrinh/App-CrossPlatform/tree/feat/evesense) giữ nguyên lịch sử và nhánh `feat/evesense`. Git remotes dùng SSH; `.gitmodules` trỏ về đúng repo con.
 
-Git push/pull/clone dùng SSH đang hoạt động, **không cần GitHub CLI đăng nhập**. GitHub CLI chỉ cần khi muốn tạo repo hoặc quản lý repo qua API; không chạy lại lệnh tạo hai repo này. Phần tạo repo dưới đây được giữ làm tham khảo cho workspace khác.
+Git push/pull/clone dùng SSH đang hoạt động, **không cần GitHub CLI đăng nhập**. GitHub CLI chỉ cần khi muốn tạo repo hoặc quản lý repo qua API; không chạy lại lệnh tạo hai repo này.
 
-## Chủ repo: tạo và đẩy lên GitHub lần đầu
+## Remote và nhánh đã thiết lập
 
-Trên máy đang có workspace, cài GitHub CLI nếu chưa có, rồi tự đăng nhập trong terminal. Không gửi token cho người khác hoặc lưu vào repo:
+| Repo local | Remote `origin` | Nhánh / upstream |
+| --- | --- | --- |
+| Workspace root | `git@github.com:Tunhoclaptrinh/EveSense-Workspace.git` | `main` → `origin/main` |
+| `app/` | `git@github.com:Tunhoclaptrinh/App-CrossPlatform.git` | `feat/evesense` → `origin/feat/evesense` |
+| `server/` | `git@github.com:Tunhoclaptrinh/EveSense-Gateway.git` | `main` → `origin/main` |
 
-```bash
-gh auth login --hostname github.com --web --git-protocol ssh
-gh auth status
-ssh -T git@github.com
-```
+Không cần tạo repo lại. Dùng `git remote -v`, `git -C app remote -v` và `git -C server remote -v` để kiểm tra URL trên máy mình. `.gitmodules` chứa URL dùng khi clone mới; nếu chủ sở hữu đổi URL, cập nhật file này, commit và chạy `git submodule sync --recursive`.
 
-GitHub hiện thông báo xác thực thành công qua SSH kèm việc không cung cấp shell; lệnh `ssh -T` có thể trả exit code 1 dù đã xác thực. Kiểm tra đúng tài khoản `Tunhoclaptrinh`. Sau đó, tại workspace root đã được commit:
+GitHub CLI chỉ cần cho tác vụ quản trị qua API. Git push/pull/clone hoạt động qua SSH key riêng của mỗi người. Kiểm tra bằng `ssh -T git@github.com`: GitHub thông báo xác thực thành công kèm việc không cung cấp shell; exit code 1 có thể xuất hiện dù xác thực thành công. Không gửi token/SSH private key hoặc passphrase cho người khác.
 
-```bash
-git -C app push origin feat/evesense
-gh repo create Tunhoclaptrinh/EveSense-Gateway --private --source server --remote origin --push
-gh repo create Tunhoclaptrinh/EveSense-Workspace --private --source . --remote origin
-git push --recurse-submodules=check -u origin main
-```
-
-Các lệnh `gh repo create` chỉ chạy một lần. Nếu repo đã tồn tại, kiểm tra `git remote -v` trong đúng repo; thêm remote còn thiếu và push thay vì tạo lại. Không dùng force push. Nếu chọn tên hoặc chủ sở hữu khác, cập nhật `.gitmodules`, hướng dẫn này và chạy `git submodule sync --recursive` trước khi commit/push.
-
-Trong GitHub → từng repo → Settings → Collaborators/Manage access, mời thành viên cho **cả ba repo** (workspace, Gateway, mobile). Có quyền workspace chưa đủ để tải repo con private. Với organization có thể cấp qua team, tùy quyền quản trị hiện có. Private workspace không làm repo mobile hiện có trở thành private.
+Trong GitHub → từng repo → Settings → Collaborators/Manage access, mời thành viên cho **cả ba repo** (workspace, Gateway, mobile). Có quyền workspace chưa đủ để tải repo con private. Với organization có thể cấp qua team, tùy quyền quản trị hiện có. Quyền riêng tư của repo cha không thay đổi quyền riêng tư repo con.
 
 ## Mỗi thành viên: chuẩn bị một lần
 
