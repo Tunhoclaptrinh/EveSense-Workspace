@@ -1,0 +1,49 @@
+# EveSense Workspace
+
+Repo điều phối cho team, chứa hai Git submodule với lịch sử riêng:
+
+| Thư mục | Repo | Nhánh phát triển |
+| --- | --- | --- |
+| `app/` | [App-CrossPlatform](https://github.com/Tunhoclaptrinh/App-CrossPlatform) | `feat/evesense` |
+| `server/` | `Tunhoclaptrinh/EveSense-Gateway` | `main` |
+
+Workspace ghim **commit cụ thể** của mỗi repo con. Deploy/Make chính thức nằm ở `server/deploy/`; bản `deploy/` cũ trên máy không được đưa vào Git cha.
+
+## Team clone và chạy
+
+Sau khi chủ repo tạo hai repo private và cấp quyền cho team theo [hướng dẫn thiết lập](docs/TEAM_SETUP.md):
+
+```bash
+git clone --recurse-submodules git@github.com:Tunhoclaptrinh/EveSense-Workspace.git
+cd EveSense-Workspace
+npm run setup
+npm run dev
+```
+
+Cần Git, Node >=22.11, Corepack, JDK 17, Android SDK và AVD/thiết bị Android. `setup` dùng phiên bản pnpm trong `app/package.json`, cài theo hai lockfiles và chỉ tạo `.env.local` khi chưa có. Mỗi thành viên tự xác thực GitHub và tự cấu hình Android SDK; xem chi tiết trong hướng dẫn team.
+
+| Lệnh | Chức năng |
+| --- | --- |
+| `npm run dev` | Android + Metro + Gateway Node |
+| `npm run dev:app` | Android + Metro |
+| `npm run dev:server` | Gateway Node |
+| `npm run dev:docker` | Android + Metro + Gateway Docker + n8n |
+| `npm run dev:services` | Gateway Docker + n8n |
+| `npm run dev:doctor` | Kiểm tra môi trường |
+| `npm run workspace:test` | Kiểm thử launcher và bootstrap |
+
+Chi tiết chạy đơn/chạy tất, ports và Ctrl+C: [LOCAL_DEVELOPMENT.md](docs/LOCAL_DEVELOPMENT.md). Launcher không tự cấu hình Make/Gemini, không phục hồi dữ liệu app từ Git và không tự xóa dữ liệu máy ảo.
+
+## Làm việc với Git
+
+Trước khi sửa repo con, chuyển khỏi detached HEAD sang nhánh của mình theo [TEAM_SETUP.md](docs/TEAM_SETUP.md). Commit và push repo con trước, sau đó commit con trỏ ở workspace và push với `--recurse-submodules=check`. Không dùng `git add .` trong repo cha để thay cho commit mã nguồn ở repo con.
+
+`.env.local`, credentials, `.aws/`, `.codex/`, backups và lịch sử hội thoại cá nhân bị bỏ qua. Chia sẻ secret qua kênh riêng; chỉ commit mẫu cấu hình không có dữ liệu thật.
+
+## Tài liệu
+
+- [Thiết lập repo GitHub và onboarding team](docs/TEAM_SETUP.md)
+- [Hướng dẫn mobile](app/README.md), [bàn giao hiện tại](app/HANDOVER_CONTEXT.md)
+- [Gateway](server/docs/DOCKER_GATEWAY_GUIDE.md), [Make blueprints](server/deploy/make/)
+- [Quy chuẩn lập trình](app/docs/CONVENTIONS.md), [quy tắc workspace](AGENTS.md)
+- [Tham chiếu workspace lịch sử](docs/WORKSPACE_REFERENCE_LEGACY.md)

@@ -1,0 +1,36 @@
+{
+  "name": "evesense-workspace",
+  "version": "1.2.0",
+  "private": true,
+  "description": "EveSense Multi-Repo Workspace: Mobile App (React Native) & Enterprise Gateway (NestJS)",
+  "scripts": {
+    "dev": "node scripts/local-dev.cjs all",
+    "dev:all": "node scripts/local-dev.cjs all",
+    "dev:app": "node scripts/local-dev.cjs app",
+    "dev:server": "node scripts/local-dev.cjs server",
+    "dev:metro": "node scripts/local-dev.cjs metro",
+    "dev:docker": "node scripts/local-dev.cjs docker",
+    "dev:services": "node scripts/local-dev.cjs services",
+    "dev:services:stop": "docker compose --project-name evesense-local -f server/deploy/docker-compose.yml stop",
+    "dev:doctor": "node scripts/local-dev.cjs doctor",
+    "dev:test": "node --test scripts/local-dev.test.cjs",
+    "app:start": "cd app && pnpm start",
+    "app:android": "cd app && pnpm android",
+    "app:ios": "cd app && pnpm ios",
+    "app:test": "cd app && pnpm test",
+    "app:lint": "cd app && pnpm run lint",
+    "app:tsc": "cd app && npx tsc --noEmit",
+    "server:dev": "cd server && npm run start:dev",
+    "server:test": "cd server && npm test",
+    "server:up": "cd server/deploy && docker compose up -d",
+    "server:down": "cd server/deploy && docker compose down",
+    "test": "cd app && pnpm test && cd ../server && npm test",
+    "lint": "cd app && pnpm run lint && cd ../server && npm run lint",
+    "tsc": "cd app && npx tsc --noEmit && cd ../server && npx tsc --noEmit",
+    "setup": "node scripts/setup-workspace.cjs",
+    "workspace:test": "node --test scripts/*.test.cjs"
+  },
+  "engines": {
+    "node": ">=22.11.0"
+  }
+}

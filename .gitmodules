@@ -1,0 +1,8 @@
+[submodule "app"]
+	path = app
+	url = git@github.com:Tunhoclaptrinh/App-CrossPlatform.git
+	branch = feat/evesense
+[submodule "server"]
+	path = server
+	url = git@github.com:Tunhoclaptrinh/EveSense-Gateway.git
+	branch = main

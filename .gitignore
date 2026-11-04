@@ -1,0 +1,25 @@
+# Local credentials and personal agent/cloud configuration.
+.env
+.env.*
+!.env.example
+!.env.local.example
+/.aws/
+/.codex/
+/.evesense-backups/
+/chat_history.md
+/docs/LICH_SU_HOI_THOAI_EVESENSE.md
+
+# Dependencies, generated outputs and machine-specific files.
+node_modules/
+*.log
+coverage/
+dist/
+.DS_Store
+Thumbs.db
+*.keystore
+*.jks
+*.pem
+*.key
+
+# Legacy local deployment copy; canonical version is server/deploy/.
+/deploy/

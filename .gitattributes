@@ -1,0 +1,5 @@
+* text=auto
+*.cjs text eol=lf
+*.json text eol=lf
+# Markdown uses trailing spaces for hard line breaks; preserve legacy docs.
+*.md text whitespace=-blank-at-eol,-blank-at-eof
