@@ -66,7 +66,7 @@ pnpm run ba:check
 
 Chỉ switch khi đã giữ công việc trên nhánh và kiểm tra trạng thái Git. Cập nhật VERSION/CHANGELOG/docs khi phiên bản/hành vi thay đổi. Tag/Release có ZIP là bước riêng theo RELEASING.md của repo sản phẩm.
 
-`ba:sync` lấy từ repo **sản phẩm đã commit**, ghi đúng public commit vào lock và bảo vệ runtime bằng hashes/rollback. BA-Exam local không cần remote hoặc sạch toàn repo để dùng các công cụ xưởng; các sửa dở ở bài tập được giữ lại. Cuối cùng review rồi commit/push gitlink sản phẩm + snapshot + lock ở EveSense Workspace. Nhánh `feat/ba-user` chỉ nhận riêng snapshot/lock đã duyệt.
+`ba:sync` lấy từ repo **sản phẩm đã commit**, ghi đúng public commit vào lock và bảo vệ runtime bằng hashes/rollback. BA-Exam local không cần remote hoặc sạch toàn repo để dùng các công cụ xưởng; các sửa dở ở bài tập được giữ lại. Cuối cùng review rồi commit local gitlink sản phẩm + snapshot + lock ở BA master; chính sách hiện tại chỉ push bản user đã duyệt. Nhánh `feat/ba-user` chỉ nhận riêng snapshot/lock đã duyệt.
 
 ## Đem đúng xưởng sang máy/dự án khác
 
@@ -105,3 +105,7 @@ python3 -B phat-hanh/dong_bo_repo_cong_khai.py --repo /path/to/drawio-diagram-sk
 ```
 
 Thay phiên bản bằng VERSION hiện tại; trước export chạy smoke/render phù hợp theo phat-hanh/README.md. Tham số --repo (hoặc DRAWIO_SKILLS_REPO) giúp tránh đường dẫn máy cũ trong mặc định. Các tác vụ bài làm/agent vẫn theo AGENTS.md và README nguyên gốc của xưởng.
+
+## Bộ BA eval mới — chỉ khởi tạo local
+
+BA-Exam/bo-ba-agent-eval là bộ thiết kế stage 0 cho phân tích nghiệp vụ nhiều model/agent, có EveSense làm hồ sơ đầu. Chỉ có validate/plan/render-docs; chưa chạy model, chấm điểm hay phát hành skill mới. Các lệnh pnpm ba:eval:* đọc kit local; không export bộ này qua ba:export. Chính sách hiện tại chỉ push nhánh user; các hướng dẫn cũ push parent master được thay bằng commit local. Source sản phẩm public chỉ push khi có yêu cầu chia sẻ sản phẩm cụ thể, không tự tạo release.

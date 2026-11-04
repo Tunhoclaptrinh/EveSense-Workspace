@@ -37,6 +37,12 @@ def run_factory(command, root=ROOT, factory=None, published=None, name='bpmn-dra
         if not drawio.is_dir():
             raise ValueError('Factory draw.io source is missing. Transfer the vendor checkout or fetch the pinned commit explicitly; no automatic download was performed.')
         args = [skill / 'scripts/doctor.py', '--drawio-root', drawio, '--output-dir', root / 'ba-output/factory-doctor', *extra]
+    elif command in ['eval-validate', 'eval-plan', 'eval-docs']:
+        script = factory / 'bo-ba-agent-eval/scripts/kit.py'
+        if not script.is_file():
+            raise ValueError('Local BA evaluation design kit has not been initialized in this factory')
+        operation = {'eval-validate': 'validate', 'eval-plan': 'plan', 'eval-docs': 'render-docs'}[command]
+        args = [script, operation, '--workspace', root, *extra]
     else:
         raise ValueError('Unknown factory command')
     subprocess.run([sys.executable, '-B', *map(str, args)], cwd=factory, check=True)
@@ -44,7 +50,7 @@ def run_factory(command, root=ROOT, factory=None, published=None, name='bpmn-dra
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['check', 'package', 'export', 'doctor'])
+    parser.add_argument('command', choices=['check', 'package', 'export', 'doctor', 'eval-validate', 'eval-plan', 'eval-docs'])
     parser.add_argument('--factory', type=Path)
     parser.add_argument('--published', type=Path)
     parser.add_argument('--skill', type=skill_name, default='bpmn-drawio')

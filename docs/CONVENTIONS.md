@@ -514,3 +514,8 @@ BA Master hỗ trợ push source đã kiểm thử trực tiếp main của repo
 ## Sửa mô hình xưởng BA — 04/11/2026
 
 Các ghi chú trước đây gọi workshops/drawio-diagram-skills là xưởng được thay bằng: workshops/BA-Exam mới là xưởng local gốc đầy đủ, có .git và vendor/tài liệu/bài tập/agent fixtures; không có remote, không push. workshops/drawio-diagram-skills là submodule sản phẩm public. ba:source:check đọc BA-Exam; ba:factory:package đóng gói; ba:export gọi exporter gốc với --repo rõ ràng và --khong-vi-du; ba:sync chỉ đọc sản phẩm đã commit để lưu public SHA/hashes. Không yêu cầu xưởng local có origin. Trước khi làm việc trong xưởng phải đọc AGENTS.md của BA-Exam; giữ dữ liệu riêng và ba file sửa dở.
+
+
+## User-only delivery và BA eval stage 0 — 04/11/2026
+
+Chỉ push feat/ba-user theo yêu cầu mới; master mới chỉ commit local. Hook pre-push local của repo cha chặn ref khác và các đường dẫn master/private lẫn vào user; không sửa hook repo sản phẩm hay Git global. Xưởng/kit eval nằm local. Stage 0 chỉ validate config/evidence hashes, dry plan và render tài liệu; model profiles disabled, score/cost/latency null, không có runner API. Không merge kit hoặc meta-skill master vào user. Nguồn chính thức, hồ sơ EveSense, rubric và readiness gates nằm trong BA-Exam/bo-ba-agent-eval.

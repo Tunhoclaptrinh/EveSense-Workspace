@@ -1,3 +1,5 @@
+> Chính sách hiện tại: chỉ nhánh `feat/ba-user` được phép push. BA master, xưởng và kế hoạch eval mới giữ local. Remote master cũ từ các lượt trước không bị xóa tự động.
+
 # EveSense Workspace
 
 [Repo điều phối cho team](https://github.com/Tunhoclaptrinh/EveSense-Workspace), chứa hai Git submodule với lịch sử riêng:
@@ -59,3 +61,7 @@ Trước khi sửa repo con, chuyển khỏi detached HEAD sang nhánh của mì
 `pnpm run ba:source:check` kiểm tra xưởng; `pnpm run ba:factory:package` đóng gói; `pnpm run ba:export` xuất chỉ skill sang sản phẩm; review/commit/push sản phẩm trước khi `pnpm run ba:sync`. BA Master có quyền có thể push trực tiếp main của repo sản phẩm.
 
 Giữ workspace hiện tại: VS Code scan các repo qua `.vscode/settings.json`. Có thể mở `EveSense-BA-Master.code-workspace` để hiển thị folder riêng. **Clone GitHub không mang theo xưởng local BA-Exam**; chuyển folder private riêng khi dùng máy khác. Xem [kiến trúc hiện hành](docs/BA_WORKSPACE.md) và [hướng dẫn xưởng/sản phẩm](workshops/README.md).
+
+## Khởi tạo BA eval local (stage 0)
+
+Bộ `workshops/BA-Exam/bo-ba-agent-eval/` gồm kế hoạch, cấu hình, nguồn chính thức, rubric, prompt/schema và hồ sơ EveSense đầu tiên. Dùng `pnpm run ba:eval:validate`, `pnpm run ba:eval:plan`, `pnpm run ba:eval:docs`. Chưa chạy model hoặc chấm điểm. Bộ này chỉ local, không đưa vào sản phẩm user hoặc push master. Xem docs/BA_EVAL_INIT_2026-11-04.md.

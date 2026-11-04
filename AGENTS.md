@@ -45,3 +45,8 @@ Read docs/BA_WORKSPACE.md on feat/ba-user or feat/ba-master. Use pnpm for root c
 ## Full BA factory versus published product
 
 BA-Exam at workshops/BA-Exam is the actual full local factory; read its AGENTS.md before work. It is ignored, has no remote, and must not be pushed. workshops/drawio-diagram-skills is the published-product submodule. Use ba:source:check / ba:factory:package in the factory, ba:export to export only allowed products, and ba:sync from committed published output. GitHub clones do not include the private local factory.
+
+
+## Current publishing policy and BA evaluation initialization
+
+Only feat/ba-user may be pushed from this workspace under the latest user instruction. Keep all new master work local; do not delete the older remote master branch without explicit request. The local parent pre-push hook also rejects master/private paths in user commits. The local BA-Exam/bo-ba-agent-eval kit is stage-0 planning only: no model/network execution, production actions, fake scores or signoff. Validate/plan/document only. Keep original private changes out of commits.

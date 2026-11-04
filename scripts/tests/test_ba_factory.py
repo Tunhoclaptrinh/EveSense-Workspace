@@ -58,6 +58,22 @@ a=p.parse_args()
             run_factory('doctor', root=self.root, factory=self.factory)
         self.assertFalse((self.factory / 'vendor').exists())
 
+    def test_eval_adapter_routes_only_to_local_design_tools(self):
+        with self.assertRaisesRegex(ValueError, 'has not been initialized'):
+            run_factory('eval-plan', root=self.root, factory=self.factory)
+        script = self.factory / 'bo-ba-agent-eval/scripts/kit.py'
+        script.parent.mkdir(parents=True)
+        script.write_text('''import argparse
+from pathlib import Path
+p=argparse.ArgumentParser()
+p.add_argument('command', choices=['validate','plan','render-docs'])
+p.add_argument('--workspace', type=Path, required=True)
+a=p.parse_args()
+(a.workspace/'eval-design-check.txt').write_text(a.command)
+''')
+        run_factory('eval-plan', root=self.root, factory=self.factory)
+        self.assertEqual((self.root / 'eval-design-check.txt').read_text(), 'plan')
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -32,3 +32,9 @@ Review diffs in the published repo. Commit/push only the reviewed product within
 After the published product is clean and committed, run `pnpm run ba:sync`, `pnpm run ba:verify` and runtime checks. Sync reads the published repo and records its public commit/hashes; it refuses runtime edits and rolls back on lock-write failure. It must not require the private factory to acquire a remote or upload private evidence.
 
 Push reviewed product commits first, then commit/push the parent's product gitlink, snapshot and lock with submodule checking. Transfer only reviewed runtime changes to feat/ba-user. Keep factory-only commands on feat/ba-master. Mobile Core protection remains in force.
+
+## Current delivery policy and BA eval design kit
+
+Latest owner instruction: push only feat/ba-user; keep all new master/factory/eval work local. Earlier remote master exists; do not delete it without an explicit request. Existing parent push instructions are subordinate to this restriction. No new public release is authorized by stage-0 initialization.
+
+The full factory now contains bo-ba-agent-eval: read its README/AGENTS and IMPLEMENTATION_PLAN for preparing a multi-model BA protocol with EveSense as the first project. Use validate/plan/render-docs only. Model profiles stay disabled and all metrics remain unknown; do not run agents/API providers or turn proposed thresholds into measured results. Official sources and local research references are indexed there; keep raw documents/evidence private. Only create a distributable new evaluation skill after later milestones establish working behavior and package evidence.

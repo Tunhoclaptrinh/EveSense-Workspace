@@ -42,7 +42,10 @@
     "ba:factory:package": "python3 -B scripts/ba_factory.py package",
     "ba:factory:doctor": "python3 -B scripts/ba_factory.py doctor",
     "ba:export": "python3 -B scripts/ba_factory.py export",
-    "ba:published:check": "python3 -B workshops/drawio-diagram-skills/skills/bpmn-drawio/scripts/run_checks.py"
+    "ba:published:check": "python3 -B workshops/drawio-diagram-skills/skills/bpmn-drawio/scripts/run_checks.py",
+    "ba:eval:validate": "python3 -B scripts/ba_factory.py eval-validate",
+    "ba:eval:plan": "python3 -B scripts/ba_factory.py eval-plan",
+    "ba:eval:docs": "python3 -B scripts/ba_factory.py eval-docs"
   },
   "engines": {
     "node": ">=22.11.0"

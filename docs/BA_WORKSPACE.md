@@ -42,9 +42,11 @@ BA-Exam/skills/<skill> + bài/test/tài liệu + vendor draw.io
   → ba:export (allowlist, chỉ sản phẩm)
   → drawio-diagram-skills (review, commit, push public main)
   → ba:sync (snapshot + public commit/hashes)
-  → EveSense feat/ba-master, rồi cập nhật snapshot riêng cho feat/ba-user
+  → EveSense feat/ba-master (local), rồi cập nhật riêng bản user được phép push
 ```
 
 BA Master/chủ repo có thể push sản phẩm đã review/kiểm thử trực tiếp lên main của repo sản phẩm khi quyền GitHub cho phép. Các lệnh cụ thể và cách chuyển đúng xưởng sang máy khác: [hướng dẫn trên nhánh master](https://github.com/Tunhoclaptrinh/EveSense-Workspace/blob/feat/ba-master/workshops/README.md).
 
 Xưởng local không phải submodule nên không có chữ S. Repo sản phẩm có chữ S. Không tự push BA-Exam, đề/PDF, tài liệu riêng hoặc vendor lên repo cha/public. Không tạo tag/release từ setup. Credentials, dữ liệu AVD và tùy chỉnh giao diện app vẫn thuộc từng máy.
+
+Chính sách mới: chỉ push feat/ba-user; bộ khởi tạo eval/master mới ở local. Xem USER_DELIVERY_POLICY.md. Remote master cũ không được xóa tự động.
