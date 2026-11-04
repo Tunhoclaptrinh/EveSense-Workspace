@@ -1,5 +1,13 @@
 # Quy Chuẩn Lập Trình & Bảo Trì (Code Conventions & Maintenance Rules)
 
+## Chống mất bản nháp — 05/11/2026
+
+Guard đóng chat là state cục bộ EveSenseHome: giữ cả composer đang sửa/đang gõ,
+ảnh/tệp và capture cho tới khi người dùng chọn bỏ. Dùng notice trong modal hiện
+có để nút dừng ghi âm vẫn truy cập được; Back đóng viewer trước rồi hủy notice.
+Không thêm persist/store protocol hoặc sửa Core/native/dependencies. Xem
+[báo cáo](../app/docs/eveSense/ho-so-du-an/bao-cao/ui-bao-ve-ban-nhap-2026-11-05/README.md).
+
 ## Photo và draft chat — 04/11/2026
 
 Phát triển cục bộ trong EveSenseHome: hook React quản lý draft, không thêm store

@@ -2,9 +2,10 @@
 
 # EveSense Workspace
 
-Mobile 04/11: Tác vụ có frame ảnh vuông, sửa/xóa lời nhắn trong draft và trình xem
-ảnh lớn với Chụp lại/Đổi ảnh. [Tham khảo Telegram/Locket và kiểm chứng](app/docs/eveSense/ho-so-du-an/bao-cao/ui-telegram-locket-2026-11-04/README.md):
-22 suites / 217 tests pass, lint/TypeScript sạch. Thay đổi nằm trong repo app;
+Mobile 05/11: Chat hỏi trước khi bỏ bản nháp, giữ chữ/ảnh/tệp khi tiếp tục sửa;
+Home có frame ảnh vuông, sửa/xóa lời nhắn và xem ảnh lớn với Chụp lại/Đổi ảnh.
+[Hướng dẫn và kiểm chứng mới](app/docs/eveSense/ho-so-du-an/bao-cao/ui-bao-ve-ban-nhap-2026-11-05/README.md):
+22 suites / 221 tests pass, lint/TypeScript sạch. Thay đổi nằm trong repo app;
 không cần cập nhật native hoặc dependencies.
 
 [Repo điều phối cho team](https://github.com/Tunhoclaptrinh/EveSense-Workspace), chứa hai Git submodule với lịch sử riêng:

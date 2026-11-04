@@ -5,6 +5,15 @@ description: Standard architectural patterns, unified state management, code con
 
 # React Native Universal Base App Skill
 
+### Mobile draft guard — 2026-11-05
+
+EveSenseHome asks before discarding unsent drafts, including file-only/unfinished
+advanced input and pending capture. Keep/Back preserve local state; viewer Back
+closes the photo first. The inline footer keeps recorder stop controls available.
+Do not implement persistence or change Core for this guard. Gates: 22 suites /
+221 tests, lint/TypeScript clean. See app docs:
+app/docs/eveSense/ho-so-du-an/bao-cao/ui-bao-ve-ban-nhap-2026-11-05/README.md.
+
 ### Mobile checkpoint — 2026-11-04
 
 EveSense Home's dispatch history adds local metadata search, counted status
@@ -22,7 +31,7 @@ CapturePhotoViewer stays inside the existing modal, hides background accessibili
 and preserves bytes/notes on cancelled retakes. Block opening during audio capture
 so stop controls stay visible. No Core/store/native changes.
 See app/docs/eveSense/ho-so-du-an/bao-cao/ui-telegram-locket-2026-11-04/README.md.
-App gates: 22 suites / 217 tests pass, lint/TypeScript clean; Android verified.
+Photo checkpoint gates: 22 suites / 217 tests pass, lint/TypeScript clean; Android verified.
 
 This skill documents the conventions, directory structure, state protocols, and development workflows for this project. Any AI assistant or developer working on this codebase must follow these guidelines.
 
