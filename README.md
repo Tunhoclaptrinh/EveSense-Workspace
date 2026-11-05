@@ -148,3 +148,13 @@ vẫn hiện dữ liệu cũ. Header thích ứng chữ lớn, không sửa Core
 workspace17tests pass. Android Light/Dark/360dp/font1.3 và keyboard đã rà; trả đúng
 Light/VI/small/control sm/header sm/272/0.85, hash toàn bộ2key/value giữ nguyên.
 Không gọi Make, không ghi fixture vào thiết bị; commit local, không push master.
+
+
+## Kho hội thoại & minh chứng dễ dùng hơn — 05/11/2026
+
+Home có tìm kiếm metadata không dấu, xem/đóng hồ sơ, phân trang hội thoại và
+preview ảnh/TXT. Dung lượng dễ đọc, lỗi đúng từng thao tác; xóa có xác nhận.
+Trạng thái Drive chưa xác nhận được phân biệt rõ; không tự gửi hoặc đồng bộ lại.
+Ô tìm kiếm tự cuộn trên bàn phím bằng scroll ref hiện có và đo vị trí viewport.
+Không sửa Core/store/native/dependencies. Lint0warnings/tsc0;31suites/324tests;
+workspace17tests pass. [Báo cáo và ảnh Android](app/docs/eveSense/ho-so-du-an/bao-cao/ui-archive-refinement-2026-11-05/README.md).

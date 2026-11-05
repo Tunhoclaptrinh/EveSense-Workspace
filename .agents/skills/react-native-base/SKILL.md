@@ -644,3 +644,22 @@ Use React.ComponentRef<typeof ScrollView> for RN0.87 refs, not the old class typ
 Android QA uses existing records only, restores exact preferences and compares all
 storage hashes; never inject successful Cloud events for screenshots. Evidence is
 in the ui-activity-refinement-2026-11-05 app dossier,30suites/313tests pass.
+
+
+### Evidence archive panel refinement — 2026-11-05
+
+Keep archive presentation in EveSenseHome/components/EvidenceArchivePanel;
+ArchiveContents handles bounded conversation/media previews, presentation.ts
+handles metadata search/status/size. Sort copies; preview3 entries, more10,
+collapse. Search metadata only; never eagerly read every archive. Message
+preview10/more10 must not truncate the full text sent to OS Share. Read/remove/
+share/Drive errors are separate; single-flight and lifecycle/revision guards
+prevent duplicate actions and stale reads. Deleting B preserves opened A.
+Keep confirmation, original media, Drive metadata and existing privacy/quota
+instructions. Pending Drive is not saved Drive or completed business work.
+For keyboard visibility use the existing Home scrollRef, the native wrapper ref,
+keyboardDidShow/onLayout and measured viewportTop + token spacing. Clean up
+keyboard listeners; do not edit shared keyboard/Base/native behavior.
+Styles stay in companion styles.ts. No store/schema/dependency changes.
+Android evidence and mocked failure/paging coverage live in the app dossier
+ui-archive-refinement-2026-11-05;31suites/324tests and workspace17 pass.
