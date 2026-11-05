@@ -628,3 +628,19 @@ Snapshot/foreground guards preserve screen lifecycle; fallback uses existing
 parser. Follow the native-runtime-2026-11-05 dossier for verified build/runtime
 scope, upstream checksum artifacts and pnpm postinstall recovery. iOS/physical
 inference/release require separate evidence; never infer them from unit mocks.
+
+
+### Recent activity refinement —2026-11-05
+
+Keep dispatch-history behavior local to EveSenseHome/DispatchHistoryPanel. Sort a
+copy and group visible results by device calendar day; show full year/time in
+expanded details. Header search is on-demand and clears keywords when closed,
+retaining status filter; reset scrolls the filter rail to All without animation.
+Preserve loaded rows on read failure, stale-read guards,3/10paging and all7receipt
+states. No resend/polling or storage protocol change. Row heading and explicit
+Details button share one expanded ID. Header actions stack for large fonts/narrow
+screens; all targets stay44dp and styles use companion StyleSheet/tokens.
+Use React.ComponentRef<typeof ScrollView> for RN0.87 refs, not the old class type.
+Android QA uses existing records only, restores exact preferences and compares all
+storage hashes; never inject successful Cloud events for screenshots. Evidence is
+in the ui-activity-refinement-2026-11-05 app dossier,30suites/313tests pass.

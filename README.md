@@ -135,3 +135,16 @@ Không tự tải weights; chưa bật download UI/inference, canInstall vẫn f
 Các mục deferred ở đợt catalog là lịch sử trước khi người dùng đổi quyết định.
 
 Xác minh sau duyệt: Android x86_64 build/install/JSI thật pass; lint0warnings/tsc0;30suites/309tests;workspace17tests. Hash toàn bộ2key/value giữ nguyên. Chưa tải/chạy model, iOS/release/thiết bị thật chưa xác minh.
+
+
+## Hoạt động gần đây gọn và đồng bộ —05/11/2026
+
+Panel Home nay gom theo ngày, nơi nhận/giờ chung dòng, tìm kiếm mở từ header và
+chạm tên lượt để mở chi tiết. Giữ đủ5filter, xem thêm/thu gọn, HTTP/mã sự kiện và
+phân biệt accepted/completed; bỏ lọc đưa All trở lại vùng nhìn thấy. Lỗi refresh
+vẫn hiện dữ liệu cũ. Header thích ứng chữ lớn, không sửa Core/store/native/deps.
+
+[Báo cáo, ảnh trước/sau và gallery](app/docs/eveSense/ho-so-du-an/bao-cao/ui-activity-refinement-2026-11-05/README.md). Lint0warnings/tsc0,30suites/313tests;
+workspace17tests pass. Android Light/Dark/360dp/font1.3 và keyboard đã rà; trả đúng
+Light/VI/small/control sm/header sm/272/0.85, hash toàn bộ2key/value giữ nguyên.
+Không gọi Make, không ghi fixture vào thiết bị; commit local, không push master.
