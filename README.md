@@ -103,3 +103,21 @@ tài liệu, báo cáo, biểu đồ và tài nguyên xem độc lập với xư
 có 5 BPMN view mới, 34 probe offline và báo cáo findings, quyết định/UAT/pilot forms.
 Scripts tái tạo ở case local BA-Exam/bai-tap/evesense-business-flows; không đổi source
 skill, runtime app hoặc blueprint. Chưa UAT đích và chưa chạy multi-model benchmark.
+
+
+## Kho workflow mở rộng — 05/11/2026
+
+Thư viện → Workflow nay đọc7 manifest phiên bản từ snapshot offline hoặc Gateway
+khi bấm; tìm không dấu/lọc provider, setup, inputs/outputs và OS Share sheet đường
+dẫn blueprint/guide. Cloud ghi setup_required; metadata không tự thực thi/cài scenario.
+Gateway có catalog/manifest/blueprint SHA256 và plan metadata not_executed. Không gửi
+credentials hoặc payload khi đọc danh mục. Runtime LLM native/dependencies **chưa
+được người dùng cho phép**, không cài llama.rn hoặc tải weights; parser giữ nguyên.
+Logic artifact pin/consent/guard/hash/cancel đã có11 tests mock, chưa nối UI/native.
+
+[Báo cáo và ảnh Android](app/docs/eveSense/ho-so-du-an/bao-cao/workflow-catalog-2026-11-05/README.md),
+[hành vi/việc tiếp theo](app/docs/eveSense/ho-so-du-an/tai-lieu/workflow-catalog-2026-11-05/README.md). Android đã thử HTTP local/Share/setup/filter và
+lỗi giữ danh mục; xóa QA, dừng server, hash toàn bộ2key/value storage khớp baseline.
+Không gọi Make/Gemini/Google thật, không đổi Core/common/store/native/dependencies.
+
+Kiểm định đợt catalog: lint0warnings/tsc0; app29suites/301tests; workspace17tests; Gateway13tests; blueprint06 thêm8tests đều pass. Commit local, không push master.

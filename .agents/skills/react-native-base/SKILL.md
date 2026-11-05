@@ -593,3 +593,23 @@ new BPMN views, restricted offline filter probes, findings and review/UAT/pilot
 forms. Its app-owned outputs live under dated *2026-11-04-chi-tiet* dossier groups.
 Use --workspace for private-factory portability. Keep production/multi-model runs
 pending, preserve the original diagrams and skill versions, and keep master local.
+
+
+### Workflow catalog and deferred model artifacts — 2026-11-05
+
+WorkflowCatalogPanel is feature-local to TemplateLibrary; styles use tokens in
+styles.ts. Bundled manifests are generated from server/src/modules/workflows/catalog
+by root pnpm workflows:sync; workflows:check verifies canonical blueprint hashes,
+Gateway asset copies and app snapshot. Validate strict bounded schemas; metadata
+cannot define executable/credential fields or mutate global routing/connections.
+Keep Cloud setup_required until independently configured/UAT. GET catalog is public
+reviewed metadata; manual reads never forward saved auth, cookies/device IDs or task
+payloads. Retain current catalog on failure; remote state stays screen-local.
+Sharing paths uses OS Share because existing Base clipboard is in-memory only.
+
+Native dependency/runtime proposal is deferred by explicit user decision. No weights
+or module integration. modelInstaller is an unwired port/guard factory with pinned
+package revisions, consent, fresh checks, size/hash verification, partial/atomic
+commit and scoped cancellation/removal; mock tests are not inference benchmarks.
+Preserve current Core/store/native/dependencies; broader past archive approval does
+not authorize this runtime. See the app dossier workflow-catalog-2026-11-05 report.

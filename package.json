@@ -49,7 +49,9 @@
     "ba:diagram:check": "python3 -B scripts/ba_factory.py check --skill ba-diagram-design",
     "ba:diagram:build": "python3 -B scripts/ba_factory.py diagram --skill ba-diagram-design",
     "ba:diagram:packet": "python3 -B scripts/ba_factory.py packet --skill ba-diagram-design",
-    "ba:diagram:package": "python3 -B scripts/ba_factory.py package --skill ba-diagram-design"
+    "ba:diagram:package": "python3 -B scripts/ba_factory.py package --skill ba-diagram-design",
+    "workflows:check": "node scripts/workflow-catalog.cjs check",
+    "workflows:sync": "node scripts/workflow-catalog.cjs sync"
   },
   "engines": {
     "node": ">=22.11.0"
