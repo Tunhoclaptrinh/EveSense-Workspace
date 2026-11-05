@@ -613,3 +613,18 @@ package revisions, consent, fresh checks, size/hash verification, partial/atomic
 commit and scoped cancellation/removal; mock tests are not inference benchmarks.
 Preserve current Core/store/native/dependencies; broader past archive approval does
 not authorize this runtime. See the app dossier workflow-catalog-2026-11-05 report.
+
+
+### Approved native runtime bridge — 2026-11-05
+
+The owner explicitly approved the previously deferred native proposal: pin
+llama.rn0.13.0-rc.9, update pnpm lock and necessary native autolink/build only.
+Keep common/navigation/store/RN and OS permissions unchanged. The native runtime
+probe lazily installs JSI and reads backend metadata, single-flight with a3s UI
+deadline; it never creates a model context or downloads weights. Linked status
+must remain distinct from hardware eligibility and inference readiness. The
+installer remains unwired/canInstall=false, so no misleading download action.
+Snapshot/foreground guards preserve screen lifecycle; fallback uses existing
+parser. Follow the native-runtime-2026-11-05 dossier for verified build/runtime
+scope, upstream checksum artifacts and pnpm postinstall recovery. iOS/physical
+inference/release require separate evidence; never infer them from unit mocks.

@@ -121,3 +121,17 @@ lỗi giữ danh mục; xóa QA, dừng server, hash toàn bộ2key/value storag
 Không gọi Make/Gemini/Google thật, không đổi Core/common/store/native/dependencies.
 
 Kiểm định đợt catalog: lint0warnings/tsc0; app29suites/301tests; workspace17tests; Gateway13tests; blueprint06 thêm8tests đều pass. Commit local, không push master.
+
+
+## Native runtime đã được duyệt — 05/11/2026
+
+Người dùng đã đổi lựa chọn trước và cho phép đúng proposal llama.rn0.13.0-rc.9,
+pnpm-lock, autolink/build native. Đã pin package, thêm keep rule ProGuard và probe
+JSI thật trong mục AI trên thiết bị; không sửa common/navigation/store/RN/quyền
+mic/camera. Runtime linked không đồng nghĩa model đã cài hoặc máy đủ tài nguyên.
+Không tự tải weights; chưa bật download UI/inference, canInstall vẫn false.
+
+[Phạm vi, pnpm và việc tiếp](app/docs/eveSense/ho-so-du-an/tai-lieu/native-runtime-2026-11-05/README.md) · [Build/Android và giới hạn](app/docs/eveSense/ho-so-du-an/bao-cao/native-runtime-2026-11-05/README.md).
+Các mục deferred ở đợt catalog là lịch sử trước khi người dùng đổi quyết định.
+
+Xác minh sau duyệt: Android x86_64 build/install/JSI thật pass; lint0warnings/tsc0;30suites/309tests;workspace17tests. Hash toàn bộ2key/value giữ nguyên. Chưa tải/chạy model, iOS/release/thiết bị thật chưa xác minh.
