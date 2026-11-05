@@ -5,6 +5,18 @@ description: Standard architectural patterns, unified state management, code con
 
 # React Native Universal Base App Skill
 
+### On-device AI preflight — 2026-11-05
+
+Settings reads volatile RAM/disk snapshots with existing FileAccess; no Core,
+store, native or dependency changes. Android /proc errors/iOS unknown memory fail
+closed; timeout and latest-request guards keep UI responsive. Initial language/
+resource profiles are candidates, not benchmarks. Hardware eligibility cannot
+enable installation without a tested runtime and pinned model artifacts. Current
+runtime is not_integrated; builtin_rules remain active, no model download/Cloud
+switch/preference writes. New native integration requires its own Rule0 approval.
+Gates26suites/280tests plus lint/TypeScript clean; see app dossier
+bao-cao/on-device-ai-2026-11-05/README.md and native proposal beside its tai-lieu.
+
 ### Evidence archive implementation — 2026-11-05
 
 Owner approved exactly types/evesense.ts, constants/evesenseTemplates.ts,

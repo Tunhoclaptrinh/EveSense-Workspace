@@ -2,6 +2,11 @@
 
 # EveSense Workspace
 
+AI trên thiết bị: Settings mới đo RAM/disk và cảnh báo/đề xuất model theo ngôn
+ngữ. Chưa tải weights/tích hợp native LLM; máy hiện1,44GiB RAM giữ parser.
+[Kiểm chứng và proposal runtime](app/docs/eveSense/ho-so-du-an/bao-cao/on-device-ai-2026-11-05/README.md).
+App **26 suites / 280 tests**, lint/tsc sạch; workspace **17/17**.
+
 [Kho hội thoại/minh chứng Local + Drive và 4 mẫu mới](app/docs/eveSense/ho-so-du-an/tai-lieu/kho-minh-chung-2026-11-05/IMPLEMENTATION_STATUS.md):
 mobile có lưu bền private files, gallery ảnh/TXT/hội thoại và metadata index v2;
 archive mặc định OFF. Lint/tsc sạch, **24 suites / 255 tests**, workspace **17/17**.
