@@ -31,8 +31,9 @@ Thumbs.db
 __pycache__/
 *.pyc
 
-# Optional workshop checkout may remain after switching from BA master.
+# Preserve an optional workshop left on disk when switching to the user branch.
+# BA master tracks this path explicitly as a gitlink.
 /workshops/drawio-diagram-skills/
 
-# Full BA-Exam factory stays local, including when switching role branches.
+# Full private authoring factory: local Git only, never part of parent commits.
 /workshops/BA-Exam/

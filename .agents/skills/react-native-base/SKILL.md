@@ -5,6 +5,63 @@ description: Standard architectural patterns, unified state management, code con
 
 # React Native Universal Base App Skill
 
+### On-device AI preflight — 2026-11-05
+
+Settings reads volatile RAM/disk snapshots with existing FileAccess; no Core,
+store, native or dependency changes. Android /proc errors/iOS unknown memory fail
+closed; timeout and latest-request guards keep UI responsive. Initial language/
+resource profiles are candidates, not benchmarks. Hardware eligibility cannot
+enable installation without a tested runtime and pinned model artifacts. Current
+runtime is not_integrated; builtin_rules remain active, no model download/Cloud
+switch/preference writes. New native integration requires its own Rule0 approval.
+Gates26suites/280tests plus lint/TypeScript clean; see app dossier
+bao-cao/on-device-ai-2026-11-05/README.md and native proposal beside its tai-lieu.
+
+### Evidence archive implementation — 2026-11-05
+
+Owner approved exactly types/evesense.ts, constants/evesenseTemplates.ts,
+utils/evesense.ts and hooks/useAppStore.ts. Four new presets stay opt-in/OFF.
+Persist v2 migrates v0/v1 and keeps only a bounded metadata index; immutable
+private files hold messages/media, with SHA-256, quota and transactional rollback.
+Local commit precedes Cloud. Never replay attempted events after timeout; require
+correlated event/policy and every requested Drive file ID before cloud_saved.
+Edge/local save avoids Cloud, legacy queue and history; Drive-only retains metadata
+without raw local messages/media. Backup remains configuration-only. Preserve
+common/navigation/native/dependencies and existing capture/draft guards.
+Gallery previews images/TXT and real captured messages/replies; PDF/audio are raw
+storage only, video is deferred. Blueprint 06 is a manual expense setup sample;
+other policies need configured workflows. Gates: 24 suites / 255 tests, lint and
+TypeScript clean. See app dossier kho-minh-chung-2026-11-05/IMPLEMENTATION_STATUS.md
+(use docs/eveSense/ho-so-du-an in app; prefix app/ in workspace).
+
+### Mobile draft guard — 2026-11-05
+
+EveSenseHome asks before discarding unsent drafts, including file-only/unfinished
+advanced input and pending capture. Keep/Back preserve local state; viewer Back
+closes the photo first. The inline footer keeps recorder stop controls available.
+Do not implement persistence or change Core for this guard. Gates: 22 suites /
+221 tests, lint/TypeScript clean. See app docs:
+app/docs/eveSense/ho-so-du-an/bao-cao/ui-bao-ve-ban-nhap-2026-11-05/README.md.
+
+### Mobile checkpoint — 2026-11-04
+
+EveSense Home's dispatch history adds local metadata search, counted status
+filters and expandable receipts using existing common components. This feature
+does not authorize store/native/common changes. Keep query, filters and paging
+in screen-local state; reading history must not replay or call Cloud. See the
+app skill/conventions and app/docs/eveSense/ho-so-du-an/bao-cao/ui-nhat-ky-2026-11-04/README.md.
+The friendly UI pass labels capture actions, presents short activity statuses and
+keeps technical receipts expandable. Mic press-out is not a completed press.
+Copilot owns its Modal status-bar/keyboard fix locally; do not change shared
+ScreenWrapper/native. Evidence: app/docs/eveSense/ho-so-du-an/bao-cao/ui-than-thien-2026-11-04/README.md.
+Photo/draft-chat pass: Home has a square photo-first frame; useDialogueDraft
+preserves parked composer text during edits and requires confirmation to delete.
+CapturePhotoViewer stays inside the existing modal, hides background accessibility
+and preserves bytes/notes on cancelled retakes. Block opening during audio capture
+so stop controls stay visible. No Core/store/native changes.
+See app/docs/eveSense/ho-so-du-an/bao-cao/ui-telegram-locket-2026-11-04/README.md.
+Photo checkpoint gates: 22 suites / 217 tests pass, lint/TypeScript clean; Android verified.
+
 This skill documents the conventions, directory structure, state protocols, and development workflows for this project. Any AI assistant or developer working on this codebase must follow these guidelines.
 
 ## 0. Intact Mobile Repository & Decoupled Architecture
@@ -502,3 +559,109 @@ Workspace/Gateway remotes are now provided by the owner: git@github.com:Tunhocla
 feat/ba-user ships a hash-locked published bpmn-drawio snapshot under .agents/skills/bpmn-drawio. Use pnpm run ba:verify and pnpm run ba:check; Python >=3.10 is required. feat/ba-master adds an independent skill workshop submodule. Read docs/BA_WORKSPACE.md. Keep app Core protected; skill development does not authorize app changes. Never ship .local/ba-archive, private coursework/PDFs or generated ba-output/ba-work data.
 
 Correction: the full BA factory is local workshops/BA-Exam (Git, draw.io vendor, docs, assignments and agent tests), not the published-product submodule. The owner keeps the factory local/no remote. User branches ship only a pinned product snapshot. Read docs/BA_WORKSPACE.md.
+
+BA master adds workshops/drawio-diagram-skills as an independent Git submodule and EveSense-BA-Master.code-workspace. pnpm run ba:source:check tests workshop source; pnpm run ba:sync requires a clean committed workshop, checks a packaged manifest and updates runtime/lock with rollback. setup-workspace.cjs now checks all declared submodules before checkout, including workshop edits. See workshops/README.md for standalone cloning and source-first push order; never publish the private BA-Exam archive.
+
+On BA master, ba-skill-maintainer routes skill-development work; bpmn-drawio handles ordinary BPMN modeling. Cross-machine clone/setup and standalone workshop clone were verified; results are in docs/BA_WORKSPACE_VERIFICATION_2026-11-04.md.
+
+BA Master/owner may push reviewed/tested skill source directly to the skill repository main when sharing is authorized and GitHub permits it; see workshops/README.md. Push the source first, then sync snapshot/lock/gitlink and push the workspace. Workspace branch names do not grant GitHub permissions, and source push does not imply tag/release creation.
+
+
+## Correct full BA factory integration — 04/11/2026
+
+Earlier notes naming the public-product submodule as the full workshop are superseded. The actual full factory is workshops/BA-Exam: local independent Git without remote, including draw.io vendor, private reference docs/PDFs, assignments and agent work areas. It is ignored and is never pushed. The submodule workshops/drawio-diagram-skills is only the published product. ba:source:check now runs the local factory; ba:factory:package and ba:export use its original release tools, exporting only allowed skill products. ba:sync still pins the clean committed public product. Read factory AGENTS.md and workshops/README.md; preserve its original unfinished work. GitHub clones need a separate private factory transfer.
+
+Current user-only publication policy: only feat/ba-user may be pushed; all new master work stays local. The parent pre-push hook blocks other refs and known master/private paths. BA-Exam/bo-ba-agent-eval is an initialized local design kit with config/evidence validation, dry planning and docs preview only; no live model execution or BA scoring. Root pnpm ba:eval:validate/plan/docs commands route to it. Keep app and runtime skill unchanged; do not publish this kit as a completed skill.
+
+BA diagram-first candidate (04/11/2026): the owner clarified that BA skills mainly
+produce diagrams. Local BA-Exam/skills/ba-diagram-design now builds editable UML Use
+Case and conceptual ERD with normal/color variants, source mapping and review forms.
+BPMN remains in bpmn-drawio. Root pnpm ba:diagram:check/build/packet/package commands
+route to this private source through ba_factory.py; no automatic export/runtime sync.
+EveSense has a draft case with three diagrams, six variants and actual PNG/SVG/PDF
+plus a captured gallery. Selected structural checks, image inspection, owner signoff
+and model evaluation are distinct; this is not a full UML validator or benchmark.
+Read docs/BA_DIAGRAM_SKILL_2026-11-04.md. The candidate/factory/master remain local;
+no mobile code, Core or existing user snapshot is changed.
+
+App-owned project outputs now use app/docs/eveSense/ho-so-du-an/README.md as the
+central index (tai-lieu, bao-cao, bieu-do, tai-nguyen). The selected EveSense diagram
+handover is copied there with provenance and portable links; it works without the
+private factory. Keep reusable skill source/vendor in BA-Exam and project drafts
+clearly labeled. No runtime behavior or Core change is implied by this docs layout.
+
+The detailed EveSense case in BA-Exam/bai-tap/evesense-business-flows creates five
+new BPMN views, restricted offline filter probes, findings and review/UAT/pilot
+forms. Its app-owned outputs live under dated *2026-11-04-chi-tiet* dossier groups.
+Use --workspace for private-factory portability. Keep production/multi-model runs
+pending, preserve the original diagrams and skill versions, and keep master local.
+
+
+### Workflow catalog and deferred model artifacts — 2026-11-05
+
+WorkflowCatalogPanel is feature-local to TemplateLibrary; styles use tokens in
+styles.ts. Bundled manifests are generated from server/src/modules/workflows/catalog
+by root pnpm workflows:sync; workflows:check verifies canonical blueprint hashes,
+Gateway asset copies and app snapshot. Validate strict bounded schemas; metadata
+cannot define executable/credential fields or mutate global routing/connections.
+Keep Cloud setup_required until independently configured/UAT. GET catalog is public
+reviewed metadata; manual reads never forward saved auth, cookies/device IDs or task
+payloads. Retain current catalog on failure; remote state stays screen-local.
+Sharing paths uses OS Share because existing Base clipboard is in-memory only.
+
+Native dependency/runtime proposal is deferred by explicit user decision. No weights
+or module integration. modelInstaller is an unwired port/guard factory with pinned
+package revisions, consent, fresh checks, size/hash verification, partial/atomic
+commit and scoped cancellation/removal; mock tests are not inference benchmarks.
+Preserve current Core/store/native/dependencies; broader past archive approval does
+not authorize this runtime. See the app dossier workflow-catalog-2026-11-05 report.
+
+
+### Approved native runtime bridge — 2026-11-05
+
+The owner explicitly approved the previously deferred native proposal: pin
+llama.rn0.13.0-rc.9, update pnpm lock and necessary native autolink/build only.
+Keep common/navigation/store/RN and OS permissions unchanged. The native runtime
+probe lazily installs JSI and reads backend metadata, single-flight with a3s UI
+deadline; it never creates a model context or downloads weights. Linked status
+must remain distinct from hardware eligibility and inference readiness. The
+installer remains unwired/canInstall=false, so no misleading download action.
+Snapshot/foreground guards preserve screen lifecycle; fallback uses existing
+parser. Follow the native-runtime-2026-11-05 dossier for verified build/runtime
+scope, upstream checksum artifacts and pnpm postinstall recovery. iOS/physical
+inference/release require separate evidence; never infer them from unit mocks.
+
+
+### Recent activity refinement —2026-11-05
+
+Keep dispatch-history behavior local to EveSenseHome/DispatchHistoryPanel. Sort a
+copy and group visible results by device calendar day; show full year/time in
+expanded details. Header search is on-demand and clears keywords when closed,
+retaining status filter; reset scrolls the filter rail to All without animation.
+Preserve loaded rows on read failure, stale-read guards,3/10paging and all7receipt
+states. No resend/polling or storage protocol change. Row heading and explicit
+Details button share one expanded ID. Header actions stack for large fonts/narrow
+screens; all targets stay44dp and styles use companion StyleSheet/tokens.
+Use React.ComponentRef<typeof ScrollView> for RN0.87 refs, not the old class type.
+Android QA uses existing records only, restores exact preferences and compares all
+storage hashes; never inject successful Cloud events for screenshots. Evidence is
+in the ui-activity-refinement-2026-11-05 app dossier,30suites/313tests pass.
+
+
+### Evidence archive panel refinement — 2026-11-05
+
+Keep archive presentation in EveSenseHome/components/EvidenceArchivePanel;
+ArchiveContents handles bounded conversation/media previews, presentation.ts
+handles metadata search/status/size. Sort copies; preview3 entries, more10,
+collapse. Search metadata only; never eagerly read every archive. Message
+preview10/more10 must not truncate the full text sent to OS Share. Read/remove/
+share/Drive errors are separate; single-flight and lifecycle/revision guards
+prevent duplicate actions and stale reads. Deleting B preserves opened A.
+Keep confirmation, original media, Drive metadata and existing privacy/quota
+instructions. Pending Drive is not saved Drive or completed business work.
+For keyboard visibility use the existing Home scrollRef, the native wrapper ref,
+keyboardDidShow/onLayout and measured viewportTop + token spacing. Clean up
+keyboard listeners; do not edit shared keyboard/Base/native behavior.
+Styles stay in companion styles.ts. No store/schema/dependency changes.
+Android evidence and mocked failure/paging coverage live in the app dossier
+ui-archive-refinement-2026-11-05;31suites/324tests and workspace17 pass.

@@ -1,8 +1,12 @@
 [submodule "app"]
 	path = app
 	url = git@github.com:Tunhoclaptrinh/App-CrossPlatform.git
-	branch = feat/evesense
+	branch = main
 [submodule "server"]
 	path = server
 	url = git@github.com:Tunhoclaptrinh/EveSense-Gateway.git
+	branch = main
+[submodule "workshops/drawio-diagram-skills"]
+	path = workshops/drawio-diagram-skills
+	url = git@github.com:Tunhoclaptrinh/drawio-diagram-skills.git
 	branch = main

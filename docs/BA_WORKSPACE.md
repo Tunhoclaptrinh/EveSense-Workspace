@@ -1,5 +1,7 @@
 # BA user và BA master: đúng xưởng, đúng sản phẩm
 
+> Từ 10/12/2026 mỗi repo chỉ còn một nhánh `main` (workspace, app, server). Các đoạn nhắc `feat/ba-user`, `feat/ba-master` hoặc `feat/evesense` là lịch sử; nhánh cũ còn trên tag `archive/*`. BA-Exam vẫn chỉ giữ local, không push.
+
 Nhánh `main` của EveSense giữ nền hiện có. Hai nhánh BA dùng app/server cùng gitlinks; không sửa Core mobile.
 
 | Thành phần | Vai trò | Chia sẻ hiện tại |
@@ -13,7 +15,7 @@ Trước đây đã gọi nhầm repo sản phẩm là xưởng. BA-Exam mới l
 ## Nhánh BA user
 
 ```bash
-git clone --branch feat/ba-user --recurse-submodules git@github.com:Tunhoclaptrinh/EveSense-Workspace.git
+git clone --branch main --recurse-submodules git@github.com:Tunhoclaptrinh/EveSense-Workspace.git
 cd EveSense-Workspace
 pnpm run setup
 pnpm run ba:verify
@@ -25,7 +27,7 @@ Nhánh này dùng snapshot, không có xưởng. Nếu chỉ dùng sơ đồ th�
 ## Nhánh BA master
 
 ```bash
-git clone --branch feat/ba-master --recurse-submodules git@github.com:Tunhoclaptrinh/EveSense-Workspace.git
+git clone --branch main --recurse-submodules git@github.com:Tunhoclaptrinh/EveSense-Workspace.git
 cd EveSense-Workspace
 pnpm run setup
 ```
@@ -42,7 +44,7 @@ BA-Exam/skills/<skill> + bài/test/tài liệu + vendor draw.io
   → ba:export (allowlist, chỉ sản phẩm)
   → drawio-diagram-skills (review, commit, push public main)
   → ba:sync (snapshot + public commit/hashes)
-  → EveSense feat/ba-master, rồi cập nhật snapshot riêng cho feat/ba-user
+  → commit vào main của workspace
 ```
 
 BA Master/chủ repo có thể push sản phẩm đã review/kiểm thử trực tiếp lên main của repo sản phẩm khi quyền GitHub cho phép. Các lệnh cụ thể và cách chuyển đúng xưởng sang máy khác: [hướng dẫn trên nhánh master](https://github.com/Tunhoclaptrinh/EveSense-Workspace/blob/feat/ba-master/workshops/README.md).

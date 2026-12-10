@@ -1,5 +1,7 @@
 # EveSense: repo workspace và thiết lập cho team
 
+> Từ 10/12/2026 mỗi repo chỉ còn một nhánh `main` (workspace, app, server). Các đoạn nhắc `feat/ba-user`, `feat/ba-master` hoặc `feat/evesense` là lịch sử; nhánh cũ còn trên tag `archive/*`. BA-Exam vẫn chỉ giữ local, không push.
+
 Cập nhật 04/11/2026. Hai repo đã được chủ tài khoản tạo: [EveSense-Workspace](https://github.com/Tunhoclaptrinh/EveSense-Workspace) và [EveSense-Gateway](https://github.com/Tunhoclaptrinh/EveSense-Gateway). Repo mobile [App-CrossPlatform](https://github.com/Tunhoclaptrinh/App-CrossPlatform/tree/feat/evesense) giữ nguyên lịch sử và nhánh `feat/evesense`. Git remotes dùng SSH; `.gitmodules` trỏ về đúng repo con.
 
 Git push/pull/clone dùng SSH đang hoạt động, **không cần GitHub CLI đăng nhập**. GitHub CLI chỉ cần khi muốn tạo repo hoặc quản lý repo qua API; không chạy lại lệnh tạo hai repo này.
@@ -9,7 +11,7 @@ Git push/pull/clone dùng SSH đang hoạt động, **không cần GitHub CLI đ
 | Repo local | Remote `origin` | Nhánh / upstream |
 | --- | --- | --- |
 | Workspace root | `git@github.com:Tunhoclaptrinh/EveSense-Workspace.git` | `main` → `origin/main` |
-| `app/` | `git@github.com:Tunhoclaptrinh/App-CrossPlatform.git` | `feat/evesense` → `origin/feat/evesense` |
+| `app/` | `git@github.com:Tunhoclaptrinh/App-CrossPlatform.git` | `main` → `origin/main` |
 | `server/` | `git@github.com:Tunhoclaptrinh/EveSense-Gateway.git` | `main` → `origin/main` |
 
 Không cần tạo repo lại. Dùng `git remote -v`, `git -C app remote -v` và `git -C server remote -v` để kiểm tra URL trên máy mình. `.gitmodules` chứa URL dùng khi clone mới; nếu chủ sở hữu đổi URL, cập nhật file này, commit và chạy `git submodule sync --recursive`.
@@ -62,11 +64,11 @@ Docker chỉ cần cho hai chế độ Docker. `dev:doctor` cũng kiểm tra Doc
 Submodule clone mặc định ở detached HEAD. Chuyển sang nhánh trước khi sửa/commit:
 
 ```bash
-git -C app switch feat/evesense
+git -C app switch main
 git -C server switch main
 ```
 
-Nếu local chưa có nhánh, dùng `git -C app switch --track origin/feat/evesense` hoặc `git -C server switch --track origin/main`. Kiểm tra `git status` và `git log` trước khi pull; nhánh có thể mới hơn commit workspace ghim. Phát triển theo nhánh tính năng và PR của team; ví dụ `git -C app switch -c feat/my-task`. Repo mobile `main` là Base dùng chung, không đưa thay đổi EveSense trực tiếp vào đó.
+Nếu local chưa có nhánh, dùng `git -C app switch main` hoặc `git -C server switch --track origin/main`. Kiểm tra `git status` và `git log` trước khi pull; nhánh có thể mới hơn commit workspace ghim. Phát triển theo nhánh tính năng và PR của team; ví dụ `git -C app switch -c feat/my-task`. Repo mobile `main` chứa cả Base và EveSense; mốc Base trước EveSense là tag `archive/base/pre-evesense`.
 
 ## Đồng bộ và chia sẻ thay đổi
 

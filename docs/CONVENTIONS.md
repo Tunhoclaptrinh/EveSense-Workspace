@@ -1,5 +1,57 @@
 # Quy Chuẩn Lập Trình & Bảo Trì (Code Conventions & Maintenance Rules)
 
+## Kiểm tra AI trên thiết bị — 05/11/2026
+
+OnDeviceAiPanel ở Settings dùng snapshot read-only trong component, không tạo
+persist/global store khác. DeviceProbe đọc Android /proc/meminfo + FileAccess.df,
+không có RAM iOS thì unknown/fail-closed. Probe timeout3s, chặn dữ liệu sai/cũ,
+recheck/foreground mới đọc lại. Không tải model, đổi routing hoặc gửi Cloud.
+Candidate ngôn ngữ/RAM/disk là ngân sách an toàn ban đầu, chưa phải benchmark.
+`hardwareEligible` không đủ để mở installer; runtime hiện not_integrated nên
+canInstall=false. Không gọi keyword parser là LLM; text model không nhận ảnh/
+audio. Thêm engine/dependency/native cần duyệt Rule0 riêng, không kế thừa quyền
+bốn file Core của archive. [Báo cáo](../app/docs/eveSense/ho-so-du-an/bao-cao/on-device-ai-2026-11-05/README.md).
+
+
+## Kho minh chứng Local + Drive — 05/11/2026
+
+Mobile triển khai 4 preset opt-in, private files và metadata index Zustand v2 theo
+đúng 4 file Core/protocol được duyệt. Không sửa common/navigation/native/dependencies.
+Không thêm storage listeners hoặc đưa raw media/hội thoại vào store/config backup.
+Lưu local trước Cloud; receipt phải khớp event/policy và đủ file IDs. Edge và thao tác
+Chỉ lưu hồ sơ trên máy không gọi Cloud; không tự replay khi timeout/mất receipt.
+Blueprint 06 canonical ở server/deploy/make hỗ trợ hóa đơn một ảnh, snapshot lời nhắn
+opt-in và Sheets links. Ba policy khác có guide, chưa có scenario đã triển khai.
+Không gọi static checks là Make/OCR/Google UAT. Video và preview PDF/audio tách sau.
+Xem [kiểm chứng app](../app/docs/eveSense/ho-so-du-an/tai-lieu/kho-minh-chung-2026-11-05/IMPLEMENTATION_STATUS.md).
+
+## Chống mất bản nháp — 05/11/2026
+
+Guard đóng chat là state cục bộ EveSenseHome: giữ cả composer đang sửa/đang gõ,
+ảnh/tệp và capture cho tới khi người dùng chọn bỏ. Dùng notice trong modal hiện
+có để nút dừng ghi âm vẫn truy cập được; Back đóng viewer trước rồi hủy notice.
+Không thêm persist/store protocol hoặc sửa Core/native/dependencies. Xem
+[báo cáo](../app/docs/eveSense/ho-so-du-an/bao-cao/ui-bao-ve-ban-nhap-2026-11-05/README.md).
+
+## Photo và draft chat — 04/11/2026
+
+Phát triển cục bộ trong EveSenseHome: hook React quản lý draft, không thêm store
+hoặc persist protocol. Sửa phải giữ composer chưa hoàn tất; xóa cần xác nhận,
+không tác động dữ liệu tại đích. Viewer là overlay của modal hiện có, ẩn nội dung
+phía sau khỏi touch/trợ năng. Không đổi Core/native/dependencies. Tài liệu và ảnh:
+[đợt Telegram/Locket](../app/docs/eveSense/ho-so-du-an/bao-cao/ui-telegram-locket-2026-11-04/README.md).
+
+## Checkpoint mobile — 04/11/2026
+
+Nhật ký gửi được mở rộng cục bộ tại `app/src/screens/EveSenseHome`, chỉ đọc
+metadata; bộ lọc/từ khóa/phân trang không thêm store, mạng hoặc replay. Quy ước
+và ảnh kiểm chứng ở [báo cáo UI app](../app/docs/eveSense/ho-so-du-an/bao-cao/ui-than-thien-2026-11-04/README.md).
+Các nút Home có nhãn; mic chỉ chạy ở completed press, hoạt động có nhãn ngắn
+và chi tiết đầy đủ. Xử lý keyboard/status bar của Copilot chỉ áp dụng trong modal
+tính năng, không đổi Base/native.
+Commit repo app trước, sau đó cập nhật gitlink tại workspace; checkpoint này giữ
+local theo chính sách nhánh hiện tại.
+
 ## 0. Quy Tắc Bất Khả Xâm Phạm: Không Tự Ý Sửa Đổi Code Base & Component Core (Phải Xin Phép Trước)
 
 - **TUYỆT ĐỐI KHÔNG TỰ Ý SỬA ĐỔI, XÓA BỎ HOẶC THAY ĐỔI HÀNH VI** của các Component Core (`src/components/common/`: `AppHeader`, `AppButton`, `AppScreenLayout`, `ScreenWrapper`, `AppCard`, `AppText`, `AppInput`, `AppBottomNav`, `AppSearchBar`...), các hooks nền tảng hoặc cấu trúc Base khi chưa được người dùng cho phép rõ ràng.
@@ -505,3 +557,112 @@ Remote workspace: `git@github.com:Tunhoclaptrinh/EveSense-Workspace.git`; remote
 Dùng pnpm tại workspace root (pnpm run setup, pnpm run dev; không dùng pnpm setup vì trùng lệnh tích hợp của pnpm). feat/ba-user chứa snapshot .agents/skills/bpmn-drawio theo ba/skill-lock.json; xác minh bằng pnpm run ba:verify. feat/ba-master bổ sung xưởng Git riêng, không sửa trực tiếp snapshot để phát triển. Runtime skill giữ license/NOTICE. .local/, ba-work/ và ba-output/ chứa dữ liệu local bị ignore. Tham khảo docs/BA_WORKSPACE.md; không đưa BA-Exam/PDF/bài nộp lên Git team.
 
 Mô hình BA hiện hành: xưởng đầy đủ workshops/BA-Exam chỉ local/no remote; workshops/drawio-diagram-skills là repo sản phẩm trên master; nhánh user chỉ dùng snapshot. Các ghi chú trước đây coi product submodule là toàn bộ xưởng được thay bởi docs/BA_WORKSPACE.md.
+
+BA master: xưởng workshops/drawio-diagram-skills là submodule được ghim; tạo nhánh source trước khi sửa. pnpm run ba:sync chỉ đọc xưởng đã commit/sạch và bảo vệ runtime/lock bằng kiểm tra hashes + rollback. Setup phải kiểm tra mọi submodule khai báo trong .gitmodules, gồm xưởng, trước checkout. Không merge cả nhánh master vào user; chuyển riêng snapshot/lock đã review.
+
+Master có meta-skill ba-skill-maintainer cho nhiệm vụ phát triển skill; tác vụ vẽ/rà quy trình dùng bpmn-drawio. Metadata/README không thay thế tests hoặc xác nhận nghiệp vụ.
+
+BA Master hỗ trợ push source đã kiểm thử trực tiếp main của repo skill khi được người dùng cho phép chia sẻ trong tác vụ và quyền GitHub cho phép. Không suy ra quyền từ tên nhánh/role, không bắt buộc PR nếu repo không yêu cầu. Push source trước, cập nhật snapshot/lock/gitlink rồi push repo cha; tag/release là thao tác riêng.
+
+
+## Sửa mô hình xưởng BA — 04/11/2026
+
+Các ghi chú trước đây gọi workshops/drawio-diagram-skills là xưởng được thay bằng: workshops/BA-Exam mới là xưởng local gốc đầy đủ, có .git và vendor/tài liệu/bài tập/agent fixtures; không có remote, không push. workshops/drawio-diagram-skills là submodule sản phẩm public. ba:source:check đọc BA-Exam; ba:factory:package đóng gói; ba:export gọi exporter gốc với --repo rõ ràng và --khong-vi-du; ba:sync chỉ đọc sản phẩm đã commit để lưu public SHA/hashes. Không yêu cầu xưởng local có origin. Trước khi làm việc trong xưởng phải đọc AGENTS.md của BA-Exam; giữ dữ liệu riêng và ba file sửa dở.
+
+
+## User-only delivery và BA eval stage 0 — 04/11/2026
+
+Chỉ push feat/ba-user theo yêu cầu mới; master mới chỉ commit local. Hook pre-push local của repo cha chặn ref khác và các đường dẫn master/private lẫn vào user; không sửa hook repo sản phẩm hay Git global. Xưởng/kit eval nằm local. Stage 0 chỉ validate config/evidence hashes, dry plan và render tài liệu; model profiles disabled, score/cost/latency null, không có runner API. Không merge kit hoặc meta-skill master vào user. Nguồn chính thức, hồ sơ EveSense, rubric và readiness gates nằm trong BA-Exam/bo-ba-agent-eval.
+
+## BA diagram candidate — 04/11/2026
+
+Theo yêu cầu làm rõ, đầu ra BA chính là biểu đồ. Source mới ở
+`workshops/BA-Exam/skills/ba-diagram-design`: Use Case/ERD editable normal/color,
+form ngắn và kiểm tra có phạm vi; BPMN tiếp tục dùng bpmn-drawio. `ba_factory.py`
+thêm diagram/packet để pnpm chuyển đúng arguments tới source local, không tự
+download/publish/sync runtime. Các bài thật nằm trong `bai-tap/<case>/bai-lam/by-<author>`;
+package chỉ skill và synthetic fixtures. Screenshot/render phải gắn source hashes,
+đã mở xem ảnh; không dùng BPMN auditor như bằng chứng UML/ERD đầy đủ. Đổi loại diagram
+cần notation reference, positive/negative tests và ví dụ render thật. Tham khảo
+[hướng dẫn](BA_DIAGRAM_SKILL_2026-11-04.md). Không có thay đổi mobile Core/Base.
+
+Hồ sơ dự án app dùng `app/docs/eveSense/ho-so-du-an/` với bốn nhóm tai-lieu,
+bao-cao, bieu-do và tai-nguyen. Chuyển có chọn lọc đầu ra EveSense cùng provenance;
+không đưa môi trường xưởng, mã skill/vendor hoặc tài liệu private vào app. Gallery
+và chỉ mục trong hồ sơ phải hoạt động khi clone riêng mobile.
+
+Case nghiệp vụ chi tiết dùng scripts riêng của đề trong BA-Exam, hỗ trợ --workspace
+khi xưởng ở máy/vị trí khác. Export chỉ artifact dự án; audit path chuyển thành
+relative, cache/renderer/source xưởng không vào app. Chỉ diễn giải các operator
+filter được hỗ trợ với dữ liệu tổng hợp, fail khi gặp operator lạ; phát hiện gap
+không đồng nghĩa Make production đã chạy lỗi. Mock/local checks không ký thay UAT.
+
+
+### Workflow catalog and deferred model artifacts — 2026-11-05
+
+WorkflowCatalogPanel is feature-local to TemplateLibrary; styles use tokens in
+styles.ts. Bundled manifests are generated from server/src/modules/workflows/catalog
+by root pnpm workflows:sync; workflows:check verifies canonical blueprint hashes,
+Gateway asset copies and app snapshot. Validate strict bounded schemas; metadata
+cannot define executable/credential fields or mutate global routing/connections.
+Keep Cloud setup_required until independently configured/UAT. GET catalog is public
+reviewed metadata; manual reads never forward saved auth, cookies/device IDs or task
+payloads. Retain current catalog on failure; remote state stays screen-local.
+Sharing paths uses OS Share because existing Base clipboard is in-memory only.
+
+Native dependency/runtime proposal is deferred by explicit user decision. No weights
+or module integration. modelInstaller is an unwired port/guard factory with pinned
+package revisions, consent, fresh checks, size/hash verification, partial/atomic
+commit and scoped cancellation/removal; mock tests are not inference benchmarks.
+Preserve current Core/store/native/dependencies; broader past archive approval does
+not authorize this runtime. See the app dossier workflow-catalog-2026-11-05 report.
+
+
+### Approved native runtime bridge — 2026-11-05
+
+The owner explicitly approved the previously deferred native proposal: pin
+llama.rn0.13.0-rc.9, update pnpm lock and necessary native autolink/build only.
+Keep common/navigation/store/RN and OS permissions unchanged. The native runtime
+probe lazily installs JSI and reads backend metadata, single-flight with a3s UI
+deadline; it never creates a model context or downloads weights. Linked status
+must remain distinct from hardware eligibility and inference readiness. The
+installer remains unwired/canInstall=false, so no misleading download action.
+Snapshot/foreground guards preserve screen lifecycle; fallback uses existing
+parser. Follow the native-runtime-2026-11-05 dossier for verified build/runtime
+scope, upstream checksum artifacts and pnpm postinstall recovery. iOS/physical
+inference/release require separate evidence; never infer them from unit mocks.
+
+
+### Recent activity refinement —2026-11-05
+
+Keep dispatch-history behavior local to EveSenseHome/DispatchHistoryPanel. Sort a
+copy and group visible results by device calendar day; show full year/time in
+expanded details. Header search is on-demand and clears keywords when closed,
+retaining status filter; reset scrolls the filter rail to All without animation.
+Preserve loaded rows on read failure, stale-read guards,3/10paging and all7receipt
+states. No resend/polling or storage protocol change. Row heading and explicit
+Details button share one expanded ID. Header actions stack for large fonts/narrow
+screens; all targets stay44dp and styles use companion StyleSheet/tokens.
+Use React.ComponentRef<typeof ScrollView> for RN0.87 refs, not the old class type.
+Android QA uses existing records only, restores exact preferences and compares all
+storage hashes; never inject successful Cloud events for screenshots. Evidence is
+in the ui-activity-refinement-2026-11-05 app dossier,30suites/313tests pass.
+
+
+### Evidence archive panel refinement — 2026-11-05
+
+Keep archive presentation in EveSenseHome/components/EvidenceArchivePanel;
+ArchiveContents handles bounded conversation/media previews, presentation.ts
+handles metadata search/status/size. Sort copies; preview3 entries, more10,
+collapse. Search metadata only; never eagerly read every archive. Message
+preview10/more10 must not truncate the full text sent to OS Share. Read/remove/
+share/Drive errors are separate; single-flight and lifecycle/revision guards
+prevent duplicate actions and stale reads. Deleting B preserves opened A.
+Keep confirmation, original media, Drive metadata and existing privacy/quota
+instructions. Pending Drive is not saved Drive or completed business work.
+For keyboard visibility use the existing Home scrollRef, the native wrapper ref,
+keyboardDidShow/onLayout and measured viewportTop + token spacing. Clean up
+keyboard listeners; do not edit shared keyboard/Base/native behavior.
+Styles stay in companion styles.ts. No store/schema/dependency changes.
+Android evidence and mocked failure/paging coverage live in the app dossier
+ui-archive-refinement-2026-11-05;31suites/324tests and workspace17 pass.
