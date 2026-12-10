@@ -28,9 +28,17 @@
     "lint": "cd app && pnpm run lint && cd ../server && npm run lint",
     "tsc": "cd app && npx tsc --noEmit && cd ../server && npx tsc --noEmit",
     "setup": "node scripts/setup-workspace.cjs",
-    "workspace:test": "node --test scripts/*.test.cjs"
+    "workspace:test": "node --test scripts/*.test.cjs",
+    "ba:verify": "python3 -B scripts/ba_skills.py verify",
+    "ba:check": "python3 -B scripts/ba_skills.py check",
+    "ba:doctor": "python3 -B scripts/ba_skills.py doctor",
+    "ba:package": "python3 -B scripts/ba_skills.py package",
+    "ba:render": "python3 -B scripts/ba_skills.py render",
+    "ba:audit": "python3 -B scripts/ba_skills.py audit",
+    "ba:test": "python3 -B -m unittest discover -s scripts/tests -p 'test_ba*.py'"
   },
   "engines": {
     "node": ">=22.11.0"
-  }
+  },
+  "packageManager": "pnpm@12.11.2"
 }

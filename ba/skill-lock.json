@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "skills": {
+    "bpmn-drawio": {
+      "repository": "git@github.com:Tunhoclaptrinh/drawio-diagram-skills.git",
+      "commit": "9cd44648c0aa908a79732322f2d6b2c1c71285bc",
+      "version": "1.0.0-rc.2",
+      "files": {
+        "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "NOTICE": "46f98bfe927f171b75d4c824486d0a839ccd56bd7ffaa5a671bf859375479c40",
+        "README.md": "00dc3990395670b0ec5306cb3ad408795207fccc1d011ff797f0c5ccc1c399a5",
+        "SKILL.md": "d0a3e57555c14a2e2503586349829a32fd57bd8cea3e84cea251d6a21eb88596",
+        "THIRD_PARTY_NOTICES.md": "148c4e266e14398ee25e506e6d1da2393a215d5cbc0e3ed89fda376a98e46d40",
+        "VERSION": "0c654c00f94741d78169de333d4d9e866be0667b41f9c54cafe3c6b700b15a43",
+        "agents/openai.yaml": "ea113a9650f6ce5d124725942e3a44ad41fb818d5246a5527a575e316efa9c71",
+        "assets/bpmn-patterns-color.drawio": "5f84e0ff2e4203119a7f21cb5b05b8da3473ee542d1f4937d17cadd1862db5a0",
+        "assets/bpmn-patterns.drawio": "88b8f7b08da72621144315350f0966c1a1cc65a3a4e1e953fe156ff1b8ba23aa",
+        "assets/drawio-source.json": "6fcc2e53437574bd9c306b35f29d603b4f439201d20c8c6408db22f1bb8d374e",
+        "assets/themes/bizagi-inspired.json": "1142f48ddd8211de133cd812a97f974551774ec69b4cf89447d5c18f242ef41c",
+        "assets/themes/monochrome.json": "c6765c5cd499a113badb52626ca6319dd425336d2e5bacfdf99ec102572aed81",
+        "assets/themes/tool-convention.json": "d54ff7c6f32ed344234c3571a6cacc926caa8d142d41b5b9a826c7910a8996b1",
+        "references/bpmn-rules.md": "298d72ad570d00d23633622f8bbbbea790b25d140edba06f83824191bac73634",
+        "references/business-review.md": "121b14cee21a9a2f8a3989a80db444f31b0faa634b8b12d89dfb69704a31d963",
+        "references/coverage.md": "97b741ccafee7d1888741ad592c65e404a3fa17738c9a404ac8fe4680b31aab9",
+        "references/drawio-workflow.md": "e0bb97b9d9da011b00794012dbd1e93caed5d1743a4bdf898a609a23c490f5b1",
+        "references/output-contract.md": "60dfa4a89a5c49aa64251a861036c3604dd4a6466dc579543629d1c1321d1a5e",
+        "references/patterns.md": "8d4a8a582a769c8833f8595605dce1421fc6381260b940f1b22431cfba492d2f",
+        "references/publication-plan.md": "a448d21bced9d4ded42aa611235e5cc9e2e380d3bebd8466c78b9208c249c549",
+        "references/themes.md": "7c742b2199a4643a2b3f54c5464210304941237305c959ed2c8c70210b663d66",
+        "scripts/audit_drawio.py": "37d611b85b5d08a7465024e2c47c9806d92feb3377616e16253e421e1eb9fa7c",
+        "scripts/bpmn_builder.py": "e28740d6301c052f99f75aaa68286a4428d65e4ad274863fb9208c3a975fb000",
+        "scripts/colorize_drawio.py": "aeed14b385ce388458a08f8dc48ccecd5756488b41319f58b3e7750dd6825ed3",
+        "scripts/create_demo.py": "49d16db078d2f2940992e7f5ca88a78ace449c376a6c4295a56a59bc4e089474",
+        "scripts/doctor.py": "f14bdaa7b730bbedab0fed85347285993507a907c6cce9bbce825f66838b0108",
+        "scripts/drawio_common.py": "0c4ebf40e87f2e367a64a2bebf4d603f82db4fb61b1f2c9bbe0d7a538f6fa819",
+        "scripts/layout_rules.py": "3270b6becc89a6facdc5d9ac98b779291ca853baea584fd7937e0ce2897550d2",
+        "scripts/notation_rules.py": "d53520a93c2c866693575d0643defe6fa165a83fa7ba6679d74e357affc16080",
+        "scripts/package_skill.py": "a1ef6e1c761cf9544b17dae69fc71ba1a7546b4b17eb3f612c71177c9d0ed687",
+        "scripts/render_drawio.py": "9fb3d093709e5ec92d6d6ab69cd9a334d53a090e7b0b8adad3dff1a59fcf6166",
+        "scripts/run_checks.py": "4b7c22a7ad0471ac2b32641ff5f289fe5a9ca179ec5174fda463024f9463a300",
+        "scripts/smoke_package.py": "7da5390bea9f9c747c47d37a945c99c9d8cd2a2c5f589101aa84d8017d1bbcc2",
+        "scripts/themes.py": "a98a81dacd17f47106f78f18357f4333d05b64c135b21d62c6fde48a30fb0038",
+        "tests/test_core.py": "130d7a88647767adbba4d90c211c0890952ce5b867b9cff75b360846bfdae2ac",
+        "tests/test_rules.py": "58817fbb94ff5614669d272232b4e4e773c6392df004b50ce36cab2b638bf693"
+      }
+    }
+  }
+}

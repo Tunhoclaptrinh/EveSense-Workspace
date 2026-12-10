@@ -23,3 +23,16 @@ Thumbs.db
 
 # Legacy local deployment copy; canonical version is server/deploy/.
 /deploy/
+
+# Private BA archive and generated analysis/render output.
+/.local/
+/ba-output/
+/ba-work/
+__pycache__/
+*.pyc
+
+# Optional workshop checkout may remain after switching from BA master.
+/workshops/drawio-diagram-skills/
+
+# Full BA-Exam factory stays local, including when switching role branches.
+/workshops/BA-Exam/
