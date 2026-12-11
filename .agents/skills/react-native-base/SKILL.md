@@ -665,3 +665,6 @@ keyboard listeners; do not edit shared keyboard/Base/native behavior.
 Styles stay in companion styles.ts. No store/schema/dependency changes.
 Android evidence and mocked failure/paging coverage live in the app dossier
 ui-archive-refinement-2026-11-05;31suites/324tests and workspace17 pass.
+
+### Dynamic capture forms — 2026-12-11
+EveSenseHome and Gateway support bounded declarative workflow fields. App contract and implementation notes live in `app/docs/eveSense/DYNAMIC_CAPTURE_FIELDS_2026-12-11.md`. Generate the 30 screen-local form definitions with `python3 -B scripts/gen_capture_fields.py`; check with `--check`. Preserve the mobile Core/store/native/dependency boundary, manual-send behavior, user corrections and draft metadata.
