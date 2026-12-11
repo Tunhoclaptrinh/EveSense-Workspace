@@ -666,3 +666,8 @@ keyboard listeners; do not edit shared keyboard/Base/native behavior.
 Styles stay in companion styles.ts. No store/schema/dependency changes.
 Android evidence and mocked failure/paging coverage live in the app dossier
 ui-archive-refinement-2026-11-05;31suites/324tests and workspace17 pass.
+
+
+## Form trường động — 11/12/2026
+
+Cấu hình form cục bộ của màn chat được sinh bằng `python3 -B scripts/gen_capture_fields.py` từ bảng schema workflow hiện có; chạy `--check` sau khi sửa bảng nguồn. Gateway chỉ chuyển tiếp các trường khai báo có giới hạn. Hợp đồng và kiểm chứng: `app/docs/eveSense/DYNAMIC_CAPTURE_FIELDS_2026-12-11.md`. Không cần sửa Core mobile hay triển khai workflow tự động.

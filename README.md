@@ -162,3 +162,7 @@ Trạng thái Drive chưa xác nhận được phân biệt rõ; không tự g�
 Ô tìm kiếm tự cuộn trên bàn phím bằng scroll ref hiện có và đo vị trí viewport.
 Không sửa Core/store/native/dependencies. Lint0warnings/tsc0;31suites/324tests;
 workspace17tests pass. [Báo cáo và ảnh Android](app/docs/eveSense/ho-so-du-an/bao-cao/ui-archive-refinement-2026-11-05/README.md).
+
+
+### Trường động trong chat (11/12/2026)
+App có form cho 30 mẫu và nhận thêm trường có cấu trúc từ workflow; Gateway chuyển tiếp schema/giá trị đã lọc. Sinh/kiểm tra form bằng `python3 -B scripts/gen_capture_fields.py [--check]`. Xem [hợp đồng và kiểm chứng](app/docs/eveSense/DYNAMIC_CAPTURE_FIELDS_2026-12-11.md).

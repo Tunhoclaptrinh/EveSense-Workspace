@@ -367,29 +367,60 @@ if (missing.length) return reply({ eventId, templateId, status: 'REVIEW_REQUIRED
   message: `Còn thiếu ${missing.map(k => names[k]).join(' và ')}.`, data: null, missing,
   aiReply: `Còn thiếu ${missing.map(k => names[k]).join(' và ')}. Hãy bổ sung rồi gửi lại.` });
 
+// Explicit corrections are validated and applied after AI extraction as well as shown to the model.
+const properties = config.schema.properties.data.properties;
+const fields = body.data?.fields ?? {};
+const declarations = Array.isArray(fields.workflow) ? fields.workflow : [];
+const matches = (value, schema, depth = 0) => {
+  if (depth > 5) return false;
+  if (value === null) return true;
+  if (schema.type === 'NUMBER') return typeof value === 'number' && Number.isFinite(value);
+  if (schema.type === 'STRING') return typeof value === 'string' && value.length <= 4000 && (!schema.enum || schema.enum.includes(value));
+  if (schema.type === 'ARRAY') return Array.isArray(value) && value.length <= 64 && value.every(item => matches(item, schema.items, depth + 1));
+  if (schema.type === 'OBJECT') return value && typeof value === 'object' && !Array.isArray(value) &&
+    Object.keys(value).length <= 64 && Object.entries(value).every(([key, item]) =>
+      Object.prototype.hasOwnProperty.call(schema.properties, key) && matches(item, schema.properties[key], depth + 1));
+  return false;
+};
+const confirmedFields = {};
+for (const [key, schema] of Object.entries(properties)) {
+  const alias = key === 'total' ? 'amount' : key === 'merchant' ? 'vendor' : key;
+  const declaration = declarations.find(field => field?.key === key);
+  if (declaration && declaration.edited !== true) continue;
+  const source = Object.prototype.hasOwnProperty.call(fields, key) ? key : alias;
+  if (!Object.prototype.hasOwnProperty.call(fields, source)) continue;
+  let value = fields[source];
+  if (schema.type === 'NUMBER' && typeof value === 'string' && /^-?\\d+(?:\\.\\d+)?$/.test(value)) value = Number(value);
+  if (matches(value, schema)) confirmedFields[key] = value;
+}
 const capturedAt = body.capturedAt ?? new Date().toISOString();
 const chat = (body.conversation ?? []).map(m => `${m.role ?? 'user'}: ${m.text ?? ''}`).join('\\n');
 const context = [`Thời điểm ghi: ${capturedAt}`, chat && `Hội thoại:\\n${chat}`,
   `Trường người dùng đã nhập: ${JSON.stringify(body.data ?? {})}`].filter(Boolean).join('\\n');
-return [{ json: { eventId, templateId, capturedAt, request: {
+return [{ json: { eventId, templateId, capturedAt, confirmedFields, request: {
   systemInstruction: { parts: [{ text: config.system }] },
   contents: [{ role: 'user', parts: [{ text: context }, ...parts] }],
   generationConfig: { responseMimeType: 'application/json', responseSchema: config.schema, temperature: 0.1 },
 } } }];"""
 
 CHECK = """// 2) Không tin thẳng model: kiểm trường bắt buộc, chuẩn hóa ngày, tự tính các số.
-const { eventId, templateId, capturedAt } = $('Kiểm tra đầu vào').first().json;
+const { eventId, templateId, capturedAt, confirmedFields = {} } = $('Kiểm tra đầu vào').first().json;
 const templates = __TEMPLATES__;
 const config = templates[templateId] ?? templates[__FALLBACK__];
 const response = $input.first().json;
+const fieldSchema = Object.entries(config.schema.properties.data.properties).map(([key, schema]) => ({
+  key, label: config.show[key] ?? key, required: config.required.includes(key),
+  type: schema.type === 'NUMBER' ? 'number' : schema.type === 'ARRAY' || schema.type === 'OBJECT' ? 'json' : config.dates.includes(key) ? 'date' : 'text',
+  ...(schema.enum ? { options: schema.enum } : {}),
+}));
 const done = (status, message, data, extra = {}) =>
-  [{ json: { eventId, templateId, status, message, data, ...extra } }];
+  [{ json: { eventId, templateId, status, message, data, fieldSchema, ...extra } }];
 
 const raw = response.candidates?.[0]?.content?.parts?.[0]?.text;
 if (!raw) return done('ERROR', 'AI chưa trả lời được. Hãy thử gửi lại sau.', null);
 let result;
 try { result = JSON.parse(raw); } catch { return done('ERROR', 'AI trả về dữ liệu hỏng. Hãy gửi lại.', null); }
-const data = result.data ?? {};
+const data = { ...(result.data && typeof result.data === 'object' && !Array.isArray(result.data) ? result.data : {}), ...confirmedFields };
 const warnings = [];
 for (const key of config.dates)
   if (data[key] && (!/^\\d{4}-\\d{2}-\\d{2}$/.test(data[key]) || Number.isNaN(Date.parse(data[key])))) data[key] = null;
@@ -449,7 +480,7 @@ if (missing.length)
   return done('REVIEW_REQUIRED', ask, data, { missing, aiReply: answer(ask) });
 }
 
-const out = { eventId, templateId, status: 'SUCCESS', message, data, warnings, aiReply: answer(message) };
+const out = { eventId, templateId, status: 'SUCCESS', message, data, fieldSchema, warnings, aiReply: answer(message) };
 if (eventId) {
   const store = $getWorkflowStaticData('global');
   store.seen = Object.fromEntries([...Object.entries(store.seen ?? {}), [eventId, out]].slice(-200));
@@ -579,7 +610,7 @@ Sinh bởi `scripts/gen_templates.py` ở workspace. Mỗi file nhập thẳng �
 - Nội dung (kể cả ảnh) được gửi tới dịch vụ AI bên ngoài. Chỉ bật khi người dùng đồng ý.
 - Chỉ nhận JSON, không nhận kết nối bật multipart.
 - Chống trùng dùng static data của n8n: chỉ có tác dụng khi workflow đang bật, giữ 200 bản ghi gần nhất.
-- Điện thoại hiện trường `aiReply` (các dòng dữ liệu đã trích) ngay trong khung gửi. Gateway chuyển tiếp `status`, `eventId`, `aiReply` về điện thoại.
+- Điện thoại hiện `aiReply` cùng form từ `data`/`fieldSchema`; Gateway chuyển tiếp các trường có cấu trúc đã lọc. Giá trị người dùng đã sửa trong `data.fields` được kiểm đúng kiểu và áp dụng sau khi AI trích dữ liệu, trước các bước kiểm tra/tính toán/lưu. Các ô mẫu trống chưa sửa không ghi đè kết quả AI. Sau khi sửa nguồn, import lại workflow; sinh JSON không cập nhật luồng đang chạy.
 - Phản hồi về điện thoại chỉ được bảo vệ bởi HTTPS, không mã hóa đầu cuối như gói gửi đi.
 - Bản ghi gửi từ hàng đợi (gửi lại sau) không hiện kết quả trên màn hình.
 
