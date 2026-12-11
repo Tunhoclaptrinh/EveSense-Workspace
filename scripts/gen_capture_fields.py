@@ -17,7 +17,8 @@ output = {}
 for ident, fields in items.items():
     output[ident] = [{
         'key': key,
-        'label': {'vi': templates.FIELDS[key][0], 'en': templates.FIELDS[key][1]},
+        'label': {language: templates.FIELDS[key][index][:1].upper() + templates.FIELDS[key][index][1:]
+                  for index, language in enumerate(('vi', 'en'))},
         'type': 'json' if many else 'number' if templates.FIELDS[key][2] == 'n'
             else 'date' if templates.FIELDS[key][2] == 'd' else 'text',
         **({'options': templates.scalar(key)['enum']} if not many and 'enum' in templates.scalar(key) else {}),
