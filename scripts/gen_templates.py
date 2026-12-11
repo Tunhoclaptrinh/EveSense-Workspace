@@ -10,6 +10,7 @@ template plus a router that serves all of them. Run again after editing it:
 import hashlib
 import json
 import re
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -593,4 +594,7 @@ if __name__ == '__main__':
     assert len({r['id'] for r in items}) == len(items)
     app_files(items)
     server_files(items)
+    # Copies served by the Gateway and carried by the app must follow the new files.
+    subprocess.run(['node', 'scripts/workflow-catalog.cjs', 'sync'],
+                   cwd=Path(__file__).resolve().parents[1], check=True)
     print(f'{len(items)} templates, {len(items) + 1} workflows')

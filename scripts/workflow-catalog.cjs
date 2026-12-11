@@ -14,6 +14,8 @@ const catalog = loadWorkflowCatalog(source);
 const snapshot = path.join(root, 'app/src/services/evesense/workflows/catalog.snapshot.json');
 const mode = process.argv[2] || 'check';
 if (!['check', 'sync'].includes(mode)) throw new Error('Use check or sync');
+// The phone carries each workflow file so it can be copied without a Gateway.
+const bundled = {};
 for (const workflow of catalog.workflows) {
   if (!workflow.artifact) continue;
   const canonical = path.join(server, workflow.artifact.path);
@@ -23,11 +25,17 @@ for (const workflow of catalog.workflows) {
   JSON.parse(bytes);
   if (/https:\/\/hook\.[a-z0-9]+\.make\.com\/[a-z0-9]{20,}/.test(bytes.toString()))
     throw new Error(`Personal webhook detected in ${workflow.id}`);
+  bundled[workflow.id] = { file: path.basename(canonical), text: bytes.toString('utf8') };
   const asset = path.join(server, 'src/modules/workflows/blueprints', path.basename(canonical));
   if (mode === 'sync') fs.writeFileSync(asset, bytes);
   else if (!fs.readFileSync(asset).equals(bytes)) throw new Error(`Blueprint snapshot drift for ${workflow.id}`);
 }
 const output = `${JSON.stringify(catalog, null, 2)}\n`;
+const filesSnapshot = path.join(path.dirname(snapshot), 'blueprints.snapshot.json');
+const filesOutput = `${JSON.stringify(bundled)}\n`;
+if (mode === 'sync') fs.writeFileSync(filesSnapshot, filesOutput);
+else if (!fs.existsSync(filesSnapshot) || fs.readFileSync(filesSnapshot, 'utf8') !== filesOutput)
+  throw new Error('Mobile workflow files drift; run workflows:sync');
 if (mode === 'sync') {
   fs.mkdirSync(path.dirname(snapshot), { recursive: true });
   fs.writeFileSync(snapshot, output);
