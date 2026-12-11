@@ -154,7 +154,7 @@ Thực hiện đúng tư tưởng cốt lõi của EveSense — "Mắt xích c�
   - Phân tích mã phản hồi HTTP chính xác (`HTTP 200 OK`, `HTTP 404`, `HTTP 500`, hoặc Timeout).
 - **`dispatchTaskEvent()`:**
   - Tự động đóng gói sự kiện thu nhận (`taskId`, `taskName`, `templateId`, `provider`, `timestamp`, `note`, `capturedAt`, `hasImage`, `data`).
-  - Gửi dữ liệu an toàn đến Webhook đích với timeout 12 giây hoặc điều phối cục bộ (Local Device Mode).
+  - Gửi dữ liệu an toàn đến Webhook đích với timeout 30 giây chờ phản hồi hoặc điều phối cục bộ (Local Device Mode).
 
 ### 5.3. Trình Quản Lý Kết Nối (`ConnectionManager.tsx`)
 - Tích hợp trực tiếp tại màn hình `EveSenseSettingsScreen`:
@@ -240,7 +240,7 @@ Các ảnh chụp màn hình thực tế từ thiết bị giả lập Android (
   - Bộ lọc chống tấn công phát lại (Anti-Replay Attack) kiểm tra độ lệch Timestamp (< 5 phút) và Nonce LRU Cache.
   - Bộ đệm Idempotency chống trùng lặp sự kiện khi truyền tải qua mạng chập chờn.
 - **Tiêu Chuẩn Đưa Lên Store (Store Compliance):**
-  - Android: `network_security_config.xml` chặn cleartext HTTP ở bản release, chỉ mở ngoại lệ cho dải IP LAN nội bộ để kết nối trạm Gateway tự host.
+  - Android: `network_security_config.xml` cho phép cleartext HTTP (hệ điều hành không khai báo được dải IP); app tự chặn HTTP tới địa chỉ công cộng (`classifyEndpoint`), HTTP chỉ dùng cho Gateway tự host trong mạng nội bộ.
   - iOS: Cấu hình `ITSAppUsesNonExemptEncryption = false` trong `Info.plist` (tuân thủ miễn trừ EAR của Bộ Thương mại Hoa Kỳ), bổ sung đầy đủ mô tả quyền Camera, Micro, Vị trí.
 - **Quality Gates:** 12/12 Test Suites (92/92 Jest Unit Tests Pass 100%, 0 TypeScript Error, 0 ESLint Warning). Hướng dẫn chi tiết tại [DOCKER_GATEWAY_GUIDE.md](DOCKER_GATEWAY_GUIDE.md).
 

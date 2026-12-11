@@ -84,7 +84,7 @@ Dự án duy trì kho lưu trữ `App-CrossPlatform` là **mã nguồn nguyên v
   - Hỗ trợ 6 kênh kết nối: `make`, `n8n`, `zapier`, `custom`, `device`, và `gateway` (Enterprise NestJS Gateway).
   - Không giới hạn nền tảng: Gateway có thể điều phối tới n8n, Make.com, Dify AI Agent, hoặc Webhook riêng.
   - Bảo mật hai đầu E2EE: Khi gửi tới Gateway với cờ `encryptionEnabled`, dữ liệu được đóng gói thành Crypto Envelope chuẩn `evesense-e2ee-v1` (AES-256 + HMAC-SHA256, Anti-Replay nonce và timestamp kiểm tra độ lệch 5 phút).
-  - Tuân thủ phát hành Store: Google Play Network Security Config cho phép mạng LAN private, Apple App Store miễn trừ EAR xuất khẩu mật mã (`ITSAppUsesNonExemptEncryption = false`). Cấm hardcode API secret trong client bundle.
+  - Tuân thủ phát hành Store: HTTP chỉ dùng trong mạng LAN private (app tự chặn HTTP công cộng bằng `classifyEndpoint`), Apple App Store miễn trừ EAR xuất khẩu mật mã (`ITSAppUsesNonExemptEncryption = false`). Cấm hardcode API secret trong client bundle.
   - Chuẩn Payload & Phân Luồng Tự Động Hóa (Make.com / n8n / Zapier):
     - Gói tin Kiểm tra Kết nối (`evesense.ping`, ~157 bytes): Chỉ chứa metadata kiểm tra đường truyền (`event`, `provider`, `timestamp`, `source`, `message`).
     - Gói tin Tác vụ Đa phương thức (`evesense.task.triggered`, ~420–450 bytes): Chứa đầy đủ ngữ cảnh (`taskName`, `templateId`, `triggerSource`, `sensorContext`, `note`, `data`, `hasImage`).

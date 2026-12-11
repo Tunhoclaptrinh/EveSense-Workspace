@@ -254,9 +254,9 @@ sequenceDiagram
 
 ### 7.1. Tuân Thủ Google Play Store (Android)
 - **Bảo Mật Mạng (Network Security):** Tạo tệp cấu hình `android/app/src/main/res/xml/network_security_config.xml`.
-  - Mặc định: Bắt buộc HTTPS (`cleartextTrafficPermitted="false"`).
-  - Ngoại lệ: Chỉ cho phép HTTP văn bản rõ đối với dải địa chỉ IP mạng nội bộ riêng tư (Private Subnets RFC 1918): `192.168.0.0/16`, `10.0.0.0/8`, `172.16.0.0/12`, và Android Emulator loopback `10.0.2.2`.
-  - Không bao giờ cho phép kết nối HTTP rõ ra ngoài Internet công cộng, đảm bảo ứng dụng vượt qua 100% bài kiểm duyệt bảo mật tự động của Google Play Console.
+  - Hệ điều hành cho phép cleartext (`cleartextTrafficPermitted="true"`) vì không khai báo được dải IP; quy tắc "công cộng bắt buộc HTTPS" do app thực thi (`classifyEndpoint`).
+  - App chỉ gửi HTTP tới địa chỉ mạng nội bộ riêng tư (RFC 1918): `192.168.0.0/16`, `10.0.0.0/8`, `172.16.0.0/12`, cùng `localhost`, `*.local` và Android Emulator `10.0.2.2`.
+  - HTTP tới địa chỉ công cộng bị app từ chối khi lưu, ghép nối, kiểm tra và gửi. Giới hạn đã biết: chuyển hướng (redirect) từ HTTPS sang HTTP do phía máy chủ trả về chưa bị chặn.
 
 ### 7.2. Tuân Thủ Apple App Store (iOS)
 - **Miễn Trừ Mật Mã Xuất Khẩu (Export Compliance):**
