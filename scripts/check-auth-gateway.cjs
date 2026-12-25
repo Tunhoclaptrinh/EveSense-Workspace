@@ -77,7 +77,7 @@ async function main() {
 
   const content = fs.readFileSync(envFile, 'utf8');
   const get = key => readEnvValue(content, key)?.trim() || '';
-  const port = Number(get('PORT') || '4000');
+  const port = Number(get('PORT') || '4001');
   let publicUrl = '';
   try {
     publicUrl = normalizeGatewayUrl(get('GATEWAY_PUBLIC_URL'));
