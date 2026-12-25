@@ -1,0 +1,20 @@
+{
+  "name": "evesense-gateway",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "node start.cjs",
+    "start:local": "node --env-file=.env start.cjs",
+    "test": "node --test gateway.test.cjs"
+  },
+  "dependencies": {
+    "qrcode": "1.5.4"
+  },
+  "devDependencies": {
+    "jsqr": "1.4.0",
+    "pngjs": "5.0.0"
+  },
+  "engines": {
+    "node": ">=22.11.0"
+  }
+}

@@ -27,6 +27,14 @@ không cần cập nhật native hoặc dependencies.
 | `app/` | [App-CrossPlatform](https://github.com/Tunhoclaptrinh/App-CrossPlatform) | `main` |
 | `server/` | [EveSense-Gateway](https://github.com/Tunhoclaptrinh/EveSense-Gateway) | `main` |
 
+## Gateway Node cho ?ng d?ng
+
+M? m?y ch? v? dashboard d?ng cho ??ng nh?p, l?i m?i v? g?i workflow n?m ? [gateway-node/](gateway-node/README.md). G?i n?y c?i v? ch?y ??c l?p v?i app v? Gateway NestJS ???c ghim t?i server/.
+
+T? th? m?c g?c, ch?y `npm ci --prefix gateway-node --omit=dev` ?? c?i. C?u h?nh bi?n m?i tr??ng cho m?y ch? r?i ch?y `npm --prefix gateway-node start`. N?u d?ng t?p .env c?c b?, ch?y `npm --prefix gateway-node run start:local`.
+
+??t GATEWAY_DATA_DIR tr?n ? l?u tr? b?n v?ng. Khi chuy?n m?y ch?, gi? URL HTTPS v? chuy?n c?u h?nh c?ng d? li?u qua k?nh ri?ng ?? app ti?p t?c d?ng c?c workflow v? thi?t b? ?? ??ng k?.
+
 Workspace ghim **commit cụ thể** của mỗi repo con. Deploy/Make chính thức nằm ở `server/deploy/`; bản `deploy/` cũ trên máy không được đưa vào Git cha.
 
 ## Team clone và chạy

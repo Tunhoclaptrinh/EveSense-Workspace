@@ -1,0 +1,49 @@
+:root {
+  color-scheme: light dark;
+  font: 16px system-ui, sans-serif;
+  color: #182536;
+  background: #f2f6fa;
+  --surface: #fff;
+  --line: #cad6e3;
+  --primary: #164bb3;
+  --danger: #981d33;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color: #e9f0f8;
+    background: #131c29;
+    --surface: #1d2a3c;
+    --line: #52627a;
+    --primary: #a9c6ff;
+    --danger: #ffb2bf;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 44rem; padding: 1rem; margin: 1rem auto; }
+header p { margin: 0; color: var(--primary); }
+h1 { margin: .25rem 0 1rem; }
+section { padding: 1rem; margin-block: 1rem; border-radius: 1rem; background: var(--surface); }
+dialog { max-width: min(30rem, calc(100% - 2rem)); border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); }
+label, input, select { display: block; width: 100%; }
+input, button, select { font: inherit; padding: .65rem .8rem; margin-block: .35rem; border: 1px solid var(--line); border-radius: .55rem; }
+.check-option { display: flex; align-items: center; gap: .5rem; }
+.check-option input { width: auto; }
+button { cursor: pointer; color: var(--primary); background: var(--surface); }
+button.primary { border-color: var(--primary); }
+button[data-danger] { color: var(--danger); }
+#google-login:not([hidden]) { display: grid; gap: .5rem; }
+.login-app { padding: .65rem .8rem; border: 1px solid var(--primary); border-radius: .55rem; background: var(--primary); color: var(--surface); text-align: center; text-decoration: none; font-weight: 600; }
+.login-separator { text-align: center; font-size: .875rem; }
+#google-sign-in { margin: 0; }
+#show-admin-key { justify-self: start; font-size: .875rem; padding-inline: 0; margin: 0; }
+.login-link { border-color: transparent; background: transparent; }
+#back-to-google { margin: 0 0 .65rem; }
+.heading, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.heading { justify-content: space-between; }
+article + article { border-top: 1px solid var(--line); }
+article { padding-block: .75rem; overflow-wrap: anywhere; }
+article p { margin-block: .35rem; }
+.pairing-qr { margin: 1rem 0; }
+.pairing-qr img { width: 16rem; max-width: 100%; height: auto; display: block; border-radius: .5rem; }
+.pairing-qr figcaption { margin-top: .5rem; }

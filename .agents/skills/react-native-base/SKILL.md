@@ -5,6 +5,10 @@ description: Standard architectural patterns, unified state management, code con
 
 # React Native Universal Base App Skill
 
+### Gateway Node deployment
+
+- Run the mobile Gateway backend from gateway-node/ with its own npm dependencies. The app connects through HTTPS. Keep local credentials and persistent data outside Git and keep the existing NestJS server/ submodule separate.
+
 ### On-device AI preflight — 2026-11-05
 
 Settings reads volatile RAM/disk snapshots with existing FileAccess; no Core,

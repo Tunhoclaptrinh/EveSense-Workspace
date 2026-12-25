@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quản lý thiết bị EveSense</title>
+    <link rel="stylesheet" href="./dashboard.css">
+    <script src="./dashboard.js" defer></script>
+  </head>
+  <body data-mode="live">
+    <main>
+      <header><p>EveSense Gateway</p><h1>Quản lý thiết bị</h1></header>
+      <p id="message" role="status"></p>
+      <section id="login-options" hidden>
+        <div id="google-login">
+          <a id="app-sign-in" class="login-app">Đăng nhập</a>
+          <span class="login-separator">Hoặc</span>
+          <button type="button" id="google-sign-in" class="primary">Tiếp tục với Google</button>
+          <button type="button" id="show-admin-key" class="login-link">Thử cách khác</button>
+        </div>
+        <form id="admin-key-form" autocomplete="off" hidden>
+          <button type="button" id="back-to-google" class="login-link">Quay lại</button>
+          <label>Khóa quản trị Gateway <input id="admin-key" type="password" maxlength="128" autocomplete="off" required></label>
+          <button type="submit" class="primary">Vào trang quản trị</button>
+        </form>
+      </section>
+      <div id="management" hidden>
+        <div class="heading"><p id="signed-in"></p><button id="logout" type="button">Đăng xuất</button></div>
+        <section>
+          <div class="heading"><h2>Workflow</h2><button id="new-workflow" type="button">Thêm workflow</button></div>
+          <label>Workflow đang quản lý <select id="workflow"></select></label>
+          <label>Địa chỉ kết nối trong app <input id="workflow-dispatch" readonly></label>
+          <div class="actions">
+            <button id="copy-dispatch" type="button">Sao chép địa chỉ</button>
+            <button id="edit-workflow" type="button" hidden>Sửa workflow</button>
+          </div>
+          <form id="workflow-form" hidden>
+            <label>Tên workflow <input id="workflow-name" maxlength="80" required></label>
+            <label>Webhook đích HTTPS <input id="workflow-webhook" type="url" autocomplete="off" required></label>
+            <label>Khóa webhook (nếu cần) <input id="workflow-key" type="password" autocomplete="off"></label>
+            <div class="actions"><button type="submit">Lưu workflow</button><button id="cancel-workflow" type="button">Hủy</button></div>
+          </form>
+        </section>
+        <section>
+          <form id="invite">
+            <label>Gmail người được mời <input id="email" type="email" required maxlength="254"></label>
+            <label class="check-option"><input id="preapprove" type="checkbox"> Cấp quyền ngay khi người nhận đăng nhập đúng Gmail</label>
+            <button type="submit">Tạo lời mời</button>
+          </form>
+          <div id="sharing" hidden>
+            <figure id="pairing-qr" class="pairing-qr" hidden>
+              <img id="pairing-qr-image" alt="Mã QR của lời mời ghép thiết bị">
+              <figcaption>Trên máy được mời, mở EveSense → Cài đặt → Kết nối → Quét QR.</figcaption>
+            </figure>
+            <label>Link ghép nối <input id="pairing-url" readonly></label>
+            <button id="copy" type="button">Sao chép link</button>
+          </div>
+        </section>
+        <section>
+          <h2>Tài khoản trong workflow</h2>
+          <div id="accounts"></div>
+        </section>
+        <section>
+          <div class="heading"><h2>Thiết bị và yêu cầu</h2><button id="refresh" type="button">Tải lại</button></div>
+          <div id="devices"></div>
+        </section>
+      </div>
+    </main>
+    <dialog id="confirm" aria-labelledby="confirm-text">
+      <p id="confirm-text"></p>
+      <button id="cancel-action" type="button">Hủy</button>
+      <button id="confirm-action" type="button" data-danger>Xác nhận</button>
+    </dialog>
+  </body>
+</html>

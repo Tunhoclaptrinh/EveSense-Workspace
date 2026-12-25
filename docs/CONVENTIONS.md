@@ -671,3 +671,7 @@ ui-archive-refinement-2026-11-05;31suites/324tests and workspace17 pass.
 ## Form trường động — 11/12/2026
 
 Cấu hình form cục bộ của màn chat được sinh bằng `python3 -B scripts/gen_capture_fields.py` từ bảng schema workflow hiện có; chạy `--check` sau khi sửa bảng nguồn. Gateway chỉ chuyển tiếp các trường khai báo có giới hạn. Hợp đồng và kiểm chứng: `app/docs/eveSense/DYNAMIC_CAPTURE_FIELDS_2026-12-11.md`. Không cần sửa Core mobile hay triển khai workflow tự động.
+
+## Gateway Node
+
+[gateway-node/](../gateway-node/README.md) owns the Node server, dashboard and deployment configuration for the mobile Gateway API. Keep credentials and persistent workflow/device data outside Git. Keep the public HTTPS URL and API paths stable when moving the service. The server/ gitlink continues to refer to the independent NestJS Gateway.
