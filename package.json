@@ -26,7 +26,7 @@
     "server:down": "cd server/deploy && docker compose down",
     "test": "npm --prefix app test && npm --prefix gateway-node test",
     "lint": "npm --prefix app run lint",
-    "tsc": "npm --prefix app exec -- tsc --noEmit",
+    "tsc": "npm run app:tsc",
     "setup": "node scripts/setup-workspace.cjs",
     "workspace:test": "node --test scripts/*.test.cjs",
     "ba:verify": "python3 -B scripts/ba_skills.py verify",
