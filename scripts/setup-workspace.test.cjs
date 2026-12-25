@@ -48,6 +48,18 @@ test('fresh clone initializes both pinned repos and protects personal configurat
   if (process.platform !== 'win32') assert.equal(fs.statSync(env).mode & 0o777, 0o600);
 });
 
+test('standalone setup initializes the app and leaves the legacy server optional', t => {
+  const { clone, git } = fixture(t);
+  const gateway = path.join(clone, 'gateway-node');
+  fs.mkdirSync(gateway);
+  fs.writeFileSync(path.join(gateway, 'package.json'), '{}');
+  setup(clone, { skipInstall: true });
+  assert.ok(fs.existsSync(path.join(clone, 'app', 'README.md')));
+  assert.match(git(clone, 'submodule', 'status', 'server'), /^-/);
+  setup(clone, { skipInstall: true, withLegacy: true });
+  assert.ok(fs.existsSync(path.join(clone, 'server', 'README.md')));
+});
+
 test('setup refuses uncommitted changes without modifying files', t => {
   const { clone } = fixture(t); setup(clone, { skipInstall: true });
   const file = path.join(clone, 'app', 'README.md'); fs.writeFileSync(file, 'local work');

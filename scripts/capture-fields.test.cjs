@@ -9,13 +9,17 @@ test('all bundled draft forms match the canonical workflow schema table without 
   const root = path.resolve(__dirname, '..');
   const target = path.join(root, 'app/src/screens/EveSenseHome/components/MultimodalDialogueSheet/chat/templateFields.json');
   const before = fs.readFileSync(target, 'utf8');
-  const result = execFileSync('python3', ['-B', 'scripts/gen_capture_fields.py', '--check'], { cwd: root, encoding: 'utf8' });
+  const python = process.platform === 'win32' ? 'python' : 'python3';
+  const result = execFileSync(python, ['-X', 'utf8', '-B', 'scripts/gen_capture_fields.py', '--check'], { cwd: root, encoding: 'utf8' });
   assert.match(result, /30 template forms match/);
   assert.equal(fs.readFileSync(target, 'utf8'), before);
 });
 
-test('generated n8n flows validate corrections and apply them after model extraction', () => {
-  const root = path.resolve(__dirname, '..');
+const root = path.resolve(__dirname, '..');
+const legacyServerInitialized = fs.existsSync(path.join(root, 'server/.git'));
+test('generated n8n flows validate corrections and apply them after model extraction', {
+  skip: !legacyServerInitialized && 'Initialize the NestJS submodule with setup --with-legacy to test n8n deployments.',
+}, () => {
   const workflow = JSON.parse(fs.readFileSync(path.join(root, 'server/deploy/n8n/workflows/evesense_ai_utility_bill.json'), 'utf8'));
   const prepCode = workflow.nodes.find(node => node.name === 'Kiểm tra đầu vào').parameters.jsCode;
   const checkCode = workflow.nodes.find(node => node.name === 'Kiểm tra kết quả').parameters.jsCode;

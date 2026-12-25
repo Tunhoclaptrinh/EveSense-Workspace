@@ -10,7 +10,13 @@ function fixture(overrides = {}, mode = 'server') {
   const calls = []; const spawned = []; const killed = []; const exits = [];
   const launcher = new LocalLauncher(root, parseArgs([mode], {}), {}, {
     log: () => {},
-    exec: async (command, args) => { calls.push({ command, args }); return { stdout: '', stderr: '' }; },
+    exec: async (command, args) => {
+      calls.push({ command, args });
+      if (command === 'taskkill') {
+        for (const { child } of spawned) { child.signalCode = 'SIGTERM'; child.emit('exit', null, 'SIGTERM'); }
+      }
+      return { stdout: '', stderr: '' };
+    },
     probe: async () => true,
     spawn: (command, args, options) => {
       const child = new EventEmitter(); child.pid = 123456; child.exitCode = null; child.signalCode = null;
@@ -64,13 +70,19 @@ test('a conflicting health endpoint prevents starting or taking over that port',
 test('a new Gateway waits for readiness and its process group is stopped on cancellation', async () => {
   let probes = 0;
   const f = fixture({ probe: async () => ++probes > 1 });
+  f.launcher.requireFile = () => {};
+  f.launcher.nodeGatewayPublicUrl = 'https://gateway.example.com';
   await f.launcher.startGateway();
   assert.equal(f.spawned.length, 1);
-  assert.ok(f.spawned[0].args.includes('--watch'));
-  assert.equal(f.spawned[0].options.env.PORT, '4000');
+  assert.equal(f.spawned[0].args.at(-1), 'start.cjs');
+  assert.equal(path.basename(f.launcher.nodeGatewayDir), 'gateway-node');
+  assert.equal(f.spawned[0].options.env.PORT, '4001');
   await f.launcher.stop(130);
-  assert.equal(f.killed[0].signal, 'SIGTERM');
-  if (process.platform !== 'win32') assert.equal(f.killed[0].pid, -123456);
+  if (process.platform === 'win32') {
+    assert.deepEqual(f.calls.at(-1), { command: 'taskkill', args: ['/pid', '123456', '/T', '/F'] });
+  } else {
+    assert.deepEqual(f.killed, [{ pid: -123456, signal: 'SIGTERM' }]);
+  }
 });
 
 test('an unexpected child exit propagates failure and cancels the session', async () => {
@@ -84,7 +96,11 @@ test('an unexpected child exit propagates failure and cancels the session', asyn
 test('Android runner handles its own Metro cleanup when signalled', async () => {
   const f = fixture(); f.launcher.launch('Android', 'node', ['android.js'], root, { handlesSignals: true });
   await f.launcher.stop(130);
-  assert.deepEqual(f.killed, [{ pid: 123456, signal: 'SIGTERM' }]);
+  if (process.platform === 'win32') {
+    assert.deepEqual(f.calls.at(-1), { command: 'taskkill', args: ['/pid', '123456', '/T', '/F'] });
+  } else {
+    assert.deepEqual(f.killed, [{ pid: 123456, signal: 'SIGTERM' }]);
+  }
 });
 
 test('Docker reuse starts only missing services and cleanup never stops the reused one or removes volumes', async () => {

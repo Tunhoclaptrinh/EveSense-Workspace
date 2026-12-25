@@ -35,7 +35,8 @@ function parseArgs(args, env = {}) {
       result[key === '--avd' ? 'avd' : key === '--gateway-port' ? 'gatewayPort' : 'n8nPort'] = value;
     } else result.androidArgs.push(tokens[i]);
   }
-  result.gatewayPort = port(result.gatewayPort ?? env.GATEWAY_PORT ?? '4000', 'Gateway port');
+  const defaultGatewayPort = ['docker', 'services'].includes(mode) ? '4000' : '4001';
+  result.gatewayPort = port(result.gatewayPort ?? env.GATEWAY_PORT ?? defaultGatewayPort, 'Gateway port');
   result.n8nPort = port(result.n8nPort ?? env.N8N_PORT ?? '5678', 'n8n port');
   const index = result.androidArgs.findIndex(arg => arg === '--port' || arg.startsWith('--port='));
   result.metroPort = port(index < 0 ? env.RCT_METRO_PORT ?? '8081' : result.androidArgs[index].split('=')[1] ?? result.androidArgs[index + 1], 'Metro port');
@@ -90,7 +91,7 @@ class LocalLauncher {
     this.env = { ...env, GATEWAY_PORT: String(options.gatewayPort), N8N_PORT: String(options.n8nPort), RCT_METRO_PORT: String(options.metroPort) };
     const properties = path.join(root, 'app/android/local.properties');
     const sdkProperty = fs.existsSync(properties) ? fs.readFileSync(properties, 'utf8').match(/^sdk\.dir=(.+)$/m)?.[1].trim() : undefined;
-    this.sdk = env.ANDROID_HOME || env.ANDROID_SDK_ROOT || sdkProperty || path.join(os.homedir(), 'Android/Sdk');
+    this.sdk = env.ANDROID_HOME || env.ANDROID_SDK_ROOT || sdkProperty || (process.platform === 'win32' && env.LOCALAPPDATA ? path.join(env.LOCALAPPDATA, 'Android/Sdk') : path.join(os.homedir(), 'Android/Sdk'));
     const suffix = process.platform === 'win32' ? '.exe' : '';
     const sdkAdb = path.join(this.sdk, 'platform-tools', `adb${suffix}`);
     const sdkEmulator = path.join(this.sdk, 'emulator', `emulator${suffix}`);
@@ -100,6 +101,12 @@ class LocalLauncher {
     this.env.ANDROID_SDK_ROOT = this.sdk;
     this.composeFile = path.join(root, 'server/deploy/docker-compose.yml');
     this.gatewayUrl = `http://127.0.0.1:${options.gatewayPort}/health`;
+    this.nodeGatewayDir = path.join(root, 'gateway-node');
+    this.nodeGatewayEnvFile = path.join(this.nodeGatewayDir, '.env');
+    const localGateway = readEnv(this.nodeGatewayEnvFile);
+    this.nodeGatewayPublicUrl = env.GATEWAY_PUBLIC_URL || localGateway.GATEWAY_PUBLIC_URL;
+    const prefix = this.nodeGatewayPublicUrl ? new URL(this.nodeGatewayPublicUrl).pathname.replace(/\/$/, '') : '';
+    this.nodeGatewayUrl = `http://127.0.0.1:${options.gatewayPort}${prefix}`;
   }
 
   async capture(command, args, extra = {}) {
@@ -174,10 +181,15 @@ class LocalLauncher {
     if (!fs.existsSync(path.join(this.root, relative))) throw new Error(`${relative} chưa có. ${hint}`);
   }
 
-  gatewayReady() {
-    return this.probe(this.gatewayUrl, body => {
+  async gatewayReady(legacy = false) {
+    if (legacy) return this.probe(this.gatewayUrl, body => {
       const data = JSON.parse(body);
       return data.service === 'evesense-gateway-nestjs' && data.status === 'ok';
+    });
+    if (!await this.probe(this.nodeGatewayUrl + '/health', body => JSON.parse(body).ok === true)) return false;
+    return this.probe(this.nodeGatewayUrl + '/v1/auth/email/config', body => {
+      const config = JSON.parse(body);
+      return config.available === false || typeof config.apiKey === 'string';
     });
   }
 
@@ -195,15 +207,16 @@ class LocalLauncher {
 
   async startGateway() {
     if (await this.gatewayReady()) {
-      this.log(`Dùng lại Gateway tại ${this.gatewayUrl}; không dừng dịch vụ này khi Ctrl+C.`);
+      this.log(`Dùng lại Gateway tại ${this.nodeGatewayUrl}; không dừng dịch vụ này khi Ctrl+C.`);
     } else {
-      this.requireFile('server/node_modules/@nestjs/cli/bin/nest.js', 'Chạy: cd server && npm install');
-      this.log(`Mở Gateway development tại cổng ${this.options.gatewayPort}...`);
-      this.launch('Gateway', process.execPath, [path.join(this.root, 'server/node_modules/@nestjs/cli/bin/nest.js'), 'start', '--watch'], path.join(this.root, 'server'), { env: { PORT: String(this.options.gatewayPort), NODE_ENV: 'development' } });
-      await this.waitFor(() => this.gatewayReady(), 'Gateway', 90);
+      this.requireFile('gateway-node/node_modules/qrcode/package.json', 'Chạy npm ci --prefix gateway-node.');
+      if (!this.nodeGatewayPublicUrl) throw new Error('Cấu hình GATEWAY_PUBLIC_URL trong gateway-node/.env.');
+      const args = fs.existsSync(this.nodeGatewayEnvFile) ? ['--env-file=.env', 'start.cjs'] : ['start.cjs'];
+      this.launch('Gateway Node', process.execPath, args, this.nodeGatewayDir, { env: { PORT: String(this.options.gatewayPort), NODE_ENV: 'development' } });
+      await this.waitFor(() => this.gatewayReady(), 'Gateway Node', 90);
     }
-    this.log(`Gateway: http://localhost:${this.options.gatewayPort} | API: http://localhost:${this.options.gatewayPort}/api/docs`);
-    this.monitor(() => this.gatewayReady(), 'Gateway');
+    this.log(`Dashboard: ${this.nodeGatewayUrl}/dashboard`);
+    this.monitor(() => this.gatewayReady(), 'Gateway Node');
   }
 
   async prepareAndroid() {
@@ -229,10 +242,12 @@ class LocalLauncher {
 
   async startAndroid(withGateway) {
     await this.prepareAndroid();
-    if (withGateway) {
+    if (withGateway && this.options.mode === 'docker') {
       const devices = parseDevices((await this.capture(this.adb, ['devices'])).stdout);
       for (const id of devices) await this.capture(this.adb, ['-s', id, 'reverse', `tcp:${this.options.gatewayPort}`, `tcp:${this.options.gatewayPort}`]);
-      this.log(`Trong app, Gateway local qua adb reverse: http://127.0.0.1:${this.options.gatewayPort}/v1/tasks/dispatch`);
+      this.log(`Trong app, Gateway Docker qua adb reverse: http://127.0.0.1:${this.options.gatewayPort}/v1/tasks/dispatch`);
+    } else if (withGateway && this.nodeGatewayPublicUrl) {
+      this.log(`Đăng nhập app qua ${this.nodeGatewayPublicUrl.replace(/\/$/, '')}/dashboard.`);
     }
     const androidArgs = [...this.options.androidArgs];
     const explicitArchitecture = androidArgs.some(arg => arg === '--active-arch-only' || arg.includes('reactNativeArchitectures'));
@@ -264,10 +279,10 @@ class LocalLauncher {
       await this.capture('docker', [...this.composeArgs(), 'up', '-d', '--build', '--no-deps', '--wait', '--wait-timeout', '180', service], { cwd: path.join(this.root, 'server/deploy'), timeout: 600000, maxBuffer: 8 * 1024 * 1024 });
       this.log(`${service} đã healthy.`);
     }
-    await this.waitFor(() => this.gatewayReady(), 'Gateway Docker', 30);
+    await this.waitFor(() => this.gatewayReady(true), 'Gateway Docker', 30);
     this.log(`Gateway Docker: http://localhost:${this.options.gatewayPort} | n8n: http://localhost:${this.options.n8nPort}`);
     this.log('n8n cần thiết lập tài khoản/import workflow riêng; launcher không tự bật workflow ngoài.');
-    this.monitor(() => this.gatewayReady(), 'Gateway Docker');
+    this.monitor(() => this.gatewayReady(true), 'Gateway Docker');
     this.monitor(() => this.probe(`http://127.0.0.1:${this.options.n8nPort}/healthz`, body => JSON.parse(body).status === 'ok'), 'n8n');
   }
 
@@ -275,7 +290,7 @@ class LocalLauncher {
     const checks = [
       ['Java', () => this.capture('java', ['-version'])],
       ['App dependencies', () => this.requireFile('app/node_modules/react-native/package.json', 'cd app && pnpm install')],
-      ['Server dependencies', () => this.requireFile('server/node_modules/@nestjs/cli/bin/nest.js', 'cd server && npm install')],
+      ['Gateway Node dependencies', () => this.requireFile('gateway-node/node_modules/qrcode/package.json', 'npm ci --prefix gateway-node')],
       ['ADB', () => this.capture(this.adb, ['devices'])],
       ['Android AVD', () => this.capture(this.emulator, ['-list-avds'])],
       ['Docker daemon', () => this.capture('docker', ['info', '--format', '{{.ServerVersion}}'])],
@@ -302,11 +317,15 @@ class LocalLauncher {
   }
 }
 
+function readEnv(file) {
+  return fs.existsSync(file) ? parseEnv(fs.readFileSync(file, 'utf8')) : {};
+}
+
 function help() {
-  console.log(`EveSense local launcher (chạy tại thư mục chứa app/ và server/)
+  console.log(`EveSense local launcher (chạy tại thư mục chứa app/ và gateway-node/)
   npm run dev                 App Android + Metro + Gateway Node
   npm run dev:app             Chỉ Android + Metro
-  npm run dev:server          Chỉ Gateway Node (watch)
+  npm run dev:server          Chỉ Gateway Node
   npm run dev:metro           Chỉ Metro
   npm run dev:docker          Android + Metro + Gateway Docker + n8n
   npm run dev:services        Chỉ Gateway Docker + n8n
@@ -330,9 +349,11 @@ if (require.main === module) {
       const local = parseEnv(fs.readFileSync(envFile, 'utf8'));
       for (const [key, value] of Object.entries(local)) if (process.env[key] === undefined) process.env[key] = value;
     }
-    const composeEnv = path.join(root, 'server/deploy/.env');
-    const composeDefaults = fs.existsSync(composeEnv) ? parseEnv(fs.readFileSync(composeEnv, 'utf8')) : {};
-    const options = parseArgs(process.argv.slice(2), { ...composeDefaults, ...process.env });
+    const argv = process.argv.slice(2);
+    const legacy = ['docker', 'services'].includes(argv[0]);
+    const defaults = legacy ? readEnv(path.join(root, 'server/deploy/.env')) :
+      { GATEWAY_PORT: readEnv(path.join(root, 'gateway-node/.env')).PORT };
+    const options = parseArgs(argv, { ...defaults, ...process.env });
     if (options.help) help();
     else {
       launcher = new LocalLauncher(root, options, process.env, { onExit: code => { process.exitCode = code; } });

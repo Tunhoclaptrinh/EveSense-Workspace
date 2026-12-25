@@ -675,3 +675,5 @@ Cấu hình form cục bộ của màn chat được sinh bằng `python3 -B scr
 ## Gateway Node
 
 [gateway-node/](../gateway-node/README.md) owns the Node server, dashboard and deployment configuration for the mobile Gateway API. Keep credentials and persistent workflow/device data outside Git. Keep the public HTTPS URL and API paths stable when moving the service. The server/ gitlink continues to refer to the independent NestJS Gateway.
+
+Use the workspace setup and development commands for gateway-node/ and the pinned app. Only opt into the legacy NestJS and Docker submodule when needed. The Node launcher reads the port from its local environment file and verifies both the health and email configuration routes before reusing a server.

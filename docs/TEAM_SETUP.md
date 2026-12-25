@@ -20,6 +20,12 @@ GitHub CLI chỉ cần cho tác vụ quản trị qua API. Git push/pull/clone h
 
 Trong GitHub → từng repo → Settings → Collaborators/Manage access, mời thành viên cho **cả ba repo** (workspace, Gateway, mobile). Có quyền workspace chưa đủ để tải repo con private. Với organization có thể cấp qua team, tùy quyền quản trị hiện có. Quyền riêng tư của repo cha không thay đổi quyền riêng tư repo con.
 
+## Luồng Gateway Node của app
+
+Workspace ghim app chứa màn đăng nhập và quản lý thiết bị. Chạy `pnpm run setup` để lấy app và cài Gateway từ `gateway-node/`. Điền `gateway-node/.env` rồi chạy `pnpm run dev` hoặc `pnpm run dev:server`. Đăng nhập từ dashboard HTTPS của Gateway để dùng đúng URL đang chạy. [Cấu hình và triển khai Gateway Node](../gateway-node/README.md).
+
+Các repo con `server/` (NestJS/Docker) và workshop giữ nguyên cấu trúc của nhóm. Chạy `pnpm run setup -- --with-legacy` nếu cần những phần này và đã có quyền truy cập.
+
 ## Mỗi thành viên: chuẩn bị một lần
 
 Hướng dẫn launcher đã kiểm tra trên Ubuntu; macOS cần Android SDK tương ứng. Windows nên dùng môi trường phát triển React Native phù hợp; chưa xác minh launcher native Windows. iOS chỉ build trên macOS với Xcode/CocoaPods theo hướng dẫn trong `app/`.
@@ -30,7 +36,7 @@ Hướng dẫn launcher đã kiểm tra trên Ubuntu; macOS cần Android SDK t�
 4. Clone và bootstrap:
 
 ```bash
-git clone --recurse-submodules git@github.com:Tunhoclaptrinh/EveSense-Workspace.git
+git clone git@github.com:Tunhoclaptrinh/EveSense-Workspace.git
 cd EveSense-Workspace
 pnpm run setup
 git config --local push.recurseSubmodules check

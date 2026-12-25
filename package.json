@@ -24,9 +24,9 @@
     "server:test": "cd server && npm test",
     "server:up": "cd server/deploy && docker compose up -d",
     "server:down": "cd server/deploy && docker compose down",
-    "test": "cd app && pnpm test && cd ../server && npm test",
-    "lint": "cd app && pnpm run lint && cd ../server && npm run lint",
-    "tsc": "cd app && npx tsc --noEmit && cd ../server && npx tsc --noEmit",
+    "test": "npm --prefix app test && npm --prefix gateway-node test",
+    "lint": "npm --prefix app run lint",
+    "tsc": "npm --prefix app exec -- tsc --noEmit",
     "setup": "node scripts/setup-workspace.cjs",
     "workspace:test": "node --test scripts/*.test.cjs",
     "ba:verify": "python3 -B scripts/ba_skills.py verify",
@@ -51,7 +51,8 @@
     "ba:diagram:packet": "python3 -B scripts/ba_factory.py packet --skill ba-diagram-design",
     "ba:diagram:package": "python3 -B scripts/ba_factory.py package --skill ba-diagram-design",
     "workflows:check": "node scripts/workflow-catalog.cjs check",
-    "workflows:sync": "node scripts/workflow-catalog.cjs sync"
+    "workflows:sync": "node scripts/workflow-catalog.cjs sync",
+    "gateway:test": "npm --prefix gateway-node test"
   },
   "engines": {
     "node": ">=22.11.0"

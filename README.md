@@ -39,16 +39,17 @@ Workspace ghim **commit cụ thể** của mỗi repo con. Deploy/Make chính th
 
 ## Team clone và chạy
 
-Sau khi được cấp quyền truy cập cả ba repo theo [hướng dẫn thiết lập](docs/TEAM_SETUP.md):
+Cho app và Gateway Node, dùng luồng thiết lập dưới đây. Khi cần Docker/NestJS hoặc workshop, dùng `pnpm run setup -- --with-legacy` sau khi được cấp quyền truy cập các repo con. Xem [hướng dẫn thiết lập](docs/TEAM_SETUP.md).
 
 ```bash
-git clone --recurse-submodules git@github.com:Tunhoclaptrinh/EveSense-Workspace.git
+git clone git@github.com:Tunhoclaptrinh/EveSense-Workspace.git
 cd EveSense-Workspace
 pnpm run setup
+# Tạo gateway-node/.env từ gateway-node/.env.example và điền cấu hình riêng.
 pnpm run dev
 ```
 
-Cần Git, Node >=22.11, Corepack, JDK 17, Android SDK và AVD/thiết bị Android. `setup` dùng phiên bản pnpm trong `app/package.json`, cài theo hai lockfiles và chỉ tạo `.env.local` khi chưa có. Mỗi thành viên tự xác thực GitHub và tự cấu hình Android SDK; xem chi tiết trong hướng dẫn team.
+Cần Git, Node >=22.11, Corepack, JDK 17, Android SDK và AVD/thiết bị Android. `setup` dùng phiên bản pnpm trong `app/package.json`, cài app và Gateway Node theo hai lockfile và chỉ tạo `.env.local` khi chưa có. Mỗi thành viên tự xác thực GitHub và tự cấu hình Android SDK; xem chi tiết trong hướng dẫn team.
 
 | Lệnh | Chức năng |
 | --- | --- |

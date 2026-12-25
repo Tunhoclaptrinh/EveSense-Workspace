@@ -1,6 +1,6 @@
 # Chạy EveSense local: chạy riêng hoặc chạy tất cả
 
-Cập nhật 03/11/2026. Các lệnh này là tiện ích riêng của **workspace chứa `app/`, `server/`, `package.json` và `scripts/`**, không cài package toàn cục và không sửa launcher Android của mobile base.
+Cập nhật 03/11/2026. Các lệnh này là tiện ích riêng của **workspace chứa `app/`, `gateway-node/`, `package.json` và `scripts/`**, không cài package toàn cục và không sửa launcher Android của mobile base.
 
 ## Một lệnh nên dùng hằng ngày
 
@@ -10,7 +10,7 @@ Mở terminal ở `/đường/dẫn/tới/EveSense-Workspace` rồi chạy:
 pnpm run dev
 ```
 
-Lệnh này mở **Gateway Node/NestJS ở cổng 4000**, chờ health check đúng EveSense, dùng Android đang online hoặc mở AVD đầu tiên, rồi chạy **Metro 8081 + build/cài/mở app Android**. Giữ terminal này mở trong khi phát triển. JS/TS của app dùng Fast Refresh; Gateway chạy chế độ watch.
+Lệnh này mở **Gateway Node từ `gateway-node/`** (mặc định cổng 4001), chờ kiểm tra sức khỏe, rồi mở Android và Metro. Tạo `gateway-node/.env` theo [mẫu cấu hình Gateway](../gateway-node/README.md) trước khi chạy. Chế độ Docker/NestJS vẫn trỏ tới repo con `server/`.
 
 Nếu terminal đang ở nơi khác, vẫn chỉ cần một lệnh:
 
@@ -26,7 +26,7 @@ AVD được phát hiện trên máy khi kiểm tra: `Small_Phone_20_9`. Launche
 | --- | --- |
 | `pnpm run dev` hoặc `pnpm run dev:all` | Android + Metro + Gateway Node, không cần Docker |
 | `pnpm run dev:app` | Android + Metro; phù hợp Edge Offline hoặc gọi Make trực tiếp |
-| `pnpm run dev:server` | Gateway Node/NestJS có watch, Admin Dashboard và Swagger |
+| `pnpm run dev:server` | Gateway Node và dashboard quản lý thiết bị |
 | `pnpm run dev:metro` | Chỉ Metro; không build app, không mở máy ảo |
 | `pnpm run dev:docker` | Android + Metro + Gateway Docker + n8n |
 | `pnpm run dev:services` | Chỉ Gateway Docker + n8n |
@@ -40,17 +40,17 @@ AVD được phát hiện trên máy khi kiểm tra: `Small_Phone_20_9`. Launche
 
 Cần Node >= 22.11, JDK 17, Android SDK phù hợp với project và một AVD hoặc điện thoại bật USB debugging. Không phải cài lại các công cụ này mỗi lần chạy.
 
-Nếu đã có `app/node_modules` và `server/node_modules`, bỏ qua bước cài dependencies. Nếu clone mới, ưu tiên `pnpm run setup` tại workspace root (xem [onboarding team](TEAM_SETUP.md)). Hoặc cài riêng theo lockfiles:
+Nếu đã có `app/node_modules` và `gateway-node/node_modules`, bỏ qua bước cài dependencies. Nếu clone mới, ưu tiên `pnpm run setup` tại workspace root (xem [onboarding team](TEAM_SETUP.md)). Hoặc cài riêng theo lockfiles:
 
 ```bash
 cd app && corepack pnpm install --frozen-lockfile
 ```
 
 ```bash
-cd server && npm ci
+cd gateway-node && npm ci
 ```
 
-Hai lệnh trên chạy từ workspace trong hai lượt riêng. Có thể thay bằng `corepack pnpm --dir app install --frozen-lockfile` và `npm --prefix server ci` để terminal luôn ở workspace. Root không cần `npm install` vì launcher chỉ dùng Node built-ins.
+Hai lệnh trên chạy từ workspace trong hai lượt riêng. Có thể thay bằng `corepack pnpm --dir app install --frozen-lockfile` và `npm --prefix gateway-node ci` để terminal luôn ở workspace. Root không cần `npm install` vì launcher chỉ dùng Node built-ins.
 
 Muốn dùng `dev:docker`/`dev:services`, Docker daemon phải chạy và tài khoản hiện tại có quyền sử dụng Docker; lần đầu có thể cần tải image và build Gateway. `dev:app`, `dev:server` và `dev:metro` không cần Docker. `dev:doctor` kiểm tra tất cả nên vẫn báo Docker chưa đạt nếu bạn chỉ phát triển app; không đồng nghĩa app không chạy được.
 
@@ -58,16 +58,16 @@ Trên macOS, các lệnh cũ `pnpm run app:ios` hoặc `cd app && pnpm run ios` 
 
 ## Cấu hình riêng của máy
 
-Đã tạo `.env.local` riêng cho máy hiện tại với cổng 4000/5678/8081 và AVD `Small_Phone_20_9` (nếu đã có file thì giữ nguyên). Khi chuyển sang máy khác, tùy chọn sao chép `.env.local.example` thành `.env.local` ở **workspace root**, chỉ khi chưa có file cấu hình cá nhân. `.env.local` được bỏ qua trong Git; không lưu secret vào file mẫu.
+Khi chạy Gateway Node, giữ `PORT` trong `gateway-node/.env` làm mặc định hoặc đặt `GATEWAY_PORT` để ghi đè. Cấu hình Docker cũ mặc định dùng cổng 4000. Khi chuyển sang máy khác, tùy chọn sao chép `.env.local.example` thành `.env.local` ở **workspace root**, chỉ khi chưa có file cấu hình cá nhân. `.env.local` được bỏ qua trong Git; không lưu secret vào file mẫu.
 
 ```dotenv
-GATEWAY_PORT=4000
+GATEWAY_PORT=4001
 N8N_PORT=5678
 RCT_METRO_PORT=8081
 EVESENSE_AVD=Small_Phone_20_9
 ```
 
-Biến môi trường đang có ưu tiên hơn `.env.local`; cờ dòng lệnh ưu tiên hơn các giá trị đó. Khi không đặt cổng ở hai nơi này, launcher cũng đọc giá trị cổng trong `server/deploy/.env` nếu file tồn tại. Credentials có thể đặt trong `.env.local`; launcher không in giá trị các khóa.
+Biến môi trường đang có ưu tiên hơn `.env.local`; cờ dòng lệnh ưu tiên hơn các giá trị đó. Khi không đặt cổng ở hai nơi này, launcher đọc `PORT` trong `gateway-node/.env` cho Gateway Node hoặc dùng `server/deploy/.env` khi chạy Docker. Credentials có thể đặt trong `.env.local`; launcher không in giá trị các khóa.
 
 Một vài biến thể vẫn là một lệnh:
 
@@ -84,13 +84,14 @@ pnpm run dev:docker --n8n-port 5680
 
 | Dịch vụ | Địa chỉ mặc định |
 | --- | --- |
-| Admin Dashboard | `http://localhost:4000` |
-| Swagger | `http://localhost:4000/api/docs` |
-| Health check | `http://localhost:4000/health` |
+| Dashboard Gateway Node | `http://localhost:4001/dashboard` |
+| Dashboard NestJS/Docker | `http://localhost:4000` |
+| Swagger của NestJS | `http://localhost:4000/api/docs` |
+| Health check Gateway Node | `http://localhost:4001/health` |
 | n8n khi chạy chế độ Docker | `http://localhost:5678` |
 | Metro | `http://127.0.0.1:8081/status` |
 
-Ở `dev`/`dev:docker`, launcher tạo `adb reverse` cho cổng Gateway trên các Android đang online. Trong app → Cài đặt → thêm kết nối Gateway:
+Với Gateway Node, mở `GATEWAY_PUBLIC_URL/dashboard` trên điện thoại và bấm **Đăng nhập** để đưa đúng URL vào app. Với `dev:docker`, launcher tạo `adb reverse` cho Gateway cũ. Địa chỉ kết nối Docker mặc định:
 
 ```text
 http://127.0.0.1:4000/v1/tasks/dispatch
