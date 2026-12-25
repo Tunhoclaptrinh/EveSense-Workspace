@@ -7,7 +7,7 @@ const path = require('node:path');
 
 test('all bundled draft forms match the canonical workflow schema table without writing files', () => {
   const root = path.resolve(__dirname, '..');
-  const target = path.join(root, 'app/src/screens/EveSenseHome/components/MultimodalDialogueSheet/chat/templateFields.json');
+  const target = path.join(root, 'app/src/services/evesense/templateFields.json');
   const before = fs.readFileSync(target, 'utf8');
   const result = execFileSync('python3', ['-B', 'scripts/gen_capture_fields.py', '--check'], { cwd: root, encoding: 'utf8' });
   assert.match(result, /30 template forms match/);

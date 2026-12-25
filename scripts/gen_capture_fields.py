@@ -23,7 +23,7 @@ for ident, fields in items.items():
             else 'date' if templates.FIELDS[key][2] == 'd' else 'text',
         **({'options': templates.scalar(key)['enum']} if not many and 'enum' in templates.scalar(key) else {}),
     } for key, many, _ in templates.parse_fields(fields)]
-target = ROOT / 'app/src/screens/EveSenseHome/components/MultimodalDialogueSheet/chat/templateFields.json'
+target = ROOT / 'app/src/services/evesense/templateFields.json'
 text = json.dumps(output, ensure_ascii=False, indent=2) + '\n'
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--check', action='store_true')
