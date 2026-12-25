@@ -59,6 +59,10 @@ function parseComposeRows(output) {
   return text.startsWith('[') ? JSON.parse(text) : text.split(/\r?\n/).map(line => JSON.parse(line));
 }
 
+function projectDir(root, direct, nested) {
+  return [direct, nested].find(dir => fs.existsSync(path.join(root, dir, 'package.json'))) ?? direct;
+}
+
 function probe(url, identity, timeout = 1200) {
   return new Promise((resolve, reject) => {
     const request = http.get(url, response => {
@@ -88,7 +92,9 @@ class LocalLauncher {
     this.kill = dependencies.kill ?? process.kill.bind(process);
     this.onExit = dependencies.onExit ?? (() => {});
     this.env = { ...env, GATEWAY_PORT: String(options.gatewayPort), N8N_PORT: String(options.n8nPort), RCT_METRO_PORT: String(options.metroPort) };
-    const properties = path.join(root, 'app/android/local.properties');
+    this.appDir = projectDir(root, 'app', 'app/App-CrossPlatform');
+    this.gatewayDir = projectDir(root, 'server', 'server/EveSense-Gateway');
+    const properties = path.join(root, this.appDir, 'android/local.properties');
     const sdkProperty = fs.existsSync(properties) ? fs.readFileSync(properties, 'utf8').match(/^sdk\.dir=(.+)$/m)?.[1].trim() : undefined;
     this.sdk = env.ANDROID_HOME || env.ANDROID_SDK_ROOT || sdkProperty || path.join(os.homedir(), 'Android/Sdk');
     const suffix = process.platform === 'win32' ? '.exe' : '';
@@ -98,7 +104,7 @@ class LocalLauncher {
     this.emulator = fs.existsSync(sdkEmulator) ? sdkEmulator : 'emulator';
     this.env.ANDROID_HOME = this.sdk;
     this.env.ANDROID_SDK_ROOT = this.sdk;
-    this.composeFile = path.join(root, 'server/deploy/docker-compose.yml');
+    this.composeFile = path.join(root, this.gatewayDir, 'deploy/docker-compose.yml');
     this.gatewayUrl = `http://127.0.0.1:${options.gatewayPort}/health`;
   }
 
@@ -147,7 +153,7 @@ class LocalLauncher {
       }
       if (this.dockerOwned.length) {
         try {
-          await this.exec('docker', [...this.composeArgs(), 'stop', '--timeout', '5', ...this.dockerOwned], { cwd: path.join(this.root, 'server/deploy'), env: this.env, timeout: 30000 });
+          await this.exec('docker', [...this.composeArgs(), 'stop', '--timeout', '5', ...this.dockerOwned], { cwd: path.join(this.root, this.gatewayDir, 'deploy'), env: this.env, timeout: 30000 });
           this.log('Đã dừng container do phiên này mở; giữ volume và dịch vụ đã có sẵn.');
         } catch (error) { this.log(`Chưa dừng được Docker: ${error.message}. Dùng lệnh dev:services:stop trong hướng dẫn.`); }
       }
@@ -197,9 +203,10 @@ class LocalLauncher {
     if (await this.gatewayReady()) {
       this.log(`Dùng lại Gateway tại ${this.gatewayUrl}; không dừng dịch vụ này khi Ctrl+C.`);
     } else {
-      this.requireFile('server/node_modules/@nestjs/cli/bin/nest.js', 'Chạy: cd server && npm install');
+      const nestCli = path.join(this.gatewayDir, 'node_modules/@nestjs/cli/bin/nest.js');
+      this.requireFile(nestCli, `Chạy: cd ${this.gatewayDir} && npm install`);
       this.log(`Mở Gateway development tại cổng ${this.options.gatewayPort}...`);
-      this.launch('Gateway', process.execPath, [path.join(this.root, 'server/node_modules/@nestjs/cli/bin/nest.js'), 'start', '--watch'], path.join(this.root, 'server'), { env: { PORT: String(this.options.gatewayPort), NODE_ENV: 'development' } });
+      this.launch('Gateway', process.execPath, [path.join(this.root, nestCli), 'start', '--watch'], path.join(this.root, this.gatewayDir), { env: { PORT: String(this.options.gatewayPort), NODE_ENV: 'development' } });
       await this.waitFor(() => this.gatewayReady(), 'Gateway', 90);
     }
     this.log(`Gateway: http://localhost:${this.options.gatewayPort} | API: http://localhost:${this.options.gatewayPort}/api/docs`);
@@ -207,7 +214,7 @@ class LocalLauncher {
   }
 
   async prepareAndroid() {
-    this.requireFile('app/node_modules/react-native/package.json', 'Chạy: cd app && pnpm install');
+    this.requireFile(path.join(this.appDir, 'node_modules/react-native/package.json'), `Chạy: cd ${this.appDir} && pnpm install`);
     await this.capture('java', ['-version']);
     const devices = parseDevices((await this.capture(this.adb, ['devices'])).stdout);
     if (devices.length) { this.log(`Android đã sẵn sàng: ${devices.join(', ')}`); return; }
@@ -238,16 +245,23 @@ class LocalLauncher {
     const explicitArchitecture = androidArgs.some(arg => arg === '--active-arch-only' || arg.includes('reactNativeArchitectures'));
     const prebuilt = androidArgs.some(arg => arg === '--binary-path' || arg.startsWith('--binary-path='));
     if (!explicitArchitecture && !prebuilt) androidArgs.push('--active-arch-only');
-    this.launch('Android + Metro', process.execPath, [path.join(this.root, 'app/scripts/android.js'), ...androidArgs], path.join(this.root, 'app'), { handlesSignals: true });
+    this.launch('Android + Metro', process.execPath, [path.join(this.root, this.appDir, 'scripts/android.js'), ...androidArgs], path.join(this.root, this.appDir), { handlesSignals: true });
   }
 
   async startMetro() {
-    this.requireFile('app/node_modules/@react-native-community/cli/package.json', 'Chạy: cd app && pnpm install');
-    const ready = () => this.probe(`http://127.0.0.1:${this.options.metroPort}/status`, (body, headers) => body === 'packager-status:running' && path.resolve(headers['x-react-native-project-root'] || '') === path.join(this.root, 'app'));
-    if (await ready()) this.log('Dùng lại Metro đúng project; log ở terminal đã mở Metro.');
+    this.requireFile(path.join(this.appDir, 'node_modules/@react-native-community/cli/package.json'), `Chạy: cd ${this.appDir} && pnpm install`);
+    const appRoot = path.join(this.root, this.appDir);
+    const { metroStatus, selectMetroPort } = require(path.join(appRoot, 'scripts/metro-port.cjs'));
+    const preferred = this.options.metroPort;
+    const { port, running } = await selectMetroPort(preferred, appRoot, {
+      reserved: [this.options.gatewayPort, this.options.n8nPort],
+    });
+    if (port !== preferred) this.log(`Cổng Metro ${preferred} không khả dụng. Dùng cổng ${port}.`);
+    const ready = async () => await metroStatus(port, appRoot) === 'ready';
+    if (running) this.log(`Dùng lại Metro của dự án tại cổng ${port}.`);
     else {
-      const cli = require.resolve('@react-native-community/cli/build/bin.js', { paths: [path.join(this.root, 'app')] });
-      this.launch('Metro', process.execPath, [cli, 'start', '--host', '127.0.0.1', '--port', String(this.options.metroPort), '--no-interactive'], path.join(this.root, 'app'));
+      const { bin: cli } = require(require.resolve('@react-native-community/cli', { paths: [appRoot] }));
+      this.launch('Metro', process.execPath, [cli, 'start', '--host', '127.0.0.1', '--port', String(port), '--no-interactive'], appRoot);
       await this.waitFor(ready, 'Metro', 120);
     }
     this.monitor(ready, 'Metro');
@@ -261,7 +275,7 @@ class LocalLauncher {
     for (const service of ['n8n', 'evesense-gateway']) {
       if (before.includes(service)) { this.log(`Dùng lại container ${service}.`); continue; }
       this.dockerOwned.push(service);
-      await this.capture('docker', [...this.composeArgs(), 'up', '-d', '--build', '--no-deps', '--wait', '--wait-timeout', '180', service], { cwd: path.join(this.root, 'server/deploy'), timeout: 600000, maxBuffer: 8 * 1024 * 1024 });
+      await this.capture('docker', [...this.composeArgs(), 'up', '-d', '--build', '--no-deps', '--wait', '--wait-timeout', '180', service], { cwd: path.join(this.root, this.gatewayDir, 'deploy'), timeout: 600000, maxBuffer: 8 * 1024 * 1024 });
       this.log(`${service} đã healthy.`);
     }
     await this.waitFor(() => this.gatewayReady(), 'Gateway Docker', 30);
@@ -274,8 +288,8 @@ class LocalLauncher {
   async doctor() {
     const checks = [
       ['Java', () => this.capture('java', ['-version'])],
-      ['App dependencies', () => this.requireFile('app/node_modules/react-native/package.json', 'cd app && pnpm install')],
-      ['Server dependencies', () => this.requireFile('server/node_modules/@nestjs/cli/bin/nest.js', 'cd server && npm install')],
+      ['App dependencies', () => this.requireFile(path.join(this.appDir, 'node_modules/react-native/package.json'), `cd ${this.appDir} && pnpm install`)],
+      ['Server dependencies', () => this.requireFile(path.join(this.gatewayDir, 'node_modules/@nestjs/cli/bin/nest.js'), `cd ${this.gatewayDir} && npm install`)],
       ['ADB', () => this.capture(this.adb, ['devices'])],
       ['Android AVD', () => this.capture(this.emulator, ['-list-avds'])],
       ['Docker daemon', () => this.capture('docker', ['info', '--format', '{{.ServerVersion}}'])],
@@ -330,7 +344,7 @@ if (require.main === module) {
       const local = parseEnv(fs.readFileSync(envFile, 'utf8'));
       for (const [key, value] of Object.entries(local)) if (process.env[key] === undefined) process.env[key] = value;
     }
-    const composeEnv = path.join(root, 'server/deploy/.env');
+    const composeEnv = path.join(root, projectDir(root, 'server', 'server/EveSense-Gateway'), 'deploy/.env');
     const composeDefaults = fs.existsSync(composeEnv) ? parseEnv(fs.readFileSync(composeEnv, 'utf8')) : {};
     const options = parseArgs(process.argv.slice(2), { ...composeDefaults, ...process.env });
     if (options.help) help();

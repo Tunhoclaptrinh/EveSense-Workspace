@@ -2,6 +2,8 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { EventEmitter } = require('node:events');
+const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
 const { LocalLauncher, parseArgs, parseDevices, parseComposeRows } = require('./local-dev.cjs');
 const root = path.resolve(__dirname, '..');
@@ -24,6 +26,15 @@ function fixture(overrides = {}, mode = 'server') {
     onExit: code => exits.push(code),
     ...overrides,
   });
+  const exec = launcher.exec;
+  launcher.exec = async (command, args, options) => {
+    if (command !== 'taskkill') return exec(command, args, options);
+    const pid = Number(args[1]);
+    killed.push({ pid, command, args });
+    const { child } = spawned.find(entry => entry.child.pid === pid);
+    child.exitCode = 1;
+    child.emit('exit', 1, null);
+  };
   return { launcher, calls, spawned, killed, exits };
 }
 
@@ -43,6 +54,25 @@ test('invalid modes, missing values and port conflicts fail before launching pro
 
 test('only online Android devices are reused', () => {
   assert.deepEqual(parseDevices('List of devices attached\nemulator-5554 device\nusb unauthorized\nold offline\n'), ['emulator-5554']);
+});
+
+test('launcher resolves both direct and nested project layouts', t => {
+  const testRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'evesense-launcher-'));
+  t.after(() => fs.rmSync(testRoot, { recursive: true, force: true }));
+  for (const [app, gateway] of [
+    ['app/App-CrossPlatform', 'server/EveSense-Gateway'],
+    ['app', 'server'],
+  ]) {
+    for (const relative of [app, gateway]) {
+      const dir = path.join(testRoot, relative);
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(path.join(dir, 'package.json'), '{}');
+    }
+    const launcher = new LocalLauncher(testRoot, parseArgs(['all']), {});
+    assert.equal(launcher.appDir, app);
+    assert.equal(launcher.gatewayDir, gateway);
+    assert.equal(launcher.composeFile, path.join(testRoot, gateway, 'deploy/docker-compose.yml'));
+  }
 });
 
 test('Docker inventory supports Compose array and newline JSON output', () => {
@@ -67,10 +97,14 @@ test('a new Gateway waits for readiness and its process group is stopped on canc
   await f.launcher.startGateway();
   assert.equal(f.spawned.length, 1);
   assert.ok(f.spawned[0].args.includes('--watch'));
+  assert.equal(f.spawned[0].options.cwd, path.join(root, f.launcher.gatewayDir));
   assert.equal(f.spawned[0].options.env.PORT, '4000');
   await f.launcher.stop(130);
-  assert.equal(f.killed[0].signal, 'SIGTERM');
-  if (process.platform !== 'win32') assert.equal(f.killed[0].pid, -123456);
+  if (process.platform === 'win32') {
+    assert.deepEqual(f.killed[0].args, ['/pid', '123456', '/T', '/F']);
+  } else {
+    assert.deepEqual(f.killed, [{ pid: -123456, signal: 'SIGTERM' }]);
+  }
 });
 
 test('an unexpected child exit propagates failure and cancels the session', async () => {
@@ -84,7 +118,11 @@ test('an unexpected child exit propagates failure and cancels the session', asyn
 test('Android runner handles its own Metro cleanup when signalled', async () => {
   const f = fixture(); f.launcher.launch('Android', 'node', ['android.js'], root, { handlesSignals: true });
   await f.launcher.stop(130);
-  assert.deepEqual(f.killed, [{ pid: 123456, signal: 'SIGTERM' }]);
+  if (process.platform === 'win32') {
+    assert.deepEqual(f.killed[0].args, ['/pid', '123456', '/T', '/F']);
+  } else {
+    assert.deepEqual(f.killed, [{ pid: 123456, signal: 'SIGTERM' }]);
+  }
 });
 
 test('Docker reuse starts only missing services and cleanup never stops the reused one or removes volumes', async () => {
@@ -135,6 +173,7 @@ test('development compiles only the connected device architecture and preserves 
     f.launcher.options.androidArgs = args;
     f.launcher.prepareAndroid = async () => {};
     await f.launcher.startAndroid(false);
+    assert.equal(f.spawned[0].options.cwd, path.join(root, f.launcher.appDir));
     assert.equal(f.spawned[0].args.includes('--active-arch-only'), expected);
     for (const arg of args) assert.ok(f.spawned[0].args.includes(arg));
     await f.launcher.stop();

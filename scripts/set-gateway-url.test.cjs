@@ -9,10 +9,13 @@ const {
 } = require('./set-gateway-url.cjs');
 
 describe('set-gateway-url', () => {
-  it('normalizes valid HTTPS Gateway URLs and strips trailing slashes', () => {
+  it('normalizes valid HTTPS and local HTTP Gateway URLs and strips trailing slashes', () => {
     assert.equal(normalizeGatewayUrl('https://gateway.example.com/'), 'https://gateway.example.com');
     assert.equal(normalizeGatewayUrl('https://gateway.example.com/team/'), 'https://gateway.example.com/team');
     assert.equal(normalizeGatewayUrl('  https://Gateway.Example.com  '), 'https://gateway.example.com');
+    assert.equal(normalizeGatewayUrl('http://10.0.2.2:4001/'), 'http://10.0.2.2:4001');
+    assert.equal(normalizeGatewayUrl('http://127.0.0.1:4001'), 'http://127.0.0.1:4001');
+    assert.equal(normalizeGatewayUrl('http://192.168.1.10:4001/team/'), 'http://192.168.1.10:4001/team');
   });
 
   it('rejects insecure, credentialed, query, hash, or invalid URLs', () => {
