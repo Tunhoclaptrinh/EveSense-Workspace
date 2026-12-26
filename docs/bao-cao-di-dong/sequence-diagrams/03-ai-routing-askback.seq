@@ -1,0 +1,33 @@
+%% title: 03 Chọn luồng trong chat và hỏi lại qua Gateway (HITL)
+sequenceDiagram
+participant User as Người dùng <<actor>>
+participant Chat as Màn hình trò chuyện <<boundary>>
+participant Router as Bộ chọn luồng (App) <<control>>
+participant GW as EveSense Gateway <<gateway>>
+participant WF as Workflow đích chung <<external>>
+
+User->>Chat: nhập hoặc nói yêu cầu mới
+Chat->>Router: chuyển nội dung kèm ngữ cảnh gần nhất
+Router->>Router: phân tích ý định và chọn tác vụ phù hợp
+
+alt Chưa rõ ý định hoặc ngoài phạm vi
+Router-->>Chat: trả câu hỏi gợi ý hoặc phản hồi ngoài phạm vi
+Chat-->>User: hiển thị gợi ý để chọn lại hoặc bổ sung
+else Đã xác định tác vụ phù hợp
+Router-->>Chat: đề xuất bản nháp và nơi nhận
+Chat-->>User: hiển thị để người dùng xem lại
+User->>Chat: xác nhận gửi
+Chat->>GW: POST /v1/tasks/dispatch (kèm eventId)
+GW->>WF: chuyển tiếp bản ghi
+opt REVIEW_REQUIRED
+WF-->>GW: trả câu hỏi bổ sung và lựa chọn (nếu có)
+GW-->>Chat: chuyển yêu cầu vào mục Chờ xác nhận
+Chat-->>User: hiển thị câu hỏi để chọn hoặc nhập trả lời
+User->>Chat: gửi câu trả lời bổ sung
+Chat->>GW: gửi lại lựa chọn cùng eventId
+GW->>WF: chuyển tiếp câu trả lời tới đúng luồng
+end
+WF-->>GW: trả kết quả xử lý cuối cùng
+GW-->>Chat: phản hồi trạng thái và aiReply (nếu có)
+Chat-->>User: cập nhật lịch sử và hiển thị phản hồi
+end

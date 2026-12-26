@@ -1,0 +1,31 @@
+%% title: 01 Đăng nhập, ghép nối thiết bị và cấp quyền qua Gateway
+sequenceDiagram
+participant User as Người dùng <<actor>>
+participant App as Ứng dụng EveSense <<boundary>>
+participant Store as Kho bảo mật / Store <<entity>>
+participant GW as EveSense Gateway <<gateway>>
+participant Admin as Quản trị viên <<actor>>
+
+alt Đăng nhập tài khoản (OAuth / Email)
+User->>App: chọn đăng nhập Gateway
+App->>GW: gửi yêu cầu xác thực phiên
+GW-->>App: trả phiên, trạng thái thiết bị và quyền workflow
+App->>Store: lưu token và thông tin kết nối an toàn
+App-->>User: hiển thị danh sách workflow được phép dùng
+else Ghép nối bằng mã mời một lần (QR)
+Admin->>GW: tạo liên kết mời thiết bị
+GW-->>Admin: trả liên kết / mã QR có thời hạn
+Admin->>User: cung cấp mã QR ghép nối
+User->>App: quét mã QR và xác nhận
+App->>GW: gửi yêu cầu kích hoạt thiết bị bằng mã mời
+GW-->>App: cấp deviceId và thông tin xác thực
+App->>Store: lưu khóa và cấu hình kết nối
+App-->>User: báo ghép nối thành công
+end
+
+opt Quản trị viên thu hồi thiết bị
+Admin->>GW: thu hồi quyền truy cập thiết bị
+App->>GW: gửi yêu cầu tiếp theo kèm deviceId
+GW-->>App: từ chối truy cập (401 / 403)
+App-->>User: thông báo mất quyền, giữ nguyên bản nháp
+end

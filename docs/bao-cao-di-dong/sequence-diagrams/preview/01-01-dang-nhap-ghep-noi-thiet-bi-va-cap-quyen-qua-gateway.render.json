@@ -1,0 +1,869 @@
+{
+  "sourceSha256": "7ec7d93854ed0a962c7a1b2ee6c839032a06668456d988093fee997327ad98cd",
+  "cells": 69,
+  "bounds": {
+    "x": 30,
+    "y": 14,
+    "width": 1300,
+    "height": 1139
+  },
+  "missingShapes": [],
+  "vertices": [
+    {
+      "id": "v1",
+      "x": 30,
+      "y": 14,
+      "width": 1300,
+      "height": 34
+    },
+    {
+      "id": "v2",
+      "x": 40,
+      "y": 174,
+      "width": 1220,
+      "height": 662
+    },
+    {
+      "id": "v3",
+      "x": 104,
+      "y": 176,
+      "width": 1150,
+      "height": 20
+    },
+    {
+      "id": "v5",
+      "x": 50,
+      "y": 462,
+      "width": 420,
+      "height": 18
+    },
+    {
+      "id": "v6",
+      "x": 40,
+      "y": 860,
+      "width": 1220,
+      "height": 228
+    },
+    {
+      "id": "v7",
+      "x": 104,
+      "y": 862,
+      "width": 1150,
+      "height": 20
+    },
+    {
+      "id": "v8",
+      "x": 139,
+      "y": 52,
+      "width": 22,
+      "height": 34
+    },
+    {
+      "id": "v9",
+      "x": 40,
+      "y": 87,
+      "width": 220,
+      "height": 32
+    },
+    {
+      "id": "v11",
+      "x": 377,
+      "y": 52,
+      "width": 46,
+      "height": 34
+    },
+    {
+      "id": "v12",
+      "x": 290,
+      "y": 87,
+      "width": 220,
+      "height": 32
+    },
+    {
+      "id": "v14",
+      "x": 633,
+      "y": 52,
+      "width": 34,
+      "height": 34
+    },
+    {
+      "id": "v15",
+      "x": 540,
+      "y": 87,
+      "width": 220,
+      "height": 32
+    },
+    {
+      "id": "v17",
+      "x": 877,
+      "y": 52,
+      "width": 46,
+      "height": 34
+    },
+    {
+      "id": "v18",
+      "x": 790,
+      "y": 87,
+      "width": 220,
+      "height": 32
+    },
+    {
+      "id": "v20",
+      "x": 1139,
+      "y": 52,
+      "width": 22,
+      "height": 34
+    },
+    {
+      "id": "v21",
+      "x": 1040,
+      "y": 87,
+      "width": 220,
+      "height": 32
+    },
+    {
+      "id": "v23",
+      "x": 395,
+      "y": 242,
+      "width": 10,
+      "height": 204
+    },
+    {
+      "id": "v24",
+      "x": 895,
+      "y": 284,
+      "width": 10,
+      "height": 46
+    },
+    {
+      "id": "v25",
+      "x": 645,
+      "y": 384,
+      "width": 10,
+      "height": 18
+    },
+    {
+      "id": "v26",
+      "x": 895,
+      "y": 524,
+      "width": 10,
+      "height": 46
+    },
+    {
+      "id": "v27",
+      "x": 395,
+      "y": 650,
+      "width": 10,
+      "height": 172
+    },
+    {
+      "id": "v28",
+      "x": 895,
+      "y": 692,
+      "width": 10,
+      "height": 46
+    },
+    {
+      "id": "v29",
+      "x": 645,
+      "y": 776,
+      "width": 10,
+      "height": 18
+    },
+    {
+      "id": "v30",
+      "x": 895,
+      "y": 928,
+      "width": 10,
+      "height": 18
+    },
+    {
+      "id": "v31",
+      "x": 895,
+      "y": 970,
+      "width": 10,
+      "height": 46
+    },
+    {
+      "id": "v32",
+      "x": 395,
+      "y": 1012,
+      "width": 10,
+      "height": 62
+    },
+    {
+      "id": "v34",
+      "x": 154,
+      "y": 223,
+      "width": 242,
+      "height": 16
+    },
+    {
+      "id": "v36",
+      "x": 404,
+      "y": 265,
+      "width": 492,
+      "height": 16
+    },
+    {
+      "id": "v38",
+      "x": 404,
+      "y": 307,
+      "width": 492,
+      "height": 16
+    },
+    {
+      "id": "v40",
+      "x": 404,
+      "y": 349,
+      "width": 242,
+      "height": 32
+    },
+    {
+      "id": "v42",
+      "x": 154,
+      "y": 407,
+      "width": 242,
+      "height": 32
+    },
+    {
+      "id": "v44",
+      "x": 904,
+      "y": 505,
+      "width": 242,
+      "height": 16
+    },
+    {
+      "id": "v46",
+      "x": 904,
+      "y": 547,
+      "width": 242,
+      "height": 16
+    },
+    {
+      "id": "v48",
+      "x": 154,
+      "y": 589,
+      "width": 992,
+      "height": 16
+    },
+    {
+      "id": "v50",
+      "x": 154,
+      "y": 631,
+      "width": 242,
+      "height": 16
+    },
+    {
+      "id": "v52",
+      "x": 404,
+      "y": 673,
+      "width": 492,
+      "height": 16
+    },
+    {
+      "id": "v54",
+      "x": 404,
+      "y": 715,
+      "width": 492,
+      "height": 16
+    },
+    {
+      "id": "v56",
+      "x": 404,
+      "y": 757,
+      "width": 242,
+      "height": 16
+    },
+    {
+      "id": "v58",
+      "x": 154,
+      "y": 799,
+      "width": 242,
+      "height": 16
+    },
+    {
+      "id": "v60",
+      "x": 904,
+      "y": 909,
+      "width": 242,
+      "height": 16
+    },
+    {
+      "id": "v62",
+      "x": 404,
+      "y": 951,
+      "width": 492,
+      "height": 16
+    },
+    {
+      "id": "v64",
+      "x": 404,
+      "y": 993,
+      "width": 492,
+      "height": 16
+    },
+    {
+      "id": "v66",
+      "x": 154,
+      "y": 1035,
+      "width": 242,
+      "height": 32
+    },
+    {
+      "id": "v67",
+      "x": 30,
+      "y": 1132,
+      "width": 1300,
+      "height": 20
+    }
+  ],
+  "edges": [
+    {
+      "id": "e4",
+      "points": [
+        {
+          "x": 40,
+          "y": 460
+        },
+        {
+          "x": 1260,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "e10",
+      "points": [
+        {
+          "x": 150,
+          "y": 126
+        },
+        {
+          "x": 150,
+          "y": 1118
+        }
+      ]
+    },
+    {
+      "id": "e13",
+      "points": [
+        {
+          "x": 400,
+          "y": 126
+        },
+        {
+          "x": 400,
+          "y": 1118
+        }
+      ]
+    },
+    {
+      "id": "e16",
+      "points": [
+        {
+          "x": 650,
+          "y": 126
+        },
+        {
+          "x": 650,
+          "y": 1118
+        }
+      ]
+    },
+    {
+      "id": "e19",
+      "points": [
+        {
+          "x": 900,
+          "y": 126
+        },
+        {
+          "x": 900,
+          "y": 1118
+        }
+      ]
+    },
+    {
+      "id": "e22",
+      "points": [
+        {
+          "x": 1150,
+          "y": 126
+        },
+        {
+          "x": 1150,
+          "y": 1118
+        }
+      ]
+    },
+    {
+      "id": "e33",
+      "points": [
+        {
+          "x": 150,
+          "y": 242
+        },
+        {
+          "x": 395,
+          "y": 242
+        }
+      ]
+    },
+    {
+      "id": "e35",
+      "points": [
+        {
+          "x": 405,
+          "y": 284
+        },
+        {
+          "x": 895,
+          "y": 284
+        }
+      ]
+    },
+    {
+      "id": "e37",
+      "points": [
+        {
+          "x": 895,
+          "y": 326
+        },
+        {
+          "x": 405,
+          "y": 326
+        }
+      ]
+    },
+    {
+      "id": "e39",
+      "points": [
+        {
+          "x": 405,
+          "y": 384
+        },
+        {
+          "x": 645,
+          "y": 384
+        }
+      ]
+    },
+    {
+      "id": "e41",
+      "points": [
+        {
+          "x": 395,
+          "y": 442
+        },
+        {
+          "x": 150,
+          "y": 442
+        }
+      ]
+    },
+    {
+      "id": "e43",
+      "points": [
+        {
+          "x": 1150,
+          "y": 524
+        },
+        {
+          "x": 905,
+          "y": 524
+        }
+      ]
+    },
+    {
+      "id": "e45",
+      "points": [
+        {
+          "x": 905,
+          "y": 566
+        },
+        {
+          "x": 1150,
+          "y": 566
+        }
+      ]
+    },
+    {
+      "id": "e47",
+      "points": [
+        {
+          "x": 1150,
+          "y": 608
+        },
+        {
+          "x": 150,
+          "y": 608
+        }
+      ]
+    },
+    {
+      "id": "e49",
+      "points": [
+        {
+          "x": 150,
+          "y": 650
+        },
+        {
+          "x": 395,
+          "y": 650
+        }
+      ]
+    },
+    {
+      "id": "e51",
+      "points": [
+        {
+          "x": 405,
+          "y": 692
+        },
+        {
+          "x": 895,
+          "y": 692
+        }
+      ]
+    },
+    {
+      "id": "e53",
+      "points": [
+        {
+          "x": 895,
+          "y": 734
+        },
+        {
+          "x": 405,
+          "y": 734
+        }
+      ]
+    },
+    {
+      "id": "e55",
+      "points": [
+        {
+          "x": 405,
+          "y": 776
+        },
+        {
+          "x": 645,
+          "y": 776
+        }
+      ]
+    },
+    {
+      "id": "e57",
+      "points": [
+        {
+          "x": 395,
+          "y": 818
+        },
+        {
+          "x": 150,
+          "y": 818
+        }
+      ]
+    },
+    {
+      "id": "e59",
+      "points": [
+        {
+          "x": 1150,
+          "y": 928
+        },
+        {
+          "x": 905,
+          "y": 928
+        }
+      ]
+    },
+    {
+      "id": "e61",
+      "points": [
+        {
+          "x": 400,
+          "y": 970
+        },
+        {
+          "x": 895,
+          "y": 970
+        }
+      ]
+    },
+    {
+      "id": "e63",
+      "points": [
+        {
+          "x": 895,
+          "y": 1012
+        },
+        {
+          "x": 405,
+          "y": 1012
+        }
+      ]
+    },
+    {
+      "id": "e65",
+      "points": [
+        {
+          "x": 395,
+          "y": 1070
+        },
+        {
+          "x": 150,
+          "y": 1070
+        }
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "id": "v1",
+      "text": "<b>01 Đăng nhập, ghép nối thiết bị và cấp quyền qua Gateway</b>",
+      "x": 32,
+      "y": 18,
+      "width": 614,
+      "height": 26
+    },
+    {
+      "id": "v2",
+      "text": "<b>alt</b>",
+      "x": 60.5,
+      "y": 178,
+      "width": 15,
+      "height": 16
+    },
+    {
+      "id": "v3",
+      "text": "[Đăng nhập tài khoản (OAuth / Email)]",
+      "x": 106,
+      "y": 183,
+      "width": 220,
+      "height": 16
+    },
+    {
+      "id": "v5",
+      "text": "[Ghép nối bằng mã mời một lần (QR)]",
+      "x": 52,
+      "y": 469,
+      "width": 217,
+      "height": 16
+    },
+    {
+      "id": "v6",
+      "text": "<b>opt</b>",
+      "x": 58,
+      "y": 864,
+      "width": 20,
+      "height": 16
+    },
+    {
+      "id": "v7",
+      "text": "[Quản trị viên thu hồi thiết bị]",
+      "x": 106,
+      "y": 869,
+      "width": 165,
+      "height": 16
+    },
+    {
+      "id": "v9",
+      "text": "<b>Người dùng</b>",
+      "x": 115.5,
+      "y": 94,
+      "width": 69,
+      "height": 14
+    },
+    {
+      "id": "v12",
+      "text": "«boundary»<br><b>Ứng dụng EveSense</b>",
+      "x": 341.5,
+      "y": 94,
+      "width": 117,
+      "height": 29
+    },
+    {
+      "id": "v15",
+      "text": "«entity»<br><b>Kho bảo mật / Store</b>",
+      "x": 593.5,
+      "y": 94,
+      "width": 113,
+      "height": 29
+    },
+    {
+      "id": "v18",
+      "text": "«boundary: gateway»<br><b>EveSense Gateway</b>",
+      "x": 842.5,
+      "y": 94,
+      "width": 115,
+      "height": 29
+    },
+    {
+      "id": "v21",
+      "text": "<b>Quản trị viên</b>",
+      "x": 1113.5,
+      "y": 94,
+      "width": 73,
+      "height": 14
+    },
+    {
+      "id": "v34",
+      "text": "1. chọn đăng nhập Gateway",
+      "x": 193.5,
+      "y": 220,
+      "width": 163,
+      "height": 16
+    },
+    {
+      "id": "v36",
+      "text": "2. gửi yêu cầu xác thực phiên",
+      "x": 564.5,
+      "y": 262,
+      "width": 171,
+      "height": 16
+    },
+    {
+      "id": "v38",
+      "text": "3. trả phiên, trạng thái thiết bị và quyền workflow",
+      "x": 510.5,
+      "y": 304,
+      "width": 279,
+      "height": 16
+    },
+    {
+      "id": "v40",
+      "text": "4. lưu token và thông tin kết nối<br>an toàn",
+      "x": 434.5,
+      "y": 347,
+      "width": 181,
+      "height": 31
+    },
+    {
+      "id": "v42",
+      "text": "5. hiển thị danh sách workflow được<br>phép dùng",
+      "x": 170.5,
+      "y": 405,
+      "width": 209,
+      "height": 31
+    },
+    {
+      "id": "v44",
+      "text": "6. tạo liên kết mời thiết bị",
+      "x": 952.5,
+      "y": 502,
+      "width": 145,
+      "height": 16
+    },
+    {
+      "id": "v46",
+      "text": "7. trả liên kết / mã QR có thời hạn",
+      "x": 927.5,
+      "y": 544,
+      "width": 195,
+      "height": 16
+    },
+    {
+      "id": "v48",
+      "text": "8. cung cấp mã QR ghép nối",
+      "x": 567,
+      "y": 586,
+      "width": 166,
+      "height": 16
+    },
+    {
+      "id": "v50",
+      "text": "9. quét mã QR và xác nhận",
+      "x": 196,
+      "y": 628,
+      "width": 158,
+      "height": 16
+    },
+    {
+      "id": "v52",
+      "text": "10. gửi yêu cầu kích hoạt thiết bị bằng mã mời",
+      "x": 516,
+      "y": 670,
+      "width": 268,
+      "height": 16
+    },
+    {
+      "id": "v54",
+      "text": "11. cấp deviceId và thông tin xác thực",
+      "x": 541,
+      "y": 712,
+      "width": 218,
+      "height": 16
+    },
+    {
+      "id": "v56",
+      "text": "12. lưu khóa và cấu hình kết nối",
+      "x": 432.5,
+      "y": 754,
+      "width": 185,
+      "height": 16
+    },
+    {
+      "id": "v58",
+      "text": "13. báo ghép nối thành công",
+      "x": 192.5,
+      "y": 796,
+      "width": 165,
+      "height": 16
+    },
+    {
+      "id": "v60",
+      "text": "14. thu hồi quyền truy cập thiết bị",
+      "x": 929,
+      "y": 906,
+      "width": 192,
+      "height": 16
+    },
+    {
+      "id": "v62",
+      "text": "15. gửi yêu cầu tiếp theo kèm deviceId",
+      "x": 538.5,
+      "y": 948,
+      "width": 223,
+      "height": 16
+    },
+    {
+      "id": "v64",
+      "text": "16. từ chối truy cập (401 / 403)",
+      "x": 561,
+      "y": 990,
+      "width": 178,
+      "height": 16
+    },
+    {
+      "id": "v66",
+      "text": "17. thông báo mất quyền, giữ nguyên<br>bản nháp",
+      "x": 167,
+      "y": 1033,
+      "width": 216,
+      "height": 31
+    },
+    {
+      "id": "v67",
+      "text": "Filled arrow: synchronous call · open solid: asynchronous message · dashed: reply",
+      "x": 32,
+      "y": 1139,
+      "width": 438,
+      "height": 14
+    }
+  ],
+  "pageIndex": 1,
+  "pageId": "01-gateway-auth-pairing",
+  "pageName": "01 Đăng nhập, ghép nối thiết bị và cấp quyền qua Gateway",
+  "tool": {
+    "version": "0.1.0",
+    "sha256": "d68565c96e2abf049615172081da0877e5ab7a2ef847bb2e9a8e95e489df65a8",
+    "files": 7
+  },
+  "drawioCommit": "17b367b91dbab91804f852645788d7ffb46dcb79",
+  "viewerSha256": "15777571ef7c042b2a4a6c6d29052f416fbaaaae5dcf868521c4a3a75f2147d8",
+  "textMode": "preserve",
+  "flattenedLabels": [],
+  "svgSha256": "6bdd8009cc235d2c92ebdb47a3db3b28be0a358bfe8aef5d3c45907e4f74466e"
+}

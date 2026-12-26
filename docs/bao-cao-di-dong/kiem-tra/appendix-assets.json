@@ -1,0 +1,116 @@
+[
+  {
+    "source": "app/doc_BA/docx/EveSense_Bao_cao_BTL_PTNV.docx#word/media/image4.png",
+    "media": "appendix_01_bpmn_as_is.png",
+    "sha256": "26f92cd34684db0396f8e8b6a72474533fb99c2bae33af7df8414821f4cc3c85",
+    "bytes": 73802
+  },
+  {
+    "source": "app/doc_BA/docx/EveSense_Bao_cao_BTL_PTNV.docx#word/media/image6.png",
+    "media": "appendix_02_bpmn_to_be_router.png",
+    "sha256": "30549a6185392965b92db7d469394f92df18f4cb46261057c9a5fcffe2e49952",
+    "bytes": 124193
+  },
+  {
+    "source": "app/doc_BA/docx/EveSense_Bao_cao_BTL_PTNV.docx#word/media/image7.png",
+    "media": "appendix_03_bpmn_dn_1.png",
+    "sha256": "b70033895ad59c59dcd57e8b0ea4b7d5380d2d359e4dbdc802b2911d5d3cfbb7",
+    "bytes": 118048
+  },
+  {
+    "source": "app/doc_BA/docx/EveSense_Bao_cao_BTL_PTNV.docx#word/media/image8.png",
+    "media": "appendix_04_bpmn_dn_2.png",
+    "sha256": "f4ee796b84348c5c92c19e169d38182ac8e931bba484f75c2cf8e45f8ca18f2b",
+    "bytes": 86508
+  },
+  {
+    "source": "app/doc_BA/docx/EveSense_Bao_cao_BTL_PTNV.docx#word/media/fig24.jpg",
+    "media": "appendix_05_figma_wireframe_all.jpg",
+    "sha256": "58ca81b4c3f4ae861d18587c8e781cbaed5554ef6e39b94f0265a31b8080143d",
+    "bytes": 1230509
+  },
+  {
+    "source": "app/doc_BA/docx/EveSense_Bao_cao_BTL_PTNV.docx#word/media/fig25.jpg",
+    "media": "appendix_06_figma_sketch_all.jpg",
+    "sha256": "740f905f6a7d91c63adfc4ef58884e09d5cee93c2fad5597a8b8f2662a5d81b9",
+    "bytes": 738383
+  },
+  {
+    "source": "app/doc_BA/docx/EveSense_Bao_cao_BTL_PTNV.docx#word/media/fig26.jpg",
+    "media": "appendix_07_figma_ds_all.jpg",
+    "sha256": "aaa6435582dd476eb4112ca8dee38ad51c995380a4c556e24c1b3697700ec8a5",
+    "bytes": 823135
+  },
+  {
+    "source": "app/doc_BA/docx/EveSense_Bao_cao_BTL_PTNV.docx#word/media/fig27.jpg",
+    "media": "appendix_08_figma_hifi_all.jpg",
+    "sha256": "80a631e7afddfa5546dc29fea9112131e87dfdc347a2635643e8d884deb3be76",
+    "bytes": 1660027
+  },
+  {
+    "source": "docs/ui-ux/figma-export/02-storybook-design-system/01-tokens-design-tokens.png",
+    "media": "appendix_09_ds_tokens.png",
+    "sha256": "d36bc7ca0e11c7969c3d2573a04438191de14362138e10dd04779d948a2eb8b2",
+    "bytes": 90254
+  },
+  {
+    "source": "docs/ui-ux/figma-export/02-storybook-design-system/02-tokens-common-components.png",
+    "media": "appendix_10_ds_common.png",
+    "sha256": "42715642343b37482b2d2722bc2eb865a94aaea1f588596b79aa28e54f77e037",
+    "bytes": 92008
+  },
+  {
+    "source": "docs/ui-ux/figma-export/02-storybook-design-system/07-base-04-dieu-huong-va-thong-bao-header-nav-toast.png",
+    "media": "appendix_11_ds_base04.png",
+    "sha256": "a821bb1ea91b800600fabca2c99f7d4c820a221d1430d0f6f403eecaf3380425",
+    "bytes": 424553
+  },
+  {
+    "source": "docs/ui-ux/figma-export/02-storybook-design-system/11-base-05-bang-bien-the.png",
+    "media": "appendix_12_ds_base05.png",
+    "sha256": "5fdb87ae9e11564220056944d54e8f61975f4697387e9d4963300df6964c811b",
+    "bytes": 263701
+  },
+  {
+    "source": "docs/ui-ux/figma-export/02-storybook-design-system/09-evesense-02-thanh-phan.png",
+    "media": "appendix_13_ds_evesense02.png",
+    "sha256": "78d57dcaa3ebef71e0f90b4c71585ca08f3f6b2603bbb689c9d6e452ab29cd94",
+    "bytes": 174667
+  },
+  {
+    "source": "docs/ui-ux/figma-export/02-storybook-design-system/10-evesense-03-bang-bien-the.png",
+    "media": "appendix_14_ds_evesense03.png",
+    "sha256": "08917386c91b06527dd18b93af652c2c0464544263196aa15051683702e6a8e3",
+    "bytes": 117959
+  },
+  {
+    "source": "app/doc_BA/docx/EveSense_Bao_cao_BTL_PTNV.docx#word/media/ss6.jpg",
+    "media": "appendix_15_ss_nang_cao.jpg",
+    "sha256": "665fc4894ae5ab6230c467ff01c8e53d8dbbb7ead468e0875734773001e24663",
+    "bytes": 97892
+  },
+  {
+    "source": "app/doc_BA/docx/EveSense_Bao_cao_BTL_PTNV.docx#word/media/ss15.jpg",
+    "media": "appendix_16_ss_nhap_da_gui.jpg",
+    "sha256": "2b9297747a822931c53fb96eab866e243ac00ebec5e07f108ed0032acdaea5d6",
+    "bytes": 31814
+  },
+  {
+    "source": "app/doc_BA/docx/EveSense_Bao_cao_BTL_PTNV.docx#word/media/ss16.jpg",
+    "media": "appendix_17_ss_tuy_chon.jpg",
+    "sha256": "c72e61e2f013e3ce17d416d6dd38d8da74a54e47354c32dffb15f25dbd610aec",
+    "bytes": 71187
+  },
+  {
+    "source": "app/doc_BA/docx/EveSense_Bao_cao_BTL_PTNV.docx#word/media/ss19.jpg",
+    "media": "appendix_18_ss_cu_chi_1.jpg",
+    "sha256": "60d5a644f3f176390a1a8fe595d43b27f92ef621f9d27152de0098c458b466e2",
+    "bytes": 62137
+  },
+  {
+    "source": "app/doc_BA/docx/EveSense_Bao_cao_BTL_PTNV.docx#word/media/ss20.jpg",
+    "media": "appendix_19_ss_cu_chi_2.jpg",
+    "sha256": "ca050fef7654d022d794819072e2ea60e2e33d79621775bad1e49d4a66af5c40",
+    "bytes": 81634
+  }
+]

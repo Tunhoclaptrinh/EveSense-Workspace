@@ -1,0 +1,727 @@
+{
+  "sourceSha256": "e989cc95ad5fb17861c351854f2a66db3585cfae5e2b2df4c1389f56761d8492",
+  "cells": 50,
+  "bounds": {
+    "x": 29.3,
+    "y": 18,
+    "width": 1061.4,
+    "height": 598
+  },
+  "missingShapes": [],
+  "vertices": [
+    {
+      "id": "t1",
+      "x": 30,
+      "y": 18,
+      "width": 900,
+      "height": 32
+    },
+    {
+      "id": "n2",
+      "x": 30,
+      "y": 68,
+      "width": 1060,
+      "height": 86
+    },
+    {
+      "id": "n3",
+      "x": 38,
+      "y": 76,
+      "width": 130,
+      "height": 70
+    },
+    {
+      "id": "n4",
+      "x": 184,
+      "y": 78,
+      "width": 216,
+      "height": 66
+    },
+    {
+      "id": "n5",
+      "x": 414,
+      "y": 78,
+      "width": 216,
+      "height": 66
+    },
+    {
+      "id": "n6",
+      "x": 644,
+      "y": 78,
+      "width": 216,
+      "height": 66
+    },
+    {
+      "id": "n7",
+      "x": 874,
+      "y": 78,
+      "width": 216,
+      "height": 66
+    },
+    {
+      "id": "n8",
+      "x": 30,
+      "y": 176,
+      "width": 1060,
+      "height": 86
+    },
+    {
+      "id": "n9",
+      "x": 38,
+      "y": 184,
+      "width": 130,
+      "height": 70
+    },
+    {
+      "id": "n10",
+      "x": 184,
+      "y": 186,
+      "width": 216,
+      "height": 66
+    },
+    {
+      "id": "n11",
+      "x": 414,
+      "y": 186,
+      "width": 216,
+      "height": 66
+    },
+    {
+      "id": "n12",
+      "x": 644,
+      "y": 186,
+      "width": 216,
+      "height": 66
+    },
+    {
+      "id": "n13",
+      "x": 874,
+      "y": 186,
+      "width": 216,
+      "height": 66
+    },
+    {
+      "id": "n14",
+      "x": 30,
+      "y": 284,
+      "width": 1060,
+      "height": 86
+    },
+    {
+      "id": "n15",
+      "x": 38,
+      "y": 292,
+      "width": 130,
+      "height": 70
+    },
+    {
+      "id": "n16",
+      "x": 184,
+      "y": 294,
+      "width": 216,
+      "height": 66
+    },
+    {
+      "id": "n17",
+      "x": 414,
+      "y": 294,
+      "width": 216,
+      "height": 66
+    },
+    {
+      "id": "n18",
+      "x": 644,
+      "y": 294,
+      "width": 216,
+      "height": 66
+    },
+    {
+      "id": "n19",
+      "x": 874,
+      "y": 294,
+      "width": 216,
+      "height": 66
+    },
+    {
+      "id": "n20",
+      "x": 30,
+      "y": 392,
+      "width": 1060,
+      "height": 86
+    },
+    {
+      "id": "n21",
+      "x": 38,
+      "y": 400,
+      "width": 130,
+      "height": 70
+    },
+    {
+      "id": "n22",
+      "x": 184,
+      "y": 402,
+      "width": 216,
+      "height": 66
+    },
+    {
+      "id": "n23",
+      "x": 414,
+      "y": 402,
+      "width": 216,
+      "height": 66
+    },
+    {
+      "id": "n24",
+      "x": 644,
+      "y": 402,
+      "width": 216,
+      "height": 66
+    },
+    {
+      "id": "n25",
+      "x": 874,
+      "y": 402,
+      "width": 216,
+      "height": 66
+    },
+    {
+      "id": "n26",
+      "x": 30,
+      "y": 500,
+      "width": 1060,
+      "height": 86
+    },
+    {
+      "id": "n27",
+      "x": 38,
+      "y": 508,
+      "width": 130,
+      "height": 70
+    },
+    {
+      "id": "n28",
+      "x": 184,
+      "y": 510,
+      "width": 216,
+      "height": 66
+    },
+    {
+      "id": "n29",
+      "x": 414,
+      "y": 510,
+      "width": 216,
+      "height": 66
+    },
+    {
+      "id": "n30",
+      "x": 644,
+      "y": 510,
+      "width": 216,
+      "height": 66
+    },
+    {
+      "id": "n31",
+      "x": 874,
+      "y": 510,
+      "width": 216,
+      "height": 66
+    },
+    {
+      "id": "t48",
+      "x": 30,
+      "y": 594,
+      "width": 1060,
+      "height": 22
+    }
+  ],
+  "edges": [
+    {
+      "id": "ve32",
+      "points": [
+        {
+          "x": 292,
+          "y": 154
+        },
+        {
+          "x": 292,
+          "y": 176
+        }
+      ]
+    },
+    {
+      "id": "ve33",
+      "points": [
+        {
+          "x": 522,
+          "y": 154
+        },
+        {
+          "x": 522,
+          "y": 176
+        }
+      ]
+    },
+    {
+      "id": "ve34",
+      "points": [
+        {
+          "x": 752,
+          "y": 154
+        },
+        {
+          "x": 752,
+          "y": 176
+        }
+      ]
+    },
+    {
+      "id": "ve35",
+      "points": [
+        {
+          "x": 982,
+          "y": 154
+        },
+        {
+          "x": 982,
+          "y": 176
+        }
+      ]
+    },
+    {
+      "id": "ve36",
+      "points": [
+        {
+          "x": 292,
+          "y": 262
+        },
+        {
+          "x": 292,
+          "y": 284
+        }
+      ]
+    },
+    {
+      "id": "ve37",
+      "points": [
+        {
+          "x": 522,
+          "y": 262
+        },
+        {
+          "x": 522,
+          "y": 284
+        }
+      ]
+    },
+    {
+      "id": "ve38",
+      "points": [
+        {
+          "x": 752,
+          "y": 262
+        },
+        {
+          "x": 752,
+          "y": 284
+        }
+      ]
+    },
+    {
+      "id": "ve39",
+      "points": [
+        {
+          "x": 982,
+          "y": 262
+        },
+        {
+          "x": 982,
+          "y": 284
+        }
+      ]
+    },
+    {
+      "id": "ve40",
+      "points": [
+        {
+          "x": 292,
+          "y": 370
+        },
+        {
+          "x": 292,
+          "y": 392
+        }
+      ]
+    },
+    {
+      "id": "ve41",
+      "points": [
+        {
+          "x": 522,
+          "y": 370
+        },
+        {
+          "x": 522,
+          "y": 392
+        }
+      ]
+    },
+    {
+      "id": "ve42",
+      "points": [
+        {
+          "x": 752,
+          "y": 370
+        },
+        {
+          "x": 752,
+          "y": 392
+        }
+      ]
+    },
+    {
+      "id": "ve43",
+      "points": [
+        {
+          "x": 982,
+          "y": 370
+        },
+        {
+          "x": 982,
+          "y": 392
+        }
+      ]
+    },
+    {
+      "id": "ve44",
+      "points": [
+        {
+          "x": 292,
+          "y": 478
+        },
+        {
+          "x": 292,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "ve45",
+      "points": [
+        {
+          "x": 522,
+          "y": 478
+        },
+        {
+          "x": 522,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "ve46",
+      "points": [
+        {
+          "x": 752,
+          "y": 478
+        },
+        {
+          "x": 752,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "ve47",
+      "points": [
+        {
+          "x": 982,
+          "y": 478
+        },
+        {
+          "x": 982,
+          "y": 500
+        }
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "id": "t1",
+      "text": "Kiến trúc phân lớp bên trong ứng dụng EveSense (mã nguồn app/src/)",
+      "x": 32,
+      "y": 22,
+      "width": 671,
+      "height": 24
+    },
+    {
+      "id": "n3",
+      "text": "Tầng 1\nGiao diện &\nĐiều hướng",
+      "x": 73.5,
+      "y": 91,
+      "width": 59,
+      "height": 40
+    },
+    {
+      "id": "n4",
+      "text": "Màn hình chính\nEveSenseHome · Activity\nTemplateLibrary · Settings",
+      "x": 231.5,
+      "y": 92,
+      "width": 121,
+      "height": 38
+    },
+    {
+      "id": "n5",
+      "text": "Màn hình phụ\nAppearance · GestureVoice\nAdvanced · TemplateDetails",
+      "x": 457,
+      "y": 92,
+      "width": 130,
+      "height": 38
+    },
+    {
+      "id": "n6",
+      "text": "Tài khoản & Gateway\nGoogleAccount · GatewayAuth\nGatewayDeviceAdmin",
+      "x": 680,
+      "y": 92,
+      "width": 144,
+      "height": 38
+    },
+    {
+      "id": "n7",
+      "text": "Bảng trượt & Điều hướng\nMultimodalDialogueSheet\nAppNavigator · MainTabs",
+      "x": 922,
+      "y": 92,
+      "width": 120,
+      "height": 38
+    },
+    {
+      "id": "n9",
+      "text": "Tầng 2\nHệ thống\nThiết kế",
+      "x": 80.5,
+      "y": 199,
+      "width": 45,
+      "height": 40
+    },
+    {
+      "id": "n10",
+      "text": "48 thành phần chung\nAtoms · Molecules\nOrganisms · Templates",
+      "x": 238.5,
+      "y": 200,
+      "width": 107,
+      "height": 38
+    },
+    {
+      "id": "n11",
+      "text": "Design Tokens\nColors · Typography\nSpacing · Radius · Shadows",
+      "x": 456.5,
+      "y": 200,
+      "width": 131,
+      "height": 38
+    },
+    {
+      "id": "n12",
+      "text": "StorybookShowcase\n33 mục xem trước\nParity · Motion · Layout Lab",
+      "x": 688,
+      "y": 200,
+      "width": 128,
+      "height": 38
+    },
+    {
+      "id": "n13",
+      "text": "Đa ngôn ngữ (i18n)\nTiếng Việt & Tiếng Anh\nSáng / Tối / Glass / Flat",
+      "x": 927,
+      "y": 200,
+      "width": 110,
+      "height": 38
+    },
+    {
+      "id": "n15",
+      "text": "Tầng 3\nTrạng thái\n& Hooks",
+      "x": 78.5,
+      "y": 307,
+      "width": 49,
+      "height": 40
+    },
+    {
+      "id": "n16",
+      "text": "useAppStore\nZustand + AsyncStorage\nStore toàn cục thống nhất",
+      "x": 232,
+      "y": 308,
+      "width": 120,
+      "height": 38
+    },
+    {
+      "id": "n17",
+      "text": "Hooks dùng chung\nuseThemeMode · useKeyboard\nHooks quyền & cảm biến",
+      "x": 448.5,
+      "y": 308,
+      "width": 147,
+      "height": 38
+    },
+    {
+      "id": "n18",
+      "text": "Quản lý bản nháp\ncaptureDrafts · chatTurns\nKhôi phục khi mở lại app",
+      "x": 693,
+      "y": 308,
+      "width": 118,
+      "height": 38
+    },
+    {
+      "id": "n19",
+      "text": "Chống trùng & kiểm lỗi\nduplicateGuard · eventId\nconnectionHealth",
+      "x": 925,
+      "y": 308,
+      "width": 114,
+      "height": 38
+    },
+    {
+      "id": "n21",
+      "text": "Tầng 4\nDịch vụ\nNghiệp vụ",
+      "x": 78,
+      "y": 415,
+      "width": 50,
+      "height": 40
+    },
+    {
+      "id": "n22",
+      "text": "Gửi & Hàng đợi\ndispatcher · offlineQueue\nTự gửi lại 5 lượt · HITL",
+      "x": 233.5,
+      "y": 416,
+      "width": 117,
+      "height": 38
+    },
+    {
+      "id": "n23",
+      "text": "AI & Chọn luồng\ncloudRouter · localParser\ncaptureDetection",
+      "x": 463,
+      "y": 416,
+      "width": 118,
+      "height": 38
+    },
+    {
+      "id": "n24",
+      "text": "Gateway & Kết nối\ngatewayAdmin · accountConns\ndeviceRevocation · ký/mã hóa",
+      "x": 679.5,
+      "y": 416,
+      "width": 145,
+      "height": 38
+    },
+    {
+      "id": "n25",
+      "text": "Lưu trữ & Sao lưu\nevidenceArchive · backup\nKho bảo mật tham chiếu khóa",
+      "x": 912,
+      "y": 416,
+      "width": 140,
+      "height": 38
+    },
+    {
+      "id": "n27",
+      "text": "Tầng 5\nCầu nối &\nMã gốc",
+      "x": 79,
+      "y": 523,
+      "width": 48,
+      "height": 40
+    },
+    {
+      "id": "n28",
+      "text": "React Native 0.87.1\nReact 19.2.3 · TypeScript\nNew Architecture",
+      "x": 233,
+      "y": 524,
+      "width": 118,
+      "height": 38
+    },
+    {
+      "id": "n29",
+      "text": "Android (Kotlin)\nCapture · Crypto · Device\nReminder · Share · Widget",
+      "x": 460,
+      "y": 524,
+      "width": 124,
+      "height": 38
+    },
+    {
+      "id": "n30",
+      "text": "iOS (Xcode cơ bản)\nInfo.plist quyền Camera,\nPhoto, Speech, Micro",
+      "x": 695,
+      "y": 524,
+      "width": 114,
+      "height": 38
+    },
+    {
+      "id": "n31",
+      "text": "Thư viện thiết bị\nCamera · Audio · SVG\nQR · Lưu trữ bảo mật",
+      "x": 930.5,
+      "y": 524,
+      "width": 103,
+      "height": 38
+    },
+    {
+      "id": "t48",
+      "text": "Tầng 1–4 dùng chung mã nguồn TypeScript cho đa nền tảng; Tầng 5 cô lập các phần phụ thuộc hệ điều hành. Tệp iOS hiện dừng ở cấu hình khung cơ bản (chưa có module widget/share tương đương Android).",
+      "x": 32,
+      "y": 599,
+      "width": 933,
+      "height": 12
+    }
+  ],
+  "pageIndex": 2,
+  "pageId": "layered-arch",
+  "pageName": "02 Kien truc phan lop EveSense",
+  "tool": {
+    "version": "0.1.0",
+    "sha256": "2883ae24c94ecf134ec8176e15cd697e48d4573b766039310e8bcc557c76606f",
+    "files": 6
+  },
+  "drawioCommit": "17b367b91dbab91804f852645788d7ffb46dcb79",
+  "viewerSha256": "15777571ef7c042b2a4a6c6d29052f416fbaaaae5dcf868521c4a3a75f2147d8",
+  "textMode": "plain",
+  "flattenedLabels": [
+    "t1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23",
+    "n24",
+    "n25",
+    "n26",
+    "n27",
+    "n28",
+    "n29",
+    "n30",
+    "n31",
+    "ve32",
+    "ve33",
+    "ve34",
+    "ve35",
+    "ve36",
+    "ve37",
+    "ve38",
+    "ve39",
+    "ve40",
+    "ve41",
+    "ve42",
+    "ve43",
+    "ve44",
+    "ve45",
+    "ve46",
+    "ve47",
+    "t48"
+  ],
+  "svgSha256": "1b57af5b45867b451dba6a933dc259df54302b83b3c9f90d2758167937c766be"
+}

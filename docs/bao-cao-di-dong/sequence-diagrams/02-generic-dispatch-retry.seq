@@ -1,0 +1,37 @@
+%% title: 02 Ghi nhận, hàng đợi cục bộ và gửi bản ghi qua Gateway
+sequenceDiagram
+participant User as Người dùng <<actor>>
+participant App as Giao diện ghi nhận <<boundary>>
+participant Queue as Hàng đợi cục bộ <<entity>>
+participant GW as EveSense Gateway <<gateway>>
+participant WF as Workflow đích chung <<external>>
+
+User->>App: chụp ảnh, nói hoặc nhập rồi xác nhận gửi
+App->>App: sinh eventId và nén ảnh WebP (nếu có)
+App->>Queue: lưu bản ghi cùng eventId trước khi gửi
+App->>GW: POST /v1/tasks/dispatch (header thiết bị, nonce, ký/mã hóa tùy chọn)
+GW->>GW: xác thực thiết bị và kiểm tra yêu cầu
+GW->>WF: chuyển tiếp payload chuẩn tới đích đã cấu hình
+
+alt SUCCESS / COMPLETED (khớp eventId)
+WF-->>GW: trả kết quả xử lý kèm eventId
+GW-->>App: trả trạng thái hoàn tất và nội dung phản hồi
+App->>Queue: xóa mục đã xong và ghi lịch sử
+App-->>User: hiển thị hoàn tất và phản hồi
+else Thiếu eventId xác nhận
+WF-->>GW: HTTP 200 nhưng thiếu eventId xác nhận
+GW-->>App: chuyển phản hồi chưa đầy đủ
+App-->>User: chỉ ghi nhận Đã tiếp nhận, chưa báo hoàn tất
+else Lỗi mạng, timeout, 408, 429 hoặc 5xx
+GW-->>App: báo lỗi tạm thời hoặc hết hạn chờ
+App->>Queue: giữ nguyên mục và eventId để thử lại
+loop Tự gửi lại tối đa 5 lượt (5s, 30s, 2m, 10m, 1h)
+Queue->>App: đến lịch thử lại
+App->>GW: gửi lại POST /v1/tasks/dispatch (giữ nguyên eventId)
+GW->>WF: chuyển tiếp để đích chống trùng theo eventId
+end
+else Từ chối quyền hoặc 4xx không thử lại
+GW-->>App: trả mã lỗi từ chối
+App->>Queue: đánh dấu lỗi cần xử lý, dừng tự gửi lại
+App-->>User: báo lỗi và hướng dẫn kiểm tra kết nối
+end

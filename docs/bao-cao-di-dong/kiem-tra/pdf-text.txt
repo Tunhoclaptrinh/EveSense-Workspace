@@ -1,0 +1,1755 @@
+HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG
+       VIỆN KHOA HỌC KỸ THUẬT BƯU ĐIỆN
+
+
+
+
+             BÁO CÁO BÀI TẬP LỚN
+            ĐỀ TÀI: DỰ ÁN EVESENSE
+  Nút hành động di động cho quy trình tự động hóa
+
+    MÔN LẬP TRÌNH ỨNG DỤNG DI ĐỘNG
+             ĐA NỀN TẢNG
+
+Giảng viên hướng dẫn:          ThS. Trần Quang Đại
+Sinh viên thực hiện:
+B23DCCC173                     Nguyễn Tiến Tuấn
+B23DCCC004                     Bùi Duy Tuấn Anh
+B23DCCC001                     Lê Hải An
+
+
+
+
+                       Hà Nội, năm 2026
+                   BẢNG PHÂN CÔNG CÔNG VIỆC
+
+                                                                      Điểm đóng
+   Thành viên                     Công việc cụ thể
+                                                                         góp
+                   Khởi tạo dự án và kiến trúc base app React
+                   Native; xây dựng StorybookShowcase, hệ thống
+                   thiết kế và thành phần dùng chung; tạo và áp
+                   dụng theme mới cho ứng dụng; phát triển các
+Nguyễn Tiến Tuấn
+                   tính năng cơ bản và bản prototype chính (mẫu          9,5
+(Nhóm trưởng)
+                   tác vụ, ghi nhận, trò chuyện, lịch sử, sao lưu,
+                   kết nối và giọng nói); phối hợp xây dựng nền
+                   tảng Gateway; kế thừa tài liệu phân tích, Figma,
+                   BPMN và tổng hợp báo cáo.
+                   Phụ trách mảng xử lý thông minh và trải
+                   nghiệm trò chuyện: xây dựng bộ định tuyến
+                   chọn luồng AI, cơ chế phân tích, hỏi đáp/hỏi lại
+                   thông tin còn thiếu và xử lý phản hồi workflow;
+Bùi Duy Tuấn Anh
+                   chuẩn hóa, tái cấu trúc các thành phần giao diện      9,0
+(Thành viên)
+                   và hoàn thiện luồng ghi nhận/trò chuyện; xây
+                   dựng kịch bản tự động hóa tương tác mẫu và
+                   kiểm tra chất lượng hiển thị; kế thừa tài liệu
+                   phân tích, thiết kế Figma và sơ đồ BPMN.
+                   Phụ trách mảng xác thực, thiết bị và quản lý
+                   truy cập trên Gateway: xây dựng đăng nhập
+                   (Google OAuth, Firebase email), cơ chế mời,
+Lê Hải An          duyệt và quản lý thiết bị, phân quyền và quản lý
+                                                                         9,0
+(Thành viên)       workflow/webhook qua giao diện quản trị; tích
+                   hợp các màn đăng nhập, quản lý thiết bị và
+                   workflow vào ứng dụng; kế thừa tài liệu đặc tả
+                   (BRD, SRS, FRS), wireframe và sơ đồ BPMN.
+
+
+
+
+                                                                                  1
+                                                    MỤC LỤC
+
+Bảng phân công công việc.............................................................................................1
+CHƯƠNG 1. TỔNG QUAN ĐỀ TÀI..................................................................4
+  1.1 Bối cảnh và lý do chọn đề tài..............................................................................4
+  1.2 Mục tiêu của ứng dụng........................................................................................4
+  1.3 Phạm vi thực hiện ............................................................................................... 4
+CHƯƠNG 2. PHÂN TÍCH VÀ THIẾT KẾ CHỨC NĂNG..............................5
+  2.1 Người sử dụng và nhóm chức năng....................................................................5
+  2.2 Quy trình ghi nhận và gửi...................................................................................5
+  2.3 Use case của ứng dụng........................................................................................6
+     2.3.1 UC-04: Ghi nhận và gửi..............................................................................6
+     2.3.2 UC-06: Tự gửi lại........................................................................................9
+     2.3.3 UC-08: Trả lời yêu cầu hỏi lại...................................................................10
+  2.4 Đặc tả các chức năng chính...............................................................................11
+     2.4.1 Mẫu tác vụ và tác vụ nhanh.......................................................................11
+     2.4.2 Kết nối và kiểm tra kết nối........................................................................14
+     2.4.3 Ghi nhận và xem lại...................................................................................17
+     2.4.4 Hàng đợi và tự gửi lại................................................................................19
+     2.4.5 Hoạt động và lịch sử..................................................................................20
+     2.4.6 Phản hồi và hỏi lại.....................................................................................22
+     2.4.7 Trò chuyện ghi nhận, bản nháp và đính kèm.............................................24
+  2.5 Các chức năng hỗ trợ ........................................................................................ 26
+  2.6 Yêu cầu chất lượng ........................................................................................... 26
+CHƯƠNG 3. THIẾT KẾ GIAO DIỆN, STORYBOOK VÀ THÀNH PHẦN
+DÙNG CHUNG...................................................................................................27
+  3.1 Quy trình thiết kế giao diện...............................................................................27
+  3.2 Storybook và hệ thống thiết kế ......................................................................... 27
+  3.3 Thành phần dùng chung....................................................................................29
+  3.4 Ghi nhận và trò chuyện.....................................................................................32
+  3.5 Mẫu, hoạt động và cài đặt.................................................................................33
+CHƯƠNG 4. XÂY DỰNG ỨNG DỤNG...........................................................37
+  4.1 Công nghệ và phạm vi đa nền tảng...................................................................37
+  4.2 Tổ chức ứng dụng và quản lý dữ liệu ............................................................... 38
+  4.3 Luồng gửi và xử lý thông minh.........................................................................41
+     4.3.1 Bộ chọn luồng trong ứng dụng..................................................................41
+     4.3.2 Phản hồi và hỏi lại.....................................................................................42
+     4.3.3 Hàng đợi và lưu trên máy..........................................................................42
+  4.4 Hiện trạng triển khai ......................................................................................... 42
+CHƯƠNG 5. KIỂM THỬ VÀ KẾT QUẢ........................................................43
+  5.1 Kiểm thử và kết quả ghi nhận...........................................................................43
+  5.2 Giới hạn và kiểm tra tiếp theo...........................................................................44
+
+                                                                                                                       2
+CHƯƠNG 6. KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN..................................45
+  6.1 Kết quả đạt được...............................................................................................45
+  6.2 Hướng phát triển...............................................................................................45
+TÀI LIỆU THAM KHẢO..................................................................................46
+PHỤ LỤC. TỔNG HỢP HÌNH ẢNH, SƠ ĐỒ VÀ BẢNG THIẾT KẾ..........47
+  A.1 Sơ đồ quy trình nghiệp vụ bổ sung............................................................47
+  A.2 Toàn cảnh các bộ khung Figma.................................................................49
+  A.3 Bảng Storybook / Design System bổ sung.................................................52
+  A.4 Các màn hình ứng dụng bổ sung................................................................55
+  A.5 Biểu đồ tuần tự App – Gateway.................................................................56
+  A.6 Cài đặt và kịch bản chạy thử trình diễn ..................................................... 59
+
+
+
+
+                                                                                                                     3
+CHƯƠNG 1. TỔNG QUAN ĐỀ TÀI
+
+1.1 Bối cảnh và lý do chọn đề tài
+       EveSense xuất phát là một nút hành động trên điện thoại: chạm, chụp ảnh, nói
+hoặc gõ một câu, ứng dụng gửi thông tin vào đúng nơi người dùng đang lưu như Google
+Sheets, Notion, Make hoặc n8n, giữ lại khi mất mạng hoặc sóng yếu và báo kết quả.
+Đề tài vận dụng React Native để xây dựng ứng dụng di động với giao diện và phần lớn
+logic dùng chung.
+      Nhiều người dùng và đơn vị có nhân viên làm việc ngoài văn phòng phải ghi
+nhận sự cố, tiến độ, thông tin khách hàng hoặc chứng từ qua tin nhắn và ảnh. Thông tin
+phân tán làm tăng công nhập lại, khó tra cứu và khó biết đã được xử lý hay chưa.
+EveSense hướng tới việc ghi nhận nhanh trên điện thoại và theo dõi kết quả tại một nơi.
+1.2 Mục tiêu của ứng dụng
+ - Cho phép ghi nhận ảnh, giọng nói hoặc chữ bằng thao tác nhanh, xem lại rồi gửi
+   vào quy trình đã kết nối.
+ - Gửi tin cậy: lưu trên máy khi mất sóng, tự gửi lại, không tạo bản ghi trùng; hiển thị
+   trạng thái và kết quả.
+ - Dùng AI có sẵn để đọc nội dung và chọn đúng việc cần ghi; thiếu thông tin thì hỏi
+   lại; cho phép quản lý duyệt ngay trên điện thoại.
+ - Xây dựng giao diện nhất quán bằng hệ thống thiết kế, Storybook và các thành phần
+   dùng chung; tổ chức mã nguồn để tiếp tục phát triển trên Android và iOS.
+1.3 Phạm vi thực hiện
+       Các nhóm chức năng chính gồm mẫu tác vụ, ghi nhận ảnh/giọng nói/chữ, xem
+lại, kết nối và gửi dữ liệu, hàng đợi, lịch sử hoạt động, phản hồi/hỏi lại và cài đặt.
+Android là nền tảng có bản dựng và ảnh minh họa trong tài liệu; iOS chưa có đủ bằng
+chứng nghiệm thu.
+ - Ứng dụng không thay thế hệ thống nghiệp vụ chuyên dụng; dữ liệu nghiệp vụ chính
+   nằm tại hệ thống đích.
+
+
+
+
+                                                                                      4
+CHƯƠNG 2. PHÂN TÍCH VÀ THIẾT KẾ CHỨC NĂNG
+
+2.1 Người sử dụng và nhóm chức năng
+                              Bảng 2.1 – Người sử dụng và vai trò
+
+         Đối tượng                                 Vai trò trong hệ thống
+
+                              Chọn mẫu, ghi nhận thông tin, kiểm tra nội dung, gửi và theo dõi
+Người dùng
+                              phản hồi.
+
+                              Thiết lập nơi nhận, mời/ghép thiết bị và quản lý quyền sử dụng
+Người quản lý hoặc quản trị
+                              workflow khi dùng Gateway.
+
+Quy trình và hệ thống đích    Tiếp nhận thông tin, xử lý nghiệp vụ và trả kết quả về ứng dụng.
+
+      Nhóm chức năng được kế thừa từ SRS và FRS: (1) mẫu và kết nối; (2) ghi nhận,
+xem lại; (3) gửi, hàng đợi và lịch sử; (4) phản hồi, hỏi lại; (5) dữ liệu trên máy và tùy
+chọn. Mã FR/UC và tham chiếu SRS/FRS được giữ theo tài liệu gốc để tra cứu.
+2.2 Quy trình ghi nhận và gửi
+       Người dùng chọn tác vụ hoặc bắt đầu ghi nhận, thêm nội dung, xem lại và xác
+nhận gửi. Ứng dụng lưu trạng thái trên máy, chuyển dữ liệu tới quy trình đã kết nối và
+hiển thị kết quả hoặc câu hỏi bổ sung. Sơ đồ dưới đây được sử dụng lại từ tài liệu nghiệp
+vụ của dự án.
+
+
+
+
+                   Hình 2.1 – TO-BE: luồng cốt lõi của một lần ghi nhận
+       Ứng dụng chịu trách nhiệm thu nhận và theo dõi lần gửi; quy trình và hệ thống
+đích xử lý, lưu dữ liệu nghiệp vụ chính. Hai đường gửi trực tiếp và qua Gateway được
+trình bày ở mục 4.3.
+                                                                                                 5
+2.3 Use case của ứng dụng
+       Use case mô tả tương tác giữa người dùng, ứng dụng và các hệ thống liên quan.
+Sơ đồ tổng quát được kế thừa từ bộ PTNV; các nhóm màu thể hiện phạm vi chức năng
+của thiết kế gốc. UC-13 về gói và mã kích hoạt chưa có trong bản dựng và không được
+xem là kết quả hoàn thành của học phần.
+
+
+
+
+                   Hình 2.2 – Sơ đồ use case tổng quát của EveSense
+2.3.1 UC-04: Ghi nhận và gửi
+                         Bảng 2.2 – UC-04: Ghi nhận và gửi
+Tác nhân chính         Người dùng
+                       Quy trình đích hoặc EveSense Gateway; dịch vụ hệ điều
+Tác nhân phụ
+                       hành (nhận dạng giọng nói)
+                       Người dùng mở một tác vụ, chụp/nói/viết, xem lại và gửi;
+Mô tả
+                       ứng dụng gửi có chữ ký, hiển thị kết quả.
+Mức ưu tiên / Tần
+                       Cao / Nhiều lần mỗi ngày
+suất
+                       BR-05, BR-06, BR-07, BR-09, BR-13, BR-17, BR-26 – BR-
+Truy vết               28; FR-07 – FR-11, FR-14, FR-15, FR-20, FR-24, FR-36 –
+                       FR-42; US-06 – US-10, US-12, US-15, US-32 – US-41
+                       Có tác vụ (UC-01) và kết nối (UC-02/UC-03), hoặc chọn
+Tiền điều kiện
+                       lưu trên máy (UC-14).
+
+                                                                                  6
+                        Chạm một tác vụ hoặc nút Ghi âm / Chụp ảnh / Viết lời
+Kích hoạt
+                        nhắn.
+Hậu điều kiện           Nơi nhận báo thành công; lần gửi có trong lịch sử với trạng
+thành công              thái Đã tiếp nhận hoặc Hoàn tất.
+Hậu điều kiện thất      Lần gửi nằm trong hàng đợi (Chờ gửi lại hoặc Lỗi cần xử
+bại                     lý); không mất nội dung.
+                        «include» UC-06; được «extend» bởi UC-05; có thể dẫn tới
+Quan hệ
+                        UC-08.
+Luồng sự kiện chính
+                        Bảng 2.3 – Luồng sự kiện chính – UC-04
+   Bước               Tác nhân                               Hệ thống
+     1      Chạm tác vụ                    Mở bảng thu nhận, hiển thị đích gửi
+                                           Nén ảnh dưới 300 KB kèm mã kiểm tra ở
+                                           chế độ gửi nhanh (hoặc giữ tệp ảnh gốc
+     2      Chụp ảnh, nói hoặc viết
+                                           nếu đính kèm làm tài nguyên); chuyển
+                                           giọng nói thành chữ
+            Xem lại, sửa nếu cần, bấm
+     3                                     Ghi lần gửi vào hàng đợi với mã sự kiện
+            "Xác nhận gửi"
+                                           Ký và gửi tới kết nối (bọc phong bì mã
+     4      –
+                                           hóa nếu là Gateway)
+                                           Nơi nhận báo thành công: xóa khỏi hàng
+     5      –                              đợi, ghi lịch sử, hiển thị phản hồi và trạng
+                                           thái
+Luồng thay thế và ngoại lệ
+                     Bảng 2.4 – Luồng thay thế và ngoại lệ – UC-04
+    Mã       Tại bước                                Mô tả
+    A1           3        Tác vụ tắt xem lại: gửi ngay sau bước 2.
+    A2           5        Phản hồi là yêu cầu hỏi lại hợp lệ: chuyển sang UC-08.
+                          Lỗi tạm thời: hiển thị "Máy chủ {provider} trả về HTTP
+    A3           5        {status}. Đã giữ trong hàng đợi và sẽ tự gửi lại."; UC-06
+                          tiếp quản.
+                          Người dùng dùng nút +, lệnh / hoặc rảnh tay để thêm tệp,
+    A4           2
+                          vị trí, chữ quét từ ảnh, hoặc chọn mẫu.
+                          Mở "Cách gửi": hẹn giờ hoặc chờ Wi-Fi (giữ trong hàng
+    A5           3
+                          đợi), gửi nhiều nơi, chỉ lưu trên máy, hoặc gửi bản đã che.
+
+
+                                                                                          7
+Mã    Tại bước                              Mô tả
+                 Nội dung chia sẻ từ ứng dụng khác (Android): người dùng
+                 chọn Chia sẻ → EveSense; ứng dụng mở bảng trò chuyện
+A6       1       với bản nháp chứa chữ và tệp, hiển thị "Đã đưa nội dung
+                 chia sẻ vào bản nháp. Xem lại rồi hãy gửi." Không gửi tự
+                 động; đi tiếp từ bước 3.
+                 Chọn nơi nhận cho lần gửi: Tùy chọn → Nơi nhận, chọn
+A7       3       một kết nối hoặc "Chỉ lưu trên máy". Mặc định là kết nối
+                 của tác vụ.
+                 Trò chuyện nhiều lượt: lần gửi kèm tối đa 6 lượt trước đó
+                 đã gửi tới cùng kết nối; mỗi lượt cắt còn 1.000 ký tự, dãy
+A8       4
+                 9 – 19 chữ số được che chỉ còn 3 số cuối. Chế độ lưu trên
+                 máy không gửi lịch sử.
+                 Bộ định tuyến AI báo thiếu thông tin (trạng thái "cần bổ
+                 sung"): hiển thị câu hỏi của AI trong khung trò chuyện
+A9       5       kèm tối đa 4 gợi ý trả lời; người dùng chạm gợi ý hoặc tự
+                 gõ câu trả lời, ứng dụng gửi lại tới cùng kết nối (quay lại
+                 bước 4).
+                 Ghi nhận bằng rảnh tay và bật "Hội thoại liên tục": sau khi
+                 gửi thành công, ứng dụng đọc phản hồi rồi mở micro nghe
+A10      5
+                 thêm một lượt; mỗi lượt vẫn phải xác nhận gửi; im lặng 30
+                 giây thì tắt micro.
+                 Bộ định tuyến AI nhận ra lời chào hoặc nội dung ngoài
+                 phạm vi công việc: hiển thị câu trả lời ngắn kèm gợi ý việc
+A11      5       có thể làm; không ghi dữ liệu vào sổ hay hệ thống nào.
+                 Cách nhận biết do nhóm triển khai cấu hình ở bộ định
+                 tuyến cho từng doanh nghiệp.
+                 Chưa cấp quyền camera/micro: yêu cầu quyền, có nút mở
+E1       1
+                 Cài đặt.
+                 Người dùng đóng bảng khi chưa gửi: hỏi "Bỏ bản nháp
+E2       3
+                 chưa gửi?".
+                 Nơi nhận từ chối dữ liệu (lỗi không phải tạm thời): lần gửi
+E3       5
+                 chuyển sang Lỗi cần xử lý.
+                 Nơi nhận không trả lời sau 30 giây: "Nơi nhận không trả
+E4       5       lời sau 30 giây."; lần gửi nằm trong hàng đợi, UC-06 tiếp
+                 quản.
+
+
+
+
+                                                                               8
+    Mã       Tại bước                               Mô tả
+                          Địa chỉ nơi nhận là địa chỉ công cộng không mã hóa:
+    E5            4       không gửi; nội dung giữ trong hàng đợi ở trạng thái lỗi để
+                          người dùng sửa cấu hình.
+                          Nội dung chia sẻ không hợp lệ: chữ vượt 4.000 ký tự bị
+     E6           1       cắt bớt; mỗi ghi nhận giữ 1 ảnh và tối đa 3 tệp, mỗi tệp ≤ 2
+                          MB; tệp bị bỏ qua được báo kèm lý do.
+      Yêu cầu đặc biệt: từ bước 1 tới bước 3 không quá 10 giây với tác vụ ảnh + ghi
+chú (BO-01). Gửi thử kết nối chờ tối đa 10 giây; một lần gửi ghi nhận chờ phản hồi tối
+đa 30 giây vì quy trình AI đọc ảnh cần lâu hơn (SRS NFR-03).
+2.3.2 UC-06: Tự gửi lại
+                             Bảng 2.5 – UC-06: Tự gửi lại
+Tác nhân chính          Bộ hẹn giờ của ứng dụng
+Tác nhân phụ            Quy trình đích hoặc EveSense Gateway
+                        Ứng dụng tự gửi lại các lần gửi lỗi tạm thời theo giãn cách
+Mô tả
+                        tăng dần, cùng mã sự kiện.
+Mức ưu tiên / Tần
+                        Cao / Khi có mục chờ và ứng dụng đang mở
+suất
+Truy vết                BR-09, BR-10; FR-14 – FR-16; US-10, US-11
+Tiền điều kiện          Có mục "chờ gửi lại" đã đến giờ; ứng dụng đang mở.
+Kích hoạt               Đến giờ thử tiếp; hoặc ứng dụng được mở lại.
+Hậu điều kiện           Mục được gửi thành công và xóa khỏi hàng đợi; lịch sử cập
+thành công              nhật.
+Hậu điều kiện thất      Mục được hẹn giờ thử tiếp, hoặc chuyển Lỗi cần xử lý khi
+bại                     hết lượt.
+Quan hệ                 Được «include» bởi UC-04.
+Luồng sự kiện chính
+                        Bảng 2.6 – Luồng sự kiện chính – UC-06
+   Bước               Tác nhân                              Hệ thống
+              Ứng dụng được mở /         Khôi phục mục kẹt ở "đang gửi"; lấy các
+      1
+              đến giờ                    mục đến giờ theo thứ tự cũ trước
+                                         Đánh dấu "đang gửi", gửi lại với cùng mã
+      2       –
+                                         sự kiện và chữ ký mới
+                                         Nơi nhận báo thành công: xóa mục, ghi lịch
+      3       –
+                                         sử; danh sách Hoạt động tự làm mới
+
+                                                                                       9
+Luồng thay thế và ngoại lệ
+                       Bảng 2.7 – Luồng thay thế và ngoại lệ – UC-06
+    Mã        Tại bước                                    Mô tả
+                              Lỗi tạm thời, còn lượt: hẹn giờ thử tiếp (5 giây, 30 giây,
+    A1             3          2 phút, 10 phút, 1 giờ; nếu nơi nhận yêu cầu chờ lâu hơn
+                              thì chờ theo yêu cầu đó).
+    A2             1          Không còn kết nối nào: hẹn lại sau 1 giờ.
+                          Hết 5 lượt hoặc nơi nhận từ chối dữ liệu: chuyển Lỗi cần
+    E1             3
+                          xử lý, chờ người dùng (UC-07).
+      Yêu cầu đặc biệt: mọi lần gửi lại giữ nguyên mã sự kiện để nơi nhận không ghi
+trùng (US-11); nội dung đã nằm trong hàng đợi trước khi gửi nên tắt ứng dụng giữa
+chừng không làm mất dữ liệu (US-10).
+2.3.3 UC-08: Trả lời yêu cầu hỏi lại
+                         Bảng 2.8 – UC-08: Trả lời yêu cầu hỏi lại
+Tác nhân chính            Người dùng Cao cấp
+Tác nhân phụ              Quy trình đích
+                          Quy trình cần người dùng xác nhận hoặc chọn; ứng dụng
+Mô tả
+                          hiển thị lựa chọn và gửi quyết định về quy trình.
+Mức ưu tiên / Tần
+                          Vừa / Tùy quy trình
+suất
+Truy vết                  BR-14; FR-21; US-16
+                          Lần gửi vừa nhận phản hồi là yêu cầu xác nhận hợp lệ; hoặc
+Tiền điều kiện
+                          có mục trong "Chờ xác nhận".
+                          Ứng dụng nhận yêu cầu hỏi lại; hoặc người dùng chạm mục
+Kích hoạt
+                          trong "Chờ xác nhận".
+Hậu điều kiện             Quy trình báo đã nhận lựa chọn; yêu cầu chuyển "Đã gửi lựa
+thành công                chọn".
+Hậu điều kiện thất        Yêu cầu ở "Chờ xác nhận" (để trả lời sau hoặc thử lại), hoặc
+bại                       "Hết hạn".
+Quan hệ                   Bắt đầu từ bước 5 của UC-04.
+Luồng sự kiện chính
+                          Bảng 2.9 – Luồng sự kiện chính – UC-08
+    Bước               Tác nhân                               Hệ thống
+                                           Hiển thị bảng hỏi lại: tiêu đề, tóm tắt, các lựa
+      1        –
+                                           chọn, đếm ngược
+                                                                                          10
+    Bước               Tác nhân                            Hệ thống
+                                         Gửi lựa chọn kèm mã sự kiện, có chữ ký, tới
+      2        Chọn một lựa chọn
+                                         địa chỉ trả lời của quy trình
+                                         Quy trình báo đã nhận: hiển thị "Đã gửi lựa
+      3        –
+                                         chọn." và đóng bảng
+Luồng thay thế và ngoại lệ
+                      Bảng 2.10 – Luồng thay thế và ngoại lệ – UC-08
+     Mã             Tại bước                             Mô tả
+                                   Người dùng bấm Hủy hoặc hết đếm ngược: yêu cầu
+      A1                1
+                                   chuyển vào "Chờ xác nhận" ở Hoạt động.
+                                   Mở từ "Chờ xác nhận": hiển thị lại bảng với thời
+      A2                1
+                                   gian còn lại.
+                                   Quy trình báo yêu cầu không còn: "Yêu cầu đã hết
+      E1                3
+                                   hạn ở phía workflow."
+                                Lỗi khác: "Chưa gửi được lựa chọn. Bạn có thể thử
+      E2                3
+                                lại."; yêu cầu giữ ở "Chờ xác nhận".
+       Yêu cầu đặc biệt: yêu cầu hỏi lại chỉ hợp lệ khi có 2 – 5 lựa chọn và địa chỉ trả
+lời cùng máy chủ với kết nối; đếm ngược tối đa 15 giây; lựa chọn gửi về được ký như
+một lần gửi thường. Đếm ngược 15 giây là thời gian bảng hỏi lại hiển thị, khác với thời
+gian chờ phản hồi 30 giây ở UC-04; hết đếm ngược thì yêu cầu không mất mà nằm ở
+"Chờ xác nhận". UC-08 (bảng lựa chọn có địa chỉ trả lời) cũng khác luồng A9 của UC-
+04 (câu hỏi của AI trong khung trò chuyện, trả lời bằng cách gửi lại).
+2.4 Đặc tả các chức năng chính
+      Đặc tả dưới đây sử dụng lại nội dung FRS của dự án: thông tin chức năng, luồng
+chính, ngoại lệ, trường dữ liệu và tiêu chí chấp nhận. Các mục tập trung vào chức năng
+người dùng thao tác trong ứng dụng. Chi tiết giao thức bảo mật và quản trị hệ thống
+được tra cứu ở tài liệu gốc.
+2.4.1 Mẫu tác vụ và tác vụ nhanh
+                   Bảng 2.11 – FR-01, FR-02: Mẫu tác vụ và tác vụ nhanh
+                            Người dùng chọn một mẫu (ví dụ Hóa đơn, Ghi nhớ đồ,
+                            Thêm lịch) và tạo tác vụ nhanh của mình: đặt tên, biểu
+ Mô tả & mục đích
+                            tượng, cách thu nhận, đích gửi, rồi ghim lên màn hình
+                                                    chính.
+Tác nhân                Mọi người dùng
+Truy vết                BR-01, BR-07; UC-01; US-01, US-02
+                                                                                       11
+                        Người dùng chọn một mẫu (ví dụ Hóa đơn, Ghi nhớ đồ,
+                        Thêm lịch) và tạo tác vụ nhanh của mình: đặt tên, biểu
+ Mô tả & mục đích
+                        tượng, cách thu nhận, đích gửi, rồi ghim lên màn hình
+                                                chính.
+Điều kiện tiên        Ứng dụng đã cài. Nếu muốn gửi lên đích: có ít nhất một kết
+quyết                 nối (có thể thêm sau).
+                      Chạm "Thêm mẫu" trên màn hình chính, hoặc mở thư viện
+Kích hoạt
+                      mẫu.
+                      Tác vụ được lưu và hiện trên dải tác vụ của màn hình chính
+Hậu điều kiện
+                      nếu được ghim.
+Luồng chính
+ 1. Người dùng mở thư viện mẫu; hệ thống liệt kê mẫu kèm mô tả nội dung thu nhận
+    và đích phù hợp.
+ 2. Người dùng chọn một mẫu; hệ thống mở trình tạo tác vụ với giá trị mặc định của
+    mẫu.
+ 3. Người dùng sửa tên, biểu tượng, cách thu nhận, bật/tắt xem lại trước khi gửi, chọn
+    kết nối.
+ 4. Người dùng bấm Lưu; hệ thống kiểm tra trường bắt buộc và lưu tác vụ.
+ 5. Hệ thống quay về màn hình chính; tác vụ mới hiện trên dải tác vụ.
+Luồng thay thế
+ - A1 – Sửa tác vụ: người dùng chạm biểu tượng bút trên tác vụ, sửa và lưu.
+ - A2 – Chưa có kết nối: hệ thống cho lưu tác vụ; khi gửi sẽ đề nghị thêm kết nối hoặc
+   lưu trên máy.
+Luồng ngoại lệ
+ - E1 – Tên trống: hệ thống không cho lưu, đánh dấu trường Tên.
+Quy tắc nghiệp vụ
+ - Mẫu chỉ là điểm bắt đầu; xử lý nghiệp vụ do quy trình đích quyết định (BRD mục
+   6.4).
+ - Gói Miễn phí chỉ chọn được kết nối duy nhất đang có (BRL-09, FR-34).
+
+
+
+
+                                                                                   12
+Đặc tả màn hình & trường dữ liệu
+  Bảng 2.12 – Đặc tả màn hình & trường dữ liệu – FR-01, FR-02: Mẫu tác vụ và tác vụ
+                                       nhanh
+        Trường                  Kiểu             Bắt buộc           Ràng buộc / Mặc định
+                                                                  1–60 ký tự; mặc định là tên
+Tên tác vụ                     Ô nhập                Có
+                                                                  mẫu
+Biểu tượng                     Bộ chọn               Có           Mặc định theo mẫu
+                                                                  Ảnh / Giọng nói / Chữ, theo
+Cách thu nhận                  Lựa chọn              Có
+                                                                  mẫu
+Xem lại trước khi gửi          Công tắc              Có           Mặc định bật
+Kết nối đích                   Bộ chọn            Không           Mặc định: kết nối mặc định
+Ghim lên màn hình
+                               Công tắc           Không           Mặc định bật
+chính
+
+
+
+
+      a) Thư viện mẫu tác vụ     b) Chi tiết mẫu và luồng xử lý   c) Mở tác vụ nhanh từ màn Ghi
+                                                                               nhận
+
+             Hình 2.3 – Giao diện mẫu tác vụ và tác vụ nhanh (FR-01, FR-02)
+Tiêu chí chấp nhận
+ - Cho trước người dùng mới cài ứng dụng, Khi chọn một mẫu và bấm Lưu với giá trị
+   mặc định, Thì tác vụ hiện trên màn hình chính và toàn bộ thao tác hoàn thành trong
+   3 phút (NFR-08).
+ - Cho trước một tác vụ đã ghim, Khi người dùng chạm vào nó trên màn hình chính,
+   Thì màn hình thu nhận của tác vụ mở ra (tối đa 2 lần chạm tính từ màn hình chính,
+   FR-07).
+
+
+                                                                                                  13
+2.4.2 Kết nối và kiểm tra kết nối
+     Bảng 2.13 – FR-03, FR-04, FR-26: Kết nối, kiểm tra kết nối và chính sách địa chỉ
+                        Người dùng khai báo nơi nhận dữ liệu (webhook Make,
+                        n8n, Zapier, URL riêng, hoặc Gateway), ứng dụng sinh
+ Mô tả & mục đích
+                        khóa ký, cất bí mật vào Keystore, gửi thử và cho biết kết
+                                        nối có hoạt động không.
+Tác nhân               Mọi người dùng
+Truy vết               BR-02, BR-18, BR-19; UC-02; US-03, US-04
+Điều kiện tiên
+                       Người dùng có URL đích.
+quyết
+Kích hoạt              Cài đặt → Kết nối → Thêm kết nối.
+                       Kết nối được lưu, bí mật nằm trong Keystore, có kết quả gửi
+Hậu điều kiện
+                       thử và đèn trạng thái.
+Luồng chính
+ 1. Người dùng nhập tên, chọn nhà cung cấp, dán URL, nhập header xác thực nếu có.
+ 2. Hệ thống phân loại URL (FR-26): HTTPS → tiếp tục; HTTP nội bộ → hỏi xác
+    nhận; HTTP công cộng hoặc sai định dạng → báo lỗi, không lưu.
+ 3. Hệ thống sinh khóa ký ngẫu nhiên 32 byte nếu người dùng không nhập.
+ 4. Người dùng bấm Lưu; hệ thống cất header xác thực và khóa ký vào Keystore, cấu
+    hình chỉ giữ dấu tham chiếu.
+ 5. Hệ thống tự gửi request ping có chữ ký (event_type: ping) và hiển thị kết quả.
+ 6. Đèn trạng thái của kết nối chuyển sang màu tương ứng.
+Luồng thay thế
+ - A1 – Gửi thử lại: người dùng bấm "Gửi thử" bất kỳ lúc nào.
+ - A2 – Định dạng multipart: người dùng bật gửi ảnh dạng multipart; chữ ký tính trên
+   phần metadata.
+Luồng ngoại lệ
+ - E1 – Ping lỗi: hệ thống vẫn lưu kết nối, hiển thị lỗi và đèn đỏ.
+Quy tắc nghiệp vụ
+ - BRL-06: chữ ký tính trên thời điểm gửi và đúng nội dung gửi.
+ - Khóa ký và giá trị header xác thực không bao giờ hiển thị lại đầy đủ hay ghi vào
+   nhật ký.
+
+                                                                                        14
+Đặc tả màn hình & trường dữ liệu
+           Bảng 2.14 – Các trường dữ liệu cấu hình kết nối (FR-03, FR-04, FR-26)
+           Trường                  Kiểu         Bắt buộc          Ràng buộc / Mặc định
+Tên kết nối                       Ô nhập           Có          1–100 ký tự
+                                                               Make / n8n / Zapier /
+Nhà cung cấp                    Lựa chọn           Có
+                                                               Gateway / Khác
+URL                               Ô nhập           Có          Theo FR-26
+Header xác thực (tên, giá
+                                  Ô nhập         Không         Giá trị lưu trong Keystore
+trị)
+                                                               Tự sinh 32 byte base64url
+Khóa ký                         Ô nhập ẩn          Có
+                                                               nếu trống
+Gửi ảnh dạng multipart           Công tắc        Không         Mặc định tắt (JSON)
+                  Bảng 2.15 – Quy ước màu đèn trạng thái kết nối (FR-04)
+           Đèn trạng thái                                    Điều kiện
+Xanh – ổn                               Lần gửi gần nhất tới kết nối thành công
+Vàng – có mục chờ                       Còn mục chờ gửi lại tới kết nối
+Đỏ – lỗi                                Lần gửi gần nhất lỗi và không còn tự gửi
+Xám – chưa kiểm tra                     Chưa có lần gửi nào
+
+
+
+
+                       a) Thêm kết nối mới        b) Sửa kết nối và gửi thử
+
+       Hình 2.4 – Giao diện cấu hình và kiểm tra kết nối (FR-03, FR-04, FR-26)
+
+
+
+
+                                                                                            15
+Thông báo hệ thống
+Bảng 2.16 – Thông báo hệ thống – FR-03, FR-04, FR-26: Kết nối, kiểm tra kết nối và chính
+                                    sách địa chỉ
+          Mã                                Nội dung                       Điều kiện
+                          Kết nối HTTP không mã hóa? Địa chỉ này
+                          nằm trong mạng nội bộ nhưng dùng
+                                                                 URL HTTP
+MSG_LAN_HTTP              HTTP, nên dữ liệu đi trên mạng không
+                                                                 nội bộ
+                          được mã hóa đường truyền. Chỉ tiếp tục
+                          nếu bạn tin cậy mạng này.
+                                                                         URL HTTP
+ERR_HTTP_PUBLIC Địa chỉ công cộng phải dùng HTTPS.
+                                                                         công cộng
+MSG_PING_OK               Đã kết nối và gửi thử thành công.              Ping trả 2xx
+Tiêu chí chấp nhận
+ - Cho trước URL http:// tới địa chỉ công cộng, Khi bấm Lưu, Thì kết nối không
+   được lưu và hiển thị ERR_HTTP_PUBLIC.
+ - Cho trước kết nối vừa lưu, Khi đọc bộ nhớ cấu hình của ứng dụng, Thì không thấy
+   giá trị khóa ký hay header xác thực dạng văn bản thường.
+ - Cho trước đích kiểm chữ ký bằng đúng khóa, Khi ứng dụng gửi ping, Thì đích xác
+   thực được chữ ký.
+      Sơ đồ ghép QR minh họa cách tiếp nhận cấu hình, kiểm tra thông tin và lưu kết
+nối. Hình được kế thừa từ FRS để bổ trợ cho thao tác kết nối, không thay thế bằng
+chứng ghép thiết bị thực tế.
+
+
+
+
+                     Hình 2.5 – Luồng ghép nối bằng QR theo đặc tả FRS
+                                                                                        16
+2.4.3 Ghi nhận và xem lại
+                    Bảng 2.17 – FR-07 – FR-11: Ghi nhận và xem lại
+                             Người dùng mở tác vụ, chụp ảnh, nói hoặc viết, xem
+    Mô tả & mục đích
+                                           lại rồi xác nhận gửi.
+Tác nhân                     Mọi người dùng
+Truy vết                     BR-05, BR-06, BR-07; UC-04; US-06 – US-09
+Điều kiện tiên quyết         Đã cấp quyền camera hoặc micro nếu dùng.
+                             Chạm một tác vụ hoặc một nút Ghi âm / Chụp ảnh /
+Kích hoạt
+                             Viết lời nhắn trên màn hình chính.
+                             Nội dung đã được xác nhận và chuyển sang gửi (mục
+Hậu điều kiện
+                             2.4.4), hoặc lưu trên máy, hoặc bỏ.
+Luồng chính
+ 1. Người dùng chạm tác vụ; hệ thống mở màn trò chuyện ghi nhận (mục 2.4.7) theo
+    cấu hình tác vụ, hiển thị đích gửi.
+ 2. Người dùng chụp ảnh, nói, hoặc nhập chữ. Ở chế độ chụp gửi nhanh mặc định, ảnh
+    được nén WebP dưới 300 KB và tính SHA-256 (trường hợp cần giữ nguyên chất
+    lượng ảnh gốc làm tài nguyên thì đính kèm dạng tệp gốc theo mục 2.4.7 FR-37);
+    giọng nói được chuyển thành chữ và điền vào ô ghi chú.
+ 3. Hệ thống hiển thị phần xem lại: ảnh thu nhỏ, nội dung chữ, đích.
+ 4. Người dùng sửa nếu cần và bấm "Xác nhận gửi".
+ 5. Hệ thống chuyển nội dung sang luồng gửi (mục 2.4.4).
+Luồng thay thế
+ - A1 – Tác vụ tắt xem lại: bỏ bước 3–4, gửi ngay sau khi thu nhận.
+ - A2 – Thu nhận lại: người dùng chụp hoặc nói lại trước khi gửi.
+Luồng ngoại lệ
+ - E1 – Chưa cấp quyền camera/micro: hiển thị yêu cầu quyền kèm nút mở Cài đặt.
+ - E2 – Đóng bảng khi có nội dung chưa gửi: hỏi "Bỏ bản nháp chưa gửi?" với hai lựa
+   chọn Tiếp tục sửa / Bỏ bản nháp.
+Quy tắc nghiệp vụ
+ - BRL-05: chế độ gửi nhanh mặc định nén ảnh dưới 300 KB kèm SHA-256; chế độ
+   đính kèm tệp tài nguyên cho phép giữ nguyên ảnh gốc (tối đa 2 MB/tệp).
+ - BRL-11: gợi ý của AI chỉ điền vào bản nháp, người dùng luôn thấy trước khi gửi.
+
+                                                                                 17
+Đặc tả màn hình & trường dữ liệu
+  Bảng 2.18 – Đặc tả màn hình & trường dữ liệu – FR-07 – FR-11: Ghi nhận và xem lại
+  Trường / Điều
+                                   Kiểu           Bắt buộc                  Ràng buộc
+     khiển
+                                                                    Tên kết nối, hoặc "Lưu trên
+Đích gửi                Nhãn                           Có
+                                                                    thiết bị"
+Ảnh                     Ảnh thu nhỏ              Theo tác vụ        Tối đa theo cấu hình tác vụ
+Nội dung / ghi          Ô nhập nhiều
+                                                 Theo tác vụ        Nhận chữ từ giọng nói
+chú                     dòng
+                                                                    Giữ để nói hoặc chạm để bắt
+Nút Ghi âm              Nút biểu tượng              Không
+                                                                    đầu/dừng
+Hủy / Xác nhận                                                      Xác nhận gửi bị vô hiệu khi
+                        Nút                            Có
+gửi                                                                 chưa có nội dung
+
+
+
+
+      a) Màn trò chuyện ghi nhận      b) Thêm ảnh, tệp, giọng nói          c) Đang ghi âm
+
+                  Hình 2.6 – Giao diện ghi nhận và xem lại (FR-07 – FR-11)
+Tiêu chí chấp nhận
+ - Cho trước tác vụ ảnh + ghi chú có xem lại, Khi người dùng chụp, gõ một dòng và
+   bấm Xác nhận gửi, Thì thời gian từ lúc chạm tác vụ đến lúc gửi không quá 10 giây
+   (BO-01).
+ - Cho trước ảnh gốc 8 MB chụp ở chế độ gửi nhanh mặc định, Khi chụp xong, Thì
+   ảnh gửi đi dưới 300 KB và có giá trị SHA-256 khớp nội dung ảnh đã nén.
+
+
+
+
+                                                                                                  18
+2.4.4 Hàng đợi và tự gửi lại
+      Khi xác nhận gửi, hệ thống gán mã sự kiện và lưu mục vào hàng đợi trước khi
+gửi. Khi đích phản hồi đầy đủ, ứng dụng cập nhật lịch sử; nếu chưa đủ thông tin xác
+nhận thì chỉ ghi nhận trạng thái tiếp nhận. Cùng mã sự kiện được giữ khi thử lại để hệ
+thống đích có thể tránh tạo bản ghi trùng.
+Luồng thay thế
+ - A1 – Lỗi tạm thời (lỗi mạng, hết giờ, 408, 429, 5xx): mục chuyển sang "chờ gửi
+   lại" với thời điểm thử tiếp theo giãn cách 5 giây, 30 giây, 2 phút, 10 phút, 1 giờ; nếu
+   đích gửi Retry-After thì dùng giá trị lớn hơn.
+ - A2 – Đến giờ thử tiếp khi ứng dụng đang mở: hệ thống gửi lại theo thứ tự cũ trước,
+   cùng mã sự kiện.
+ - A3 – Mở lại ứng dụng sau khi bị đóng giữa chừng: mục kẹt ở "đang gửi" được
+   chuyển về "chờ gửi lại".
+Luồng ngoại lệ
+ - E1 – 4xx khác 408/429, hoặc hết 5 lượt tự thử: mục chuyển sang "lỗi cần xử lý",
+   chờ người dùng.
+ - E2 – Không ghi được vào hàng đợi: hệ thống không gửi và báo lỗi, để không có lần
+   gửi nào nằm ngoài hàng đợi.
+Quy tắc nghiệp vụ
+ - BRL-02: gửi lại luôn dùng cùng mã sự kiện.
+ - BRL-04: chỉ tự gửi lại với lỗi tạm thời, tối đa 5 lần.
+ - Khi mất mạng hoặc kết nối kém (quá 30 giây chờ), bản ghi được giữ bền vững trong
+   hàng đợi; cơ chế tự gửi lại kích hoạt theo lịch giãn cách khi ứng dụng hoạt động và
+   tự động khôi phục đẩy bù ngay khi người dùng mở lại ứng dụng ở nơi có mạng tốt.
+Tiêu chí chấp nhận
+ - Cho trước đích trả 503 kèm Retry-After: 5, Khi người dùng gửi rồi đích hoạt
+   động lại, Thì ứng dụng tự gửi lại với cùng mã sự kiện và đích chỉ ghi một bản ghi.
+ - Cho trước đích trả 400, Khi người dùng gửi, Thì mục chuyển sang "lỗi cần xử lý"
+   và không tự gửi lại.
+
+
+
+
+                                                                                       19
+      Luồng gửi được minh họa từ lúc người dùng xác nhận nội dung tới khi ứng dụng
+đưa vào hàng đợi và chuyển tới nơi nhận. Sơ đồ là mô hình thiết kế sẵn có của dự án.
+
+
+
+
+                   Hình 2.7 – Luồng ghi nhận, lưu hàng đợi và gửi bản ghi
+
+      Biểu đồ trạng thái giúp phân biệt đã tiếp nhận với hoàn tất, đồng thời thể hiện
+nhánh hỏi lại, chờ gửi lại và lỗi cần xử lý. Các tên trạng thái là căn cứ thiết kế lịch sử
+hoạt động.
+
+
+
+
+              Hình 2.8 – Vòng đời một lần gửi: bản nháp, gửi, hỏi lại và xử lý lỗi
+
+2.4.5 Hoạt động và lịch sử
+                Bảng 2.19 – FR-17, FR-18: Mục chờ và lịch sử hoạt động
+                                   Người dùng thấy lần gửi nào đã tới đâu, gửi lại
+     Mô tả & mục đích
+                                           hoặc xóa mục còn trên máy.
+Tác nhân                         Mọi người dùng
+
+                                                                                       20
+                                     Người dùng thấy lần gửi nào đã tới đâu, gửi lại
+    Mô tả & mục đích
+                                             hoặc xóa mục còn trên máy.
+Truy vết                         BR-11; UC-07; US-13, US-14
+Điều kiện tiên quyết             Có ít nhất một lần gửi hoặc mục lưu trên máy.
+Kích hoạt                        Mở tab Hoạt động.
+Hậu điều kiện                    Danh sách hiển thị đúng trạng thái hiện tại.
+
+
+
+
+                     a) Chi tiết một lượt gửi      b) Mục chờ trên máy
+
+            Hình 2.9 – Giao diện mục chờ và lịch sử hoạt động (FR-17, FR-18)
+Luồng chính
+ 1. Hệ thống hiển thị ba phần: Lần gửi (lịch sử), Hồ sơ, Trên máy (mục chờ và mục
+    lưu trên máy), kèm số lượng.
+ 2. Ở Lần gửi, người dùng lọc theo trạng thái (Tất cả, Cần xem lại, Chưa xác nhận,
+    Hoàn tất) hoặc tìm kiếm.
+ 3. Ở Trên máy, mỗi mục hiển thị tên tác vụ, thời điểm, trạng thái, số lần thử, giờ tự
+    gửi tiếp.
+ 4. Người dùng chọn một mục và bấm "Gửi lại lên cloud" hoặc "Xóa khỏi máy".
+ 5. Khi hàng đợi hoặc lịch sử thay đổi (kể cả do tự gửi lại), danh sách tự làm mới.
+Luồng ngoại lệ
+ - E1 – Xóa: hệ thống hỏi "Xóa mục này?" và báo "Mục sẽ bị xóa vĩnh viễn khỏi máy
+   và không thể khôi phục."
+ - E2 – Chưa có kết nối khi gửi lại: hiển thị "Chưa có kết nối cloud để gửi."
+
+
+                                                                                       21
+Quy tắc nghiệp vụ
+ - BRL-01: xóa lịch sử trên ứng dụng không xóa bản ghi ở đích.
+ - Lịch sử chỉ lưu metadata (mã sự kiện, tác vụ, đích, thời điểm, trạng thái, mã HTTP),
+   không lưu nội dung hay thông tin xác thực; tối đa 100 mục.
+Tiêu chí chấp nhận
+ - Cho trước một mục đang chờ gửi lại, Khi ứng dụng tự gửi thành công, Thì phần
+   Lần gửi chuyển mục đó sang "Đã hoàn tất" hoặc "Đã tiếp nhận" mà người dùng
+   không phải làm mới.
+ - Cho trước người dùng xóa toàn bộ lịch sử sau khi xác nhận, Khi mở lại tab, Thì
+   danh sách trống và mục chờ trên máy không bị ảnh hưởng.
+2.4.6 Phản hồi và hỏi lại
+                     Bảng 2.20 – FR-20, FR-21: Phản hồi và hỏi lại
+                             Hiển thị kết quả quy trình trả về; khi quy trình cần
+  Mô tả & mục đích          người dùng quyết định, hỏi lại ngay trên điện thoại và
+                                          gửi lựa chọn về quy trình.
+Tác nhân                Người dùng; quy trình đích
+Truy vết                BR-13, BR-14; UC-04, UC-08; US-15, US-16
+                        Đích trả 2xx kèm nội dung phản hồi. Hỏi lại: gói Cao cấp
+Điều kiện tiên quyết
+                        trở lên.
+Kích hoạt               Ứng dụng nhận phản hồi của một lần gửi.
+                        Trạng thái lần gửi được cập nhật; với hỏi lại: lựa chọn đã
+Hậu điều kiện
+                        gửi, hoặc yêu cầu nằm ở "Chờ xác nhận", hoặc hết hạn.
+
+
+
+
+                     Hình 2.10 – Sơ đồ BPMN – Hỏi lại người dùng
+
+
+                                                                                     22
+Luồng chính (hỏi lại)
+ 1. Đích trả JSON có action: "confirm", title, summary (≤ 3 dòng), options
+    (2–5 lựa chọn), callback_url, timeout_seconds.
+ 2. Hệ thống kiểm tra lược đồ và địa chỉ callback (cùng máy chủ với kết nối; HTTPS,
+    hoặc HTTP chỉ khi kết nối là HTTP nội bộ).
+ 3. Hệ thống hiển thị bảng hỏi lại: tiêu đề, tên tác vụ, các dòng tóm tắt, nút lựa chọn,
+    dòng đếm ngược, nút Hủy.
+ 4. Người dùng chọn một lựa chọn.
+ 5. Hệ thống gửi POST có chữ ký tới callback_url với event_id, event_type:
+    choice, option_id, chosen_at; callback 2xx → "Đã gửi lựa chọn."
+
+Luồng thay thế
+ - A1 – Phản hồi thường (không hỏi lại): hiển thị lời phản hồi và trạng thái Đã tiếp
+   nhận / Hoàn tất.
+ - A2 – Người dùng đóng bảng hoặc hết đếm ngược trên màn hình: yêu cầu chuyển
+   vào mục "Chờ xác nhận" ở tab Hoạt động để trả lời sau.
+Luồng ngoại lệ
+ - E1 – Phản hồi sai lược đồ hoặc callback khác máy chủ: bỏ qua yêu cầu hỏi lại, coi
+   lần gửi là đã tiếp nhận.
+ - E2 – Callback trả 404 hoặc 410: "Yêu cầu đã hết hạn ở phía workflow."
+ - E3 – Callback lỗi khác: "Chưa gửi được lựa chọn. Bạn có thể thử lại."
+Quy tắc nghiệp vụ
+ - BRL-07: ứng dụng không tự chọn thay người dùng.
+ - Bản v1.0: thời gian chờ trên màn hình tối đa 15 giây.
+Thông báo hệ thống
+          Bảng 2.21 – Thông báo hệ thống – FR-20, FR-21: Phản hồi và hỏi lại
+          Mã                             Nội dung                        Điều kiện
+                         Tự đóng sau {seconds} giây; bạn có thể
+hitl.countdown                                                        Bảng đang mở
+                         trả lời sau ở Hoạt động.
+hitl.outcome.sent        Đã gửi lựa chọn.                              Callback 2xx
+hitl.outcome.expired     Yêu cầu đã hết hạn ở phía workflow.             404 / 410
+                         Chưa gửi được lựa chọn. Bạn có thể thử
+hitl.outcome.failed                                                      Lỗi khác
+                         lại.
+                                                                                      23
+Tiêu chí chấp nhận
+ - Cho trước đích trả yêu cầu hỏi lại hợp lệ, Khi người dùng chọn "Tiếp khách", Thì
+   callback nhận option_id tương ứng với chữ ký hợp lệ và cùng mã sự kiện của lần
+   gửi.
+ - Cho trước callback_url khác máy chủ với kết nối, Khi nhận phản hồi, Thì không
+   hiển thị bảng hỏi lại.
+2.4.7 Trò chuyện ghi nhận, bản nháp và đính kèm
+            Bảng 2.22 – Thông tin tổng quan nhóm chức năng FR-36 – FR-43
+                           Người dùng soạn một bản ghi gồm nhiều thành phần
+  Mô tả & mục đích         trong một màn hội thoại, rồi quyết định gửi đi đâu và
+                                                lúc nào.
+Tác nhân                 Mọi người dùng
+                         BR-06, BR-07, BR-08, BR-26, BR-27, BR-28; UC-04, UC-
+Truy vết
+                         05; US-32 – US-36
+                         Tài liệu thiết kế giao diện nội bộ của nhóm (06_FDD, mục
+Thiết kế màn hình
+                         2)
+           Bảng 2.23 – Đặc tả hành vi và ràng buộc chi tiết – FR-36 đến FR-43
+ Mã FR          Chức năng                        Hành vi và ràng buộc
+                                   Thẻ bản nháp hiển thị các trường có cấu trúc
+                                   tương ứng với mẫu tác vụ đang chọn (ví dụ mẫu
+           Trường có cấu trúc      Ghi lỗi: Tên/Mã lỗi, Mức độ, Khu vực; mẫu Đối
+FR-36
+           theo mẫu                tác: Tên đối tác, Nội dung chính, Hạn xử lý; mẫu
+                                   Thu chi: Loại, Số tiền, Danh mục, Chia khoản…)
+                                   và cho phép thêm tối đa 6 trường tự đặt.
+                               Đính kèm từ máy ảnh, thư viện, tài liệu (cho phép
+                               giữ nguyên chất lượng ảnh gốc làm tài nguyên
+           Đính kèm tệp gốc và
+FR-37                          thay vì nén < 300 KB), vị trí, quét chữ từ ảnh;
+           xử lý ảnh
+                               xoay, cắt, che vùng nhạy cảm, vẽ đánh dấu trên
+                               ảnh. Tối đa 3 tệp, mỗi tệp ≤ 2 MB.
+                                   Chạm mic: nói thành chữ. Giữ 300 ms: ghi âm;
+           Giọng nói và rảnh
+FR-38                              vuốt lên: khóa; vuốt trái: bỏ. Chế độ rảnh tay gom
+           tay
+                                   lời nói vào bản nháp và không tự gửi.
+                                   Màn trống có 6 gợi ý mẫu tác vụ thường dùng,
+                                   làm lại như lần trước, tiếp tục bản nháp dở; gõ
+FR-39      Bắt đầu nhanh
+                                   lệnh / để chọn nhanh mẫu (ví dụ: /suco, /doitac,
+                                   /lich, /nhatky, /hoso, /chi).
+
+                                                                                      24
+ Mã FR           Chức năng                        Hành vi và ràng buộc
+                                  Gửi ngay; hẹn giờ (sau 1 giờ, 20:00, 08:00 hôm
+                                  sau); chờ khi có Wi-Fi (phù hợp khi đính kèm
+                                  ảnh/tệp gốc lớn); gửi nhiều nơi; chỉ lưu trên máy;
+FR-40      Chọn cách gửi
+                                  gửi bản đã che dãy số dài (giữ 3 số cuối). Hẹn giờ
+                                  và chờ Wi-Fi thực thi khi ứng dụng hoạt động
+                                  hoặc ngay khi mở lại ứng dụng.
+                                Tìm và lọc Nháp / Đã gửi / Đã ghim. Trên tin
+           Lịch sử soạn và thao nhắn: sao chép, nghe đọc, ghim vào bản nháp,
+FR-41
+           tác tin nhắn         chuyển thành lịch hẹn, nhắc, tách ghi chép, sửa,
+                                xóa có xác nhận.
+                                  Tác vụ bật lưu hồ sơ thì giữ hội thoại, ảnh, tệp
+                                  trên máy hoặc gửi kèm lên đích; xem, chia sẻ,
+           Lưu hồ sơ minh
+FR-42                             xóa. Giới hạn 256 MB trên máy. Đây là bản minh
+           chứng
+                                  chứng, không thay kho dữ liệu của hệ thống đích
+                                  (BRL-01).
+                                  Lối tắt mở nhanh chụp ảnh, ghi âm, viết lời nhắn
+           Widget màn hình
+FR-43                             hoặc tác vụ đã ghim; chỉ bắt đầu thu nhận sau khi
+           chính
+                                  ứng dụng đã hiển thị trên màn hình.
+
+
+
+
+         a) Chọn cách gửi        b) Lưu hay bỏ bản nháp    c) Widget màn hình chính
+
+        Hình 2.11 – Giao diện cách gửi, lưu bản nháp và widget (FR-36 – FR-43)
+Luồng ngoại lệ
+ - E1 – Thiếu quyền micro hoặc gói nhận diện ngoại tuyến: báo lỗi, giữ nguyên bản
+   nháp.
+ - E2 – Đang gửi: không cho đóng màn.
+
+                                                                                      25
+ - E3 – Đóng khi còn nội dung chưa gửi: hỏi giữ hay bỏ.
+Tiêu chí chấp nhận
+ - Cho trước bản nháp đã nhập, Khi đóng màn và chọn giữ rồi mở lại, Thì chữ, trường
+   và ảnh còn nguyên.
+ - Cho trước nội dung có số tài khoản và số tiền, Khi chọn gửi bản đã che, Thì số tài
+   khoản chỉ còn 3 số cuối, số tiền giữ nguyên.
+ - Cho trước bản ghi hẹn giờ, Khi ứng dụng đang mở và đến giờ, Thì bản ghi được
+   gửi đúng một lần.
+2.5 Các chức năng hỗ trợ
+                        Bảng 2.24 – Chức năng hỗ trợ theo đặc tả sẵn có
+
+      Nhóm chức năng                                Phạm vi trong ứng dụng
+
+                                 Quét liên kết ghép nối, xác nhận kết nối; quản lý quyền thiết bị
+QR và thiết bị
+                                 khi sử dụng Gateway.
+
+                                 Các lối vào nhanh tới ghi nhận; khả năng cụ thể phụ thuộc nền
+Cử chỉ và widget
+                                 tảng và bản dựng.
+
+                                 Đưa nội dung từ ứng dụng khác vào bản nháp; lưu, xem lại và
+Nhận chia sẻ và hồ sơ
+                                 chia sẻ hồ sơ theo lựa chọn.
+
+                                 Gợi ý nơi gửi, hỏi lại khi thiếu thông tin và tiếp nhận phản hồi
+AI và chọn luồng
+                                 theo workflow.
+
+                                 Sáng/tối, tiếng Việt/tiếng Anh, tùy chỉnh giao diện, sao lưu và
+Giao diện, ngôn ngữ và dữ liệu
+                                 khôi phục.
+
+2.6 Yêu cầu chất lượng
+ - Giao diện nhất quán, chữ dễ đọc, trạng thái rõ ràng; có xác nhận khi bỏ bản nháp
+   hoặc xóa dữ liệu.
+ - Giữ dữ liệu khi mất mạng và khôi phục luồng gửi khi điều kiện phù hợp; không báo
+   hoàn tất chỉ từ một phản hồi chưa đủ thông tin.
+ - Quản lý quyền camera, micro và khả năng thiết bị; thông báo khi quyền bị từ chối
+   hoặc chức năng không hỗ trợ.
+ - Bảo vệ thông tin xác thực bằng kho bảo mật; không đưa khóa và webhook cá nhân
+   vào báo cáo hoặc ảnh minh họa.
+
+                                                                                                    26
+CHƯƠNG 3. THIẾT KẾ GIAO DIỆN, STORYBOOK VÀ THÀNH
+PHẦN DÙNG CHUNG
+
+3.1 Quy trình thiết kế giao diện
+       Thiết kế giao diện EveSense được thực hiện trên Figma theo trình tự từ phác
+thảo đến hoàn thiện: bản vẽ tay và wireframe mức độ thấp để chốt bố cục và luồng thao
+tác; Storybook/Design System để thống nhất màu, chữ và thành phần dùng chung; sau
+đó là các màn hình hoàn thiện dùng làm căn cứ lập trình ứng dụng.
+      Các token và thành phần trong bộ thiết kế được đối chiếu với
+StorybookShowcase trước khi áp dụng vào các màn chức năng. Hình minh họa được
+sử dụng lại từ tài nguyên Figma và tài liệu giao diện của dự án.
+      Wireframe mức độ thấp thể hiện bố cục và thứ tự thao tác trước khi áp dụng màu
+sắc và thành phần hoàn thiện. Các hình dưới đây lấy từ bộ thiết kế Figma của dự án.
+
+
+
+
+        Hình 3.1 – Wireframe Ghi nhận, Hoạt động và Thư viện mẫu (từ trái sang phải)
+
+3.2 Storybook và hệ thống thiết kế
+      Storybook/Design System là bộ tài nguyên dùng để mô tả và đối chiếu các thành
+phần giao diện của dự án. Bản thiết kế có bảng token, thành phần cơ bản và các biến
+thể; mã nguồn còn có khu vực StorybookShowcase để tìm kiếm, lọc và xem trước thành
+phần trong ứng dụng.
+
+
+                                                                                       27
+      Trong khu vực xem trước, người phát triển chọn thành phần, thay đổi một số
+thuộc tính như kích thước, biến thể, bo góc hoặc trạng thái và quan sát kết quả. Các ví
+dụ bố cục và đoạn mã minh họa hỗ trợ việc sử dụng thành phần thống nhất giữa các
+màn. Đây là công cụ hỗ trợ phát triển giao diện, không phải một chức năng nghiệp vụ
+của EveSense.
+ - Token thiết kế: màu theo vai trò, chữ, khoảng cách, bo góc và bóng; là căn cứ dùng
+   chung khi triển khai.
+ - Danh mục thành phần: nút, ô nhập, thẻ, nhóm lựa chọn, tiêu đề, điều hướng và các
+   thành phần phản hồi.
+ - Biến thể và trạng thái: kiểm tra cách hiển thị trong các trường hợp thông thường,
+   đang tải, vô hiệu hóa, lỗi và sáng/tối theo thành phần.
+Nguyên tắc thiết kế cốt lõi:
+ – Thao tác nhanh bằng ngón cái: các hành động ghi nhận chính (ảnh, giọng nói, văn bản) và thanh tab nổi nằm ở
+   nửa dưới màn hình.
+ – Trạng thái trung thực, không báo hoàn tất giả: tách biệt rõ Đã tiếp nhận, Chờ xác nhận, Đang gửi lại, Lỗi và
+   Hoàn tất; luôn kèm chữ và màu.
+ – An toàn dữ liệu khi mất mạng: lưu bản nháp và hàng đợi cục bộ trước khi gửi; hỏi xác nhận trước khi bỏ bản
+   nháp hoặc xóa dữ liệu.
+ – Thống nhất bằng token và thành phần dùng chung: mọi màu, cỡ chữ, bo góc và bóng lấy từ theme.ts để đổi
+   sáng/tối, Flat/Glass đồng bộ.
+ – Phân biệt rõ thao tác nhạy cảm và nội dung AI: yêu cầu bổ sung (hỏi lại) luôn cho người dùng xem và xác
+   nhận trước khi chốt.
+               Bảng 3.1 – Thang kiểu chữ (Typography) trong mã nguồn app/src/constants/theme.ts
+        Token               Cỡ / Độ đậm         Line height                        Mục đích sử dụng
+display               34 px / 800             42 px              Tiêu đề nhấn mạnh lớn nhất
+h1 / header           28 / 26 px · 700        36 / 34 px         Tiêu đề màn hình và đầu trang
+h2                    24 px / 700             32 px              Tiêu đề khối nội dung lớn
+h3 / title            20 px / 600             28 / 26 px         Tiêu đề mục và thẻ quan trọng
+h4 / subtitle         18 / 16 px · 600/500    24 / 22 px         Tiêu đề phụ và nhóm lựa chọn
+subtitle2 / body      14 px / 500–400         20 px              Nội dung chính, biểu mẫu và trò chuyện
+body2                 13 px / 400             18 px              Mô tả ngắn và dòng thông tin phụ
+caption               12 px / 400             16 px              Mốc thời gian, chú thích và ghi chú
+overline              10 px / 700 (chữ hoa)   14 px (giãn 1,2)   Nhãn nhóm nhỏ phía trên thẻ/mục
+
+
+
+
+                     Hình 3.2 – Token giao diện EveSense trong bộ thiết kế Figma
+
+
+
+                                                                                                             28
+       Bộ thiết kế còn mô tả thành phần nhỏ như avatar, badge, thanh tiến độ, trạng thái
+rỗng, cảnh báo mất mạng và khung chờ. Các thành phần này tạo phản hồi nhất quán
+trên nhiều màn hình.
+
+
+
+
+           Hình 3.3 – Bảng thành phần nguyên tử trong bộ Storybook/Design System
+
+      Các biến thể AppButton, AppInput và nhóm lựa chọn minh họa trạng thái thông
+thường, lỗi và vô hiệu hóa. Bảng thiết kế được dùng cùng khu vực StorybookShowcase
+để đối chiếu cách trình bày.
+
+
+
+
+          Hình 3.4 – Các biến thể nút, ô nhập và thành phần lựa chọn trong bộ thiết kế
+
+3.3 Thành phần dùng chung
+      Các màn hình sử dụng lại thành phần có sẵn thay vì xây dựng riêng từng nút, ô
+nhập hoặc thanh điều hướng. Cách tổ chức này giúp thống nhất giao diện, giảm lặp mã
+                                                                                         29
+và thuận tiện kiểm tra các trạng thái. Thành phần được xem trước trong Storybook và
+áp dụng theo cùng bộ token thiết kế.
+                   Bảng 3.2 – Danh mục 48 thành phần dùng chung theo Atomic Design
+  Tầng / Số lượng            Các thành phần trong mã nguồn                      Vai trò và nơi áp dụng
+                      AppText, AppBadge, AppLogo, AppAvatar /          Chuẩn hóa chữ, nhãn trạng thái, logo, ảnh
+ Nguyên tử            AppAvatarGroup, AppDivider, AppProgressBar,      đại diện, đường phân cách, tiến độ, dấu
+ (Atoms – 10 nhóm)    PaginationDots, Skeleton, CupertinoIconTile,     trang, khung chờ tải và lớp nền theo
+                      AppleMeshBackground.                             token.
+                      AppButton, AppInput, AppDateTimeInput,
+                      AppSelect, AppSearchBar, AppSwitch,              Điều khiển tương tác có đủ trạng thái bình
+ Phân tử
+                      AppCheckbox, AppRadio / AppRadioGroup,           thường, đang tải, lỗi và vô hiệu hóa; dùng
+ (Molecules – 14
+                      AppChip, AppOtpInput, AppRating, AppListItem /   trong biểu mẫu, tìm kiếm, bộ lọc, kết nối
+ nhóm)
+                      AppListGroup, AppSegmentedControl,               và cài đặt.
+                      EmptyState.
+                      AppCard, AppleGlassCard, GlassTile,
+                      LiquidGlassBackdrop, WidgetCard, GestureCard,
+                      AppHeader, AppBottomNav,                         Thẻ nội dung, hiệu ứng kính, tiêu đề và
+ Cơ quan              AppNavigationTabBar, ConfirmDialog, AppToast /   thanh điều hướng, hộp thoại xác nhận,
+ (Organisms – 21      ToastProvider, AppAccordion, AppBottomSheet,     bảng trượt, vuốt dòng, thông báo mất
+ nhóm)                AppActionSheet, AppSwipeableRow,                 mạng, danh sách tối ưu, tùy chỉnh chủ đề
+                      LoadingOverlay, OfflineBanner, OptimizedList,    và bắt lỗi hiển thị.
+                      ThemeStudioModal, ErrorBoundary,
+                      AppWebView.
+ Khung mẫu                                                             Khung màn hình xử lý vùng an toàn
+                      ScreenWrapper, AppScreenLayout,
+ (Templates – 3                                                        (SafeArea), bàn phím, cuộn và đồng bộ
+                      AppScrollView.
+ nhóm)                                                                 sáng/tối trên Android và iOS.
+
+Tổng hợp và tra cứu đầy đủ: mã nguồn có 48 thư mục thành phần tại app/src/components/common/ (được
+tổ chức qua index.ts kèm surfaceUtils.ts). Khu vực StorybookShowcase trong ứng dụng hiển thị 33 mục xem
+trước tương tác (9 nguyên tử, 12 phân tử, 12 cơ quan) kèm tìm kiếm, lọc nhóm, bảng đối chiếu Parity Matrix,
+Motion Lab và Layout Lab. Ngoài ra, nhiều thành phần chuyên biệt, biến thể và thông số chi tiết khác được
+lưu trong bộ Storybook / Design System trên Figma (file EveSense, trang 0:1) và PDF tổng hợp 02-
+Storybook-DesignSystem.pdf:
+  – Token & thư viện chung: Design Tokens (node 6:6), Common Components (node 7:54) và Toggle / Chip
+    (node 36:2).
+  – Bộ Base 01–05: Base 01 – Nguyên tử (174:41), Base 02 – Phân tử (174:42), Base 03 – Cơ quan (174:43),
+    Base 04 – Điều hướng & thông báo (174:44), Base 05 – Bảng biến thể (174:45).
+  – Bộ EveSense 01–03: EveSense 01 – Token (174:46), EveSense 02 – Thành phần (174:47), EveSense 03 –
+    Bảng biến thể (174:48).
+
+
+
+
+                                                                                                                    30
+            Hình 3.5 – Ví dụ nhóm thành phần dùng chung trong bộ thiết kế Figma
+
+      Màn Giao diện của tôi minh họa việc áp dụng hệ thống thiết kế vào cấu hình sử
+dụng. Ảnh chụp được giữ theo tài liệu giao diện ngày 12/12/2026.
+
+
+
+
+                   Hình 3.6 – Tùy chỉnh màu, bề mặt và bố cục giao diện
+
+
+
+
+                                                                                  31
+Sơ đồ điều hướng ứng dụng
+Ứng dụng mở mặc định tại tab Ghi nhận trong thanh tab nổi (MainTabs gồm 4 tab chính). Các màn chi tiết, cấu hình
+nâng cao và tài khoản Gateway mở theo ngăn xếp (stack); màn trò chuyện ghi nhận và chọn cách gửi mở dưới dạng
+bảng trượt để giữ ngữ cảnh. Các màn gỡ lỗi và StorybookShowcase chỉ bật khi phát triển (__DEV__).
+
+
+
+
+               Hình 3.7 – Sơ đồ điều hướng ứng dụng EveSense (từ AppNavigator và MainTabs)
+
+3.4 Ghi nhận và trò chuyện
+      Trang chủ là điểm bắt đầu một tác vụ. Người dùng chọn mẫu hoặc nhập nội dung
+trong màn trò chuyện, thêm ảnh, giọng nói hay trường dữ liệu, sau đó xem lại và quyết
+định gửi. Cách bố trí này kế thừa FR-02, FR-07 – FR-11 và nhóm FR-36 – FR-43.
+
+
+
+
+             Hình 3.8 – Ghi nhận, trò chuyện và xem lại trước khi gửi (từ trái sang phải)
+                                                                                                             32
+ - Ghi nhận: hàng mẫu tác vụ, vùng chụp và các lối vào nhanh; trường hợp chưa có
+   kết nối được thông báo rõ.
+ - Trò chuyện: thanh nhập, nút thêm nội dung và micro; bản nháp giữ nội dung để
+   người dùng kiểm tra.
+ - Xem lại: sửa thông tin, chọn nơi nhận hoặc cách gửi; không coi thao tác nhập nội
+   dung là đã hoàn tất nghiệp vụ.
+      Nguồn ảnh: tài liệu giao diện ngày 12/12/2026. Các thay đổi về chat và bộ chọn
+luồng sau mốc này được mô tả riêng tại Chương 4, không gán ngược cho ảnh cũ.
+      Các trạng thái bổ sung của màn ghi nhận minh họa cách thu âm, kiểm tra tệp đã
+gắn và chỉnh sửa ảnh trước khi gửi. Đây là ảnh màn hình từ tài liệu giao diện hiện có.
+
+
+
+
+           Hình 3.9 – Ghi âm, đính kèm bản ghi và chỉnh sửa ảnh (từ trái sang phải)
+
+3.5 Mẫu, hoạt động và cài đặt
+      Ba nhóm màn hình còn lại giúp người dùng chuẩn bị tác vụ, tra cứu kết quả và
+quản lý ứng dụng. Chức năng tương ứng đã được đặc tả trong FRS; phần này tập trung
+vào cách tổ chức giao diện và đường đi của người dùng.
+
+
+
+
+                                                                                      33
+              Hình 3.10 – Thư viện mẫu, Hoạt động và Cài đặt (từ trái sang phải)
+
+ - Mẫu: xem danh sách, mở chi tiết, tùy chỉnh và cài mẫu; liên hệ FR-01, FR-02, FR-
+   49, FR-50.
+ - Hoạt động: tách lần gửi, hồ sơ và nội dung trên máy; mở chi tiết để xem trạng thái,
+   phản hồi hoặc xử lý mục chờ.
+ - Cài đặt: tập trung giao diện, kết nối, bảo mật, sao lưu và các tùy chọn nâng cao; thao
+   tác thu hồi hoặc xóa phải được xác nhận.
+      Ảnh giao diện là minh họa bố cục tại mốc chụp; việc chức năng hoạt động tới hệ
+thống đích được đánh giá bằng ca kiểm thử và bằng chứng chạy, không suy ra chỉ từ
+ảnh.
+
+
+
+
+                                                                                      34
+     Nhóm màn hình Mẫu đi từ xem hướng dẫn và đích xử lý tới cấu hình tác vụ và
+nhập mẫu. Các ảnh bổ trợ cho FR-01, FR-02, FR-49 và FR-50.
+
+
+
+
+          Hình 3.11 – Chi tiết mẫu, tùy chỉnh tác vụ và nhập mẫu (từ trái sang phải)
+
+      Nhóm Hoạt động được minh họa thêm ở trạng thái chưa có dữ liệu và khi mở
+tìm kiếm. Trạng thái rỗng giúp người dùng phân biệt chưa có nội dung với lỗi tải dữ
+liệu.
+
+
+
+
+              Hình 3.12 – Hồ sơ, dữ liệu trên máy và tìm kiếm trong Hoạt động
+                                                                                       35
+       Các màn hỗ trợ cho thấy lối vào nhanh và quản lý dữ liệu trên thiết bị. Ảnh giao
+diện là minh họa cách tổ chức chức năng; khả năng vận hành trên từng nền tảng vẫn
+theo phạm vi kiểm thử của báo cáo.
+
+
+
+
+          Hình 3.13 – Widget, cử chỉ/phím tắt và sao lưu/khôi phục (từ trái sang phải)
+
+
+
+
+                                                                                         36
+CHƯƠNG 4. XÂY DỰNG ỨNG DỤNG
+
+4.1 Công nghệ và phạm vi đa nền tảng
+       EveSense sử dụng React Native 0.87.1, TypeScript và New Architecture. Giao
+diện, điều hướng và phần lớn logic xử lý được tổ chức trong mã nguồn dùng chung;
+khả năng phụ thuộc thiết bị được cung cấp qua thư viện hoặc cầu nối native. Cách tiếp
+cận này phù hợp mục tiêu phát triển ứng dụng di động đa nền tảng của học phần.
+                             Bảng 4.1 – Công nghệ sử dụng trong dự án
+
+       Thành phần                                   Công nghệ và nhiệm vụ
+
+                               React Native, React và TypeScript: giao diện, điều hướng, xử lý tác
+Ứng dụng di động
+                               vụ.
+
+Điều hướng                     React Navigation: chuyển màn hình và tổ chức các tab chức năng.
+
+                               Zustand và AsyncStorage: store thống nhất, cấu hình và dữ liệu cần
+Trạng thái và lưu cấu hình
+                               lưu bền; thông tin bí mật tham chiếu kho bảo mật.
+
+                               Camera, ảnh, micro, cảm biến, QR và lưu trữ bảo mật qua thư
+Tích hợp thiết bị
+                               viện/cầu nối native.
+
+                               NestJS Gateway và Auth Gateway nhẹ: hai cách triển khai cho
+Gateway
+                               đường gửi qua Gateway.
+
+                               Make/n8n và dịch vụ được cấu hình: xử lý nghiệp vụ, lưu dữ liệu,
+Quy trình và hệ thống đích
+                               trả kết quả.
+
+Chất lượng mã                  ESLint, TypeScript và Jest; ca kiểm tra HTTP cô lập cho Gateway.
+
+       Phạm vi đã có bằng chứng trong hồ sơ là bản dựng và ảnh giao diện Android
+cùng kiểm thử tự động. Kho mã có phần iOS và lệnh chạy iOS, nhưng bộ tài liệu hiện
+tại chưa có bằng chứng build, chạy và nghiệm thu iOS. Vì vậy, kết quả báo cáo không
+được hiểu là đã hoàn tất kiểm thử tương đương trên hai hệ điều hành.
+
+
+
+
+                                                                                                  37
+      Sơ đồ ngữ cảnh đặt ứng dụng trong quan hệ với người dùng, Gateway và các hệ
+thống đích. Nhóm màu và nhãn trong hình được giữ từ tài liệu thiết kế gốc.
+
+
+
+
+                              Hình 4.1 – Ngữ cảnh hệ thống EveSense theo SRS gốc
+                         Bảng 4.2 – So sánh các hướng phát triển ứng dụng di động đa nền tảng
+      Tiêu chí               React Native CLI (đã chọn)                    Flutter               Native (Kotlin / Swift)
+                         TypeScript (dùng chung hệ sinh thái                                 Kotlin (Android) và Swift
+Ngôn ngữ                                                        Dart
+                         JS/TS)                                                              (iOS)
+                                                                Tự vẽ bằng engine đồ họa     Thành phần gốc của từng nền
+Thành phần UI            Ánh xạ thành phần gốc hệ điều hành
+                                                                riêng                        tảng
+                         Phần lớn UI, điều hướng, store, dịch   Phần lớn mã giao diện và
+Tái sử dụng mã                                                                               Không dùng chung tầng UI
+                         vụ                                     logic
+                         Viết module Kotlin/Swift khi cần       Dùng plugin hoặc platform    Truy cập API hệ điều hành
+Tích hợp native
+                         (widget, share, crypto)                channel                      trực tiếp
+                         Tái dụng được kiến thức                Cần học thêm Dart và hệ      Phải duy trì song song hai
+Phù hợp nhóm
+                         React/TypeScript và Jest               widget riêng                 codebase
+                         Bảng 4.3 – Khác biệt mã gốc giữa Android và iOS trong kho mã hiện tại
+       Hạng mục                           Android (Kotlin / Gradle)                         iOS (Xcode / Swift)
+                              Đã có CaptureWidgetProvider.kt và
+Widget màn hình chính                                                            Chưa có target/module Widget tương đương
+                              WidgetActionActivity.kt
+Nhận chia sẻ (Share           Đã có ShareReceiverActivity.kt, ShareInbox.kt,
+                                                                                 Chưa có Share Extension tương đương
+Inbox)                        EveSenseShareModule.kt
+Nhắc việc & lưu trữ/mã        Có EveSenseReminderModule.kt,                      Mới có cấu hình khung Xcode
+hóa                           ReminderReceivers.kt, EveSenseCryptoModule.kt      (AppDelegate.swift)
+Cầu nối thiết bị & ghi        Có EveSenseDeviceModule.kt và                      Đã khai báo quyền Camera, Photo, Speech,
+nhận                          EveSenseCaptureModule.kt                           Micro trong Info.plist
+                              Có ảnh giao diện Android và quy trình chạy         Có cấu hình dự án Xcode; chưa có bằng
+Bằng chứng chạy thử
+                              emulator/máy thật                                  chứng build/UAT iOS
+
+4.2 Tổ chức ứng dụng và quản lý dữ liệu
+      Ứng dụng được tổ chức theo nhóm màn hình, thành phần giao diện, hooks, dịch
+vụ và kiểu dữ liệu. Các màn hình Ghi nhận, Hoạt động, Mẫu và Cài đặt sử dụng chung
+quy ước điều hướng, màu sắc và trạng thái để giữ trải nghiệm nhất quán.
+
+
+                                                                                                                            38
+ - Màn hình: tiếp nhận thao tác và hiển thị trạng thái; sử dụng ScreenWrapper để xử
+   lý vùng an toàn, bàn phím và giao diện sáng/tối.
+ - Thành phần và styles: tái sử dụng thành phần dùng chung; styles đặt trong file riêng,
+   sử dụng bộ token màu, khoảng cách và kiểu chữ của dự án.
+ - Store thống nhất: useAppStore quản lý trạng thái toàn cục bằng Zustand và
+   persistence; tránh phân tán trạng thái ngôn ngữ, giao diện, tài khoản và kết nối.
+ - Dịch vụ: tách thu nhận dữ liệu, hàng đợi, gửi tác vụ, phân loại phản hồi và xử lý
+   AI khỏi phần trình bày.
+ - Native: các chức năng thiết bị phụ thuộc quyền truy cập và khả năng của từng nền
+   tảng; lỗi quyền hoặc khả năng không có phải trả về thông báo phù hợp.
+                          Bảng 4.4 – Phân định dữ liệu theo nơi quản lý
+
+         Nhóm dữ liệu                                 Nơi quản lý và ý nghĩa
+
+Cấu hình, tác vụ và trạng thái
+                                   Store ứng dụng và cơ chế lưu bền; phục vụ mở lại ứng dụng.
+giao diện
+
+                                   Kho bảo mật; không đưa giá trị bí mật vào báo cáo hoặc ảnh
+Khóa và thông tin xác thực
+                                   minh họa.
+
+Bản nháp, hàng đợi và lịch sử      Lưu trên máy để xem lại, tiếp tục nhập hoặc thử gửi lại.
+
+                                   Hệ thống đích của quy trình, ví dụ Google Sheets hoặc Drive
+Dữ liệu nghiệp vụ chính
+                                   theo cấu hình.
+
+                                   Gateway quản lý theo cấu hình và tài khoản; không đồng nhất
+Thiết bị và quyền workflow
+                                   với quyền truy cập trực tiếp tài liệu Google.
+
+      Cấu trúc này kế thừa mô hình dữ liệu khái niệm và các sơ đồ tại SRS. Sơ đồ thiết
+kế mô tả trách nhiệm thành phần; bằng chứng hoạt động được đánh giá riêng trong mục
+kiểm thử.
+
+
+
+
+                                                                                                 39
+       Sơ đồ khối làm rõ phần thu nhận và trạng thái trên điện thoại, phần Gateway và
+phần xử lý ở hệ thống ngoài. Đây là mô hình thiết kế; hiện trạng triển khai được ghi
+riêng tại mục 4.4.
+
+
+
+
+             Hình 4.2 – Các khối chức năng và đường đi dữ liệu theo thiết kế SRS
+
+      Mô hình dữ liệu khái niệm liên hệ mẫu tác vụ, tác vụ nhanh, kết nối và lần ghi
+nhận. Hình không khẳng định ứng dụng sử dụng cơ sở dữ liệu quan hệ và không bao
+gồm dữ liệu nghiệp vụ chính tại hệ thống đích.
+
+
+
+
+                  Hình 4.3 – Các nhóm dữ liệu và quan hệ ở mức khái niệm
+
+
+
+
+                                                                                   40
+Kiến trúc phân lớp bên trong ứng dụng
+Bên trong kho mã app/src/, mã nguồn được tách thành 5 tầng rõ ràng để phần giao diện không gọi mạng trực tiếp
+và các khác biệt hệ điều hành được cô lập ở tầng thấp nhất.
+
+
+
+
+                     Hình 4.4 – Kiến trúc 5 tầng bên trong ứng dụng EveSense (app/src/)
+
+4.3 Luồng gửi và xử lý thông minh
+       Có hai đường gửi mạng trong mã nguồn. Gửi trực tiếp và gửi qua Gateway là hai
+đường kết nối; Hybrid, Cloud và Trên thiết bị là cách định tuyến/xử lý. Xử lý trên thiết
+bị có thể lưu cục bộ và không cần webhook.
+                                Bảng 4.5 – Hai đường gửi của EveSense
+
+         Đường gửi                                     Trình tự và trách nhiệm
+
+                               Ứng dụng → webhook Make/quy trình đã cấu hình → dịch vụ đích
+ Gửi trực tiếp
+                               → phản hồi về ứng dụng.
+
+                               Ứng dụng → Gateway → webhook/quy trình → dịch vụ đích →
+ Gửi qua Gateway               Gateway → ứng dụng. NestJS và Auth Gateway nhẹ là hai cách triển
+                               khai của đường này.
+
+4.3.1 Bộ chọn luồng trong ứng dụng
+      Theo cập nhật mã nguồn và README ngày 25/12/2026, bộ chọn luồng AI có
+thể đọc ngữ cảnh hội thoại, viết lại câu để xác định ý định và chọn workflow phù hợp.
+Khi thông tin chưa rõ, ứng dụng hỏi lại; khi đã xác định nơi gửi, giao diện cung cấp cơ
+hội hoàn tác theo luồng được cấu hình. Phần này khác với model AI bên trong scenario
+Make/n8n.
+
+                                                                                                          41
+4.3.2 Phản hồi và hỏi lại
+       Quy trình có thể trả SUCCESS, REVIEW_REQUIRED hoặc ERROR. Ứng
+dụng cần đối chiếu mã sự kiện và nội dung phản hồi để cập nhật trạng thái đúng. Trả
+lời hỏi lại phải gửi về đúng workflow; kết quả thiếu thông tin xác nhận chưa đủ để đánh
+dấu hoàn tất nghiệp vụ.
+4.3.3 Hàng đợi và lưu trên máy
+      Khi chưa gửi được, dữ liệu được giữ trên máy để thử lại. Hẹn giờ và chờ Wi-Fi
+có giới hạn theo trạng thái hoạt động của ứng dụng như đặc tả cũ. Gửi lại cần giữ mã
+sự kiện để hệ thống đích có thể tránh tạo bản ghi trùng; kết quả kiểm tra chống trùng
+được nêu đúng phạm vi Gateway ở Chương 5.
+4.4 Hiện trạng triển khai
+      Bản dựng Android và tài liệu giao diện thể hiện các nhóm màn hình chính của
+ứng dụng. Mã nguồn dùng chung React Native/TypeScript, khu vực Storybook và các
+thành phần giao diện tạo nền cho phát triển đa nền tảng. Các chức năng phụ thuộc hệ
+điều hành cần được kiểm tra riêng thay vì suy ra tương đương trên mọi thiết bị.
+      Các cập nhật ngày 25/12/2026 gồm bộ chọn luồng AI trong chat, xử lý hỏi lại,
+sửa nội dung đã gửi và quản lý workflow/thiết bị qua Gateway. Phần phân tích giữ mã
+FR/UC để tra cứu; có mã nguồn hoặc ảnh giao diện chưa đồng nghĩa đã nghiệm thu
+toàn bộ luồng với dịch vụ thật.
+                            Bảng 4.6 – Tóm tắt hiện trạng và bằng chứng
+
+         Phạm vi                                      Bằng chứng hiện có
+
+                                Ảnh chụp và tài liệu màn hình ngày 12/12; các mô tả cập nhật ở
+Giao diện Android
+                                README.
+
+                                Mã nguồn và kiểm thử tự động cho các nhóm chức năng; cần tiếp
+Chức năng ứng dụng
+                                tục UAT trên máy thật.
+
+                                Có kiểm tra HTTP Gateway với đích giả lập; Make có phản hồi
+Gateway và workflow
+                                trong phép thử kết nối.
+
+                                Chưa đủ bằng chứng build/chạy iOS và toàn bộ luồng trên thiết bị
+iOS và nghiệm thu thực tế
+                                với hệ thống đích thật.
+
+
+
+
+                                                                                                 42
+CHƯƠNG 5. KIỂM THỬ VÀ KẾT QUẢ
+
+5.1 Kiểm thử và kết quả ghi nhận
+        Kiểm thử gồm kiểm tra tĩnh, kiểm thử tự động của ứng dụng và kiểm tra giao
+tiếp Gateway. Kết quả dưới đây kế thừa hồ sơ kiểm kê và báo cáo runtime ngày
+25/12/2026; mỗi mức được ghi rõ môi trường và phạm vi. Kế hoạch UAT gốc vẫn là
+tài liệu kế hoạch, chưa phải biên bản nghiệm thu.
+                           Bảng 5.1 – Kết quả kiểm tra trong hồ sơ ngày 25/12/2026
+
+            Hạng mục                                 Kết quả                                       Phạm vi
+
+App: ESLint                              Đạt, không lỗi/cảnh báo            Kiểm tra quy tắc và chất lượng mã.
+
+App: TypeScript                          Đạt, không lỗi                     Kiểm tra kiểu với tsc --noEmit.
+
+                                                                            Kiểm thử tự động; không thay thế chạy
+App: Jest                                191 bộ; 3.871 ca đạt
+                                                                            trên thiết bị thật.
+
+                                                                            Chạy Gateway và kết nối HTTP thật trên
+Gateway qua HTTP                         14 kiểm tra đạt
+                                                                            máy, workflow đích giả lập local.
+
+                                         HTTP 200; khoảng 1,64              Kiểm tra kết nối; phản hồi thiếu eventId
+Make thật: bản tin ping
+                                         giây                               và aiReply.
+
+       Kiểm tra HTTP Gateway xác nhận ghép thiết bị, chuyển tiếp, xử lý phản hồi và
+lỗi trong môi trường cô lập. Workflow đích là giả lập, vì vậy không xem kết quả này là
+bằng chứng quy trình dịch vụ bên ngoài đã chạy đầy đủ.
+                           Bảng 5.2 – Phân nhóm 191 bộ kiểm thử tự động Jest (3.871 ca đạt)
+               Nhóm kiểm thử                         Số bộ                             Phạm vi tiêu biểu
+Giao diện, thành phần chung, điều hướng &                      Component dùng chung, layout, tab/sheet, theme, tương phản
+                                                69
+tiện ích                                                       màu, store và i18n
+                                                               Chụp/ghi âm/tệp, hàng đợi ngoại tuyến, thử lại, HITL, widget,
+Ghi nhận, hàng đợi, gửi lại & thiết bị          49
+                                                               nhắc việc và chia sẻ
+                                                               Đăng nhập/ghép QR, quản trị thiết bị, chính sách kết nối, mã hóa,
+Gateway, kết nối, bảo mật & lưu trữ             29
+                                                               sao lưu và kho hồ sơ
+                                                               Bộ chọn luồng, viết lại yêu cầu, đồ thị trạng thái, phân tích cục
+AI, chọn luồng & xử lý đầu vào                  25
+                                                               bộ và chống trùng
+                                                               Trình soạn mẫu, trường dữ liệu, kiểm tra blueprint và tùy chỉnh
+Mẫu tác vụ, thư viện & blueprint                19
+                                                               tác vụ
+                                                               191/191 bộ đạt (3.871/3.871 ca) trong lần chạy lại --
+Tổng cộng                                       191
+                                                               runInBand
+                  Bảng 5.3 – Một số lỗi thực tế đã phát hiện và xử lý (ghi nhận từ lịch sử mã nguồn)
+                    Lỗi ghi nhận                                                    Cách khắc phục
+Nút Gửi bị đổi sang kiểu viền, giảm độ nổi bật khi      Khôi phục kiểu tô màu chính cho nút Gửi và bổ sung kiểm thử hồi quy
+thao tác                                                giao diện (PR #32).
+                                                        Cập nhật luồng trích xuất để giữ nguyên giá trị số tiền trên bản nháp
+Số tiền đọc từ ảnh không được giữ lại trong bản nháp
+                                                        trước khi gửi (PR #12).
+
+
+                                                                                                                                   43
+                   Lỗi ghi nhận                                                  Cách khắc phục
+Tiêu đề màn trò chuyện chưa hiển thị đúng tên tác vụ
+                                                       Đồng bộ tiêu đề chat theo tên tác vụ thực tế của người dùng (PR #13).
+đã cài
+Nút quay lại trên thanh tìm kiếm bị ẩn và bo góc       Khôi phục nút quay lại và chuẩn hóa bán kính bo tròn dạng pill ở
+chưa đồng nhất                                         header.
+Thẻ kính trên Android bị lem bóng đổ (elevation
+                                                       Điều chỉnh cách dựng nền/elevation và tách lớp thẻ ở thư viện mẫu.
+shadow bleed)
+
+5.2 Giới hạn và kiểm tra tiếp theo
+      Phản hồi Make trong phép thử ngày 25/12 có HTTP 200 và status SUCCESS,
+nhưng thiếu eventId và aiReply. Ứng dụng phân loại ở mức đã tiếp nhận, chưa phải
+hoàn tất. Chưa đối chiếu log scenario và Google Sheets nên chưa đủ căn cứ kết luận đã
+ghi dữ liệu nghiệp vụ thành công.
+ - Chạy bộ UAT trên máy Android thật: nhập dữ liệu, quyền thiết bị, mất mạng, gửi
+   lại, bản nháp và phản hồi/hỏi lại.
+ - Kiểm tra cả đường gửi trực tiếp và qua Gateway; đối chiếu mã sự kiện với log xử
+   lý và dữ liệu ở hệ thống đích.
+ - Build và kiểm tra iOS, đặc biệt camera, micro, QR, cảm biến, widget và kho bảo
+   mật.
+
+
+
+
+                                                                                                                               44
+CHƯƠNG 6. KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN
+
+6.1 Kết quả đạt được
+      Dự án EveSense đã hình thành ứng dụng hỗ trợ ghi nhận thông tin bằng chữ, ảnh
+và giọng nói, tổ chức theo mẫu tác vụ và kết nối tới quy trình tự động hóa. Nhóm sử
+dụng bộ phân tích chức năng sẵn có làm căn cứ thiết kế, xây dựng giao diện và kiểm
+tra ứng dụng.
+ - Có đặc tả chức năng, use case và các luồng chính/ngoại lệ làm căn cứ phát triển.
+ - Có wireframe, Figma, hệ thống thiết kế, Storybook và thành phần dùng chung để
+   thống nhất giao diện.
+ - Có bản dựng và ảnh Android, mã nguồn React Native/TypeScript cùng cơ chế lưu
+   trên máy và hai đường gửi mạng.
+ - Có bằng chứng kiểm thử tự động và kiểm tra giao tiếp trong phạm vi đã ghi rõ tại
+   Chương 5.
+6.2 Hướng phát triển
+ - Hoàn thiện phản hồi workflow và kiểm thử tích hợp từ thiết bị tới hệ thống đích;
+   chỉ báo hoàn tất khi có xác nhận phù hợp.
+ - Tiếp tục kiểm thử máy thật, iOS và các khả năng phụ thuộc nền tảng; hoàn thiện
+   trải nghiệm trong trạng thái lỗi hoặc mất mạng.
+ - Đồng bộ giao diện, tài liệu và slide theo phiên bản chốt; cập nhật hiện trạng khi có
+   bằng chứng mới.
+      Qua đề tài, nhóm vận dụng việc phân tích yêu cầu, thiết kế giao diện, tái sử dụng
+thành phần và tổ chức ứng dụng đa nền tảng. Các giới hạn còn lại được giữ rõ để làm
+căn cứ hoàn thiện và nghiệm thu tiếp theo.
+
+
+
+
+                                                                                      45
+TÀI LIỆU THAM KHẢO
+[1] Meta Platforms, Inc. React Native Documentation (v0.87.1). reactnative.dev/docs
+[2] Meta Platforms, Inc. React Documentation (v19.2.3). react.dev
+[3] Microsoft. TypeScript Documentation. typescriptlang.org/docs
+[4] React Navigation. React Navigation Documentation (v7.x). reactnavigation.org/docs
+[5] Poimandres & Community. Zustand (v5.x) & AsyncStorage (v3.x). zustand.docs.pmnd.rs · react-native-async-
+     storage.github.io
+[6] NestJS. NestJS Framework Documentation (v10.x). docs.nestjs.com
+[7] Brad Frost. Atomic Design. atomicdesign.bradfrost.com
+[8] OpenJS Foundation. Jest (v29.x) & ESLint Documentation. jestjs.io/docs · eslint.org/docs
+[9] OpenAI. OpenAI API Documentation (Chat Completions & Structured Outputs). platform.openai.com/docs
+[10] Google. OAuth 2.0 & Firebase Authentication. developers.google.com/identity ·
+     firebase.google.com/docs/auth
+[11] Object Management Group, Make & n8n. BPMN 2.0; Make Help; n8n Docs. omg.org/spec/BPMN/2.0 ·
+     make.com/en/help · docs.n8n.io
+
+Liên kết mã nguồn và thiết kế dự án
+         Tài nguyên dự án                                               Liên kết
+ Kho mã điều phối (Workspace)           https://github.com/Tunhoclaptrinh/EveSense-Workspace
+ Kho mã ứng dụng (React Native)         https://github.com/Tunhoclaptrinh/App-CrossPlatform
+ Kho mã Gateway & Workflows             https://github.com/Tunhoclaptrinh/EveSense-Gateway
+ Thiết kế Figma (Wireframe,             https://www.figma.com/design/AAEet1jOHk0SVZAaZUEaPs/EveSen
+ Design System & UI)                    se?node-id=0-1
+Ghi chú: Toàn bộ mã nguồn, tài liệu kỹ thuật, bộ thiết kế và workflow mẫu của dự án được quản lý tập trung tại các
+kho Git nêu trên (nếu kho đang ở chế độ riêng tư, cần cấp quyền truy cập để mở).
+
+
+
+
+                                                                                                                     46
+PHỤ LỤC. TỔNG HỢP HÌNH ẢNH, SƠ ĐỒ VÀ BẢNG THIẾT KẾ
+Phụ lục này tập hợp nguyên bản các sơ đồ BPMN, bảng tổng quan Figma, bảng Storybook / Design System
+và màn hình ứng dụng bổ sung từ báo cáo PTNV gốc cùng kho tài nguyên thiết kế (app/doc_BA/ và docs/ui-
+ux/), giúp tra cứu nhanh mà không làm nặng phần nội dung chính.
+A.1 Sơ đồ quy trình nghiệp vụ bổ sung
+
+
+
+
+                  Hình PL.1 – AS-IS: thông tin đi vòng qua chat/biểu mẫu và được nhập lại
+
+
+
+
+         Hình PL.2 – TO-BE: bộ định tuyến AI và câu hỏi bổ sung khi thiếu hoặc chưa chắc thông tin
+
+
+
+
+                                                                                                     47
+Hai sơ đồ dưới đây kế thừa nguyên bản luồng doanh nghiệp trong báo cáo PTNV: phát link mời/ghép nối thiết
+bị và Gateway tiếp nhận bản ghi kèm thu hồi thiết bị.
+
+
+
+
+                Hình PL.3 – TO-BE Doanh nghiệp (phần 1): phát link mời và ghép nối thiết bị
+
+
+
+
+          Hình PL.4 – TO-BE Doanh nghiệp (phần 2): Gateway tiếp nhận bản ghi và thu hồi thiết bị
+
+
+
+
+                                                                                                      48
+A.2 Toàn cảnh các bộ khung Figma
+Các bảng tổng quan dưới đây được giữ nguyên từ báo cáo gốc để người đọc quan sát toàn bộ hệ thống màn
+hình và thiết kế EveSense; chi tiết từng khung có thể mở trực tiếp qua liên kết Figma ở mục Tài liệu tham khảo.
+
+
+
+
+                    Hình PL.5 – Toàn cảnh Wireframe mức độ thấp (low-fidelity) WF 01–23
+
+
+
+
+                          Hình PL.6 – Toàn cảnh bản vẽ tay và Blueprint WF1–WF16
+                                                                                                            49
+Hình PL.7 – Toàn cảnh Storybook / Design System: token, thành phần cơ sở và bảng biến thể
+
+
+
+
+                                                                                            50
+Hình PL.8 – Toàn cảnh màn hình ứng dụng thiết kế hoàn thiện (high-fidelity)
+
+
+
+
+                                                                              51
+A.3 Bảng Storybook / Design System bổ sung
+Bổ sung các bảng thiết kế còn lại từ thư mục 02-storybook-design-system (xuất ngày 12/12/2026) tương ứng
+với các node Figma đã dẫn ở mục 3.3.
+
+
+
+
+         Hình PL.9 – Design Tokens (node 6:6) và Common Components gốc (node 7:54) trong Figma
+
+
+
+
+                                                                                                     52
+Hình PL.10 – Base 04: điều hướng & thông báo (174:44) và Base 05: bảng biến thể (174:45)
+
+
+
+
+     Hình PL.11 – EveSense 02: nhóm thành phần đặc thù của ứng dụng (node 174:47)
+
+
+
+
+                                                                                           53
+Hình PL.12 – EveSense 03: bảng biến thể thành phần EveSense (node 174:48)
+
+
+
+
+                                                                            54
+A.4 Các màn hình ứng dụng bổ sung
+Các màn hình Android dưới đây được kế thừa thêm từ báo cáo PTNV gốc để hoàn chỉnh minh họa về cài đặt
+nâng cao, quản lý nháp/đã gửi, tùy chọn lần gửi và cấu hình cử chỉ, phím tắt.
+
+
+
+
+              Hình PL.13 – Màn Nâng cao, Nháp/đã gửi và Tùy chọn lần gửi (từ trái sang phải)
+
+
+
+
+         Hình PL.14 – Giao diện cài đặt cử chỉ, phím tắt, phản hồi rung và giọng đọc (FR-12, FR-13)
+
+
+
+
+                                                                                                      55
+A.5 Biểu đồ tuần tự App – Gateway
+Ba biểu đồ tuần tự dưới đây mô tả các luồng tương tác chung nhất giữa ứng dụng EveSense và Gateway (không đi
+vào cấu hình riêng của từng workflow đích), dựng bằng UML sequence / BCE trên draw.io.
+
+
+
+
+      Hình PL.15 – Biểu đồ tuần tự: đăng nhập, ghép nối thiết bị (QR) và cấp/thu hồi quyền qua Gateway
+
+
+
+
+                                                                                                         56
+Hình PL.16 – Biểu đồ tuần tự: ghi nhận, hàng đợi cục bộ và gửi/tự gửi lại qua Gateway
+
+
+
+
+                                                                                        57
+Hình PL.17 – Biểu đồ tuần tự: chọn luồng trong chat và hỏi lại qua Gateway (REVIEW_REQUIRED)
+
+
+
+
+                                                                                               58
+A.6 Cài đặt và kịch bản chạy thử trình diễn
+Yêu cầu môi trường (theo app/package.json): Node.js ≥ 22.11.0, JDK và Android SDK để chạy máy ảo hoặc
+thiết bị Android (cài đặt chi tiết và cách chạy cùng Gateway có trong hướng dẫn tại kho EveSense-Workspace).
+                          Bảng PL.1 – Các lệnh chạy và kiểm tra chính trong thư mục app/
+                   Lệnh                                                  Tác dụng
+npm install                               Cài đặt các gói phụ thuộc của ứng dụng di động
+npm start                                 Khởi động Metro Bundler phục vụ phát triển
+npm run android                           Biên dịch và chạy ứng dụng trên máy ảo/thiết bị Android
+npm run android:fast / android:device     Chạy nhanh theo kiến trúc x86_64 (emulator) hoặc arm64-v8a (máy thật)
+npm run lint                              Kiểm tra quy tắc mã nguồn bằng ESLint
+npx tsc --noEmit                          Kiểm tra kiểu TypeScript trên toàn bộ mã nguồn
+npm test                                  Chạy bộ kiểm thử tự động Jest (191 bộ, 3.871 ca)
+
+Kịch bản trình diễn gợi ý (6 bước):
+ 1. Mở ứng dụng tại tab Ghi nhận; giới thiệu thanh tab nổi (Ghi nhận, Hoạt động, Thư viện mẫu, Cài đặt) và hàng
+    tác vụ nhanh.
+ 2. Chạm một mẫu tác vụ hoặc mở bảng trượt trò chuyện; nhập văn bản, chụp/đính kèm ảnh hoặc ghi âm và kiểm
+    tra bản nháp xem lại trước khi gửi.
+ 3. Minh họa chọn nơi nhận và luồng hỏi lại khi thông tin chưa rõ (chọn phương án gợi ý hoặc bổ sung câu trả
+    lời).
+ 4. Gửi bản ghi và chuyển sang tab Hoạt động để xem trạng thái lần gửi, hồ sơ và dữ liệu lưu trên máy.
+ 5. Mở tab Cài đặt → Giao diện của tôi để đổi màu chủ đề, chế độ sáng/tối và bề mặt; mở mục kết nối/tài khoản
+    để trình diễn cấu hình Gateway và quản lý thiết bị.
+ 6. Ở chế độ phát triển (__DEV__), mở StorybookShowcase để minh họa 33 mục xem trước thành phần dùng
+    chung và đổi biến thể trực tiếp.
+
+
+
+
+                                                                                                                  59
+

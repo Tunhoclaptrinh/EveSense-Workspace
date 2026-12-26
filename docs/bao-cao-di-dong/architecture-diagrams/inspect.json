@@ -1,0 +1,57 @@
+{
+  "source": "/home/tuans-ubuntu/Projects/Study/ReactNative/.local/owner-reports/bao-cao-di-dong-da-nen-tang-2026-12-25/architecture-diagrams/evesense-navigation-and-architecture.drawio",
+  "sha256": "e989cc95ad5fb17861c351854f2a66db3585cfae5e2b2df4c1389f56761d8492",
+  "passed": true,
+  "pages": [
+    {
+      "name": "01 So do dieu huong EveSense",
+      "vertices": 20,
+      "edges": 16,
+      "cyclomatic_complexity_of_drawn_graph": null,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "02 Kien truc phan lop EveSense",
+      "vertices": 32,
+      "edges": 16,
+      "cyclomatic_complexity_of_drawn_graph": null,
+      "errors": [],
+      "warnings": [
+        "ve32: free source endpoint",
+        "ve32: free target endpoint",
+        "ve33: free source endpoint",
+        "ve33: free target endpoint",
+        "ve34: free source endpoint",
+        "ve34: free target endpoint",
+        "ve35: free source endpoint",
+        "ve35: free target endpoint",
+        "ve36: free source endpoint",
+        "ve36: free target endpoint",
+        "ve37: free source endpoint",
+        "ve37: free target endpoint",
+        "ve38: free source endpoint",
+        "ve38: free target endpoint",
+        "ve39: free source endpoint",
+        "ve39: free target endpoint",
+        "ve40: free source endpoint",
+        "ve40: free target endpoint",
+        "ve41: free source endpoint",
+        "ve41: free target endpoint",
+        "ve42: free source endpoint",
+        "ve42: free target endpoint",
+        "ve43: free source endpoint",
+        "ve43: free target endpoint",
+        "ve44: free source endpoint",
+        "ve44: free target endpoint",
+        "ve45: free source endpoint",
+        "ve45: free target endpoint",
+        "ve46: free source endpoint",
+        "ve46: free target endpoint",
+        "ve47: free source endpoint",
+        "ve47: free target endpoint"
+      ]
+    }
+  ],
+  "scope": "Structure only; does not validate source semantics, path feasibility or rendered appearance."
+}

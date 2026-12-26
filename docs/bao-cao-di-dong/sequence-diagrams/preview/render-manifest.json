@@ -1,0 +1,38 @@
+{
+  "source": "/home/tuans-ubuntu/Projects/Study/ReactNative/.local/owner-reports/bao-cao-di-dong-da-nen-tang-2026-12-25/sequence-diagrams/evesense-app-gateway-sequence.drawio",
+  "sourceSha256": "7ec7d93854ed0a962c7a1b2ee6c839032a06668456d988093fee997327ad98cd",
+  "tool": {
+    "version": "0.1.0",
+    "sha256": "d68565c96e2abf049615172081da0877e5ab7a2ef847bb2e9a8e95e489df65a8",
+    "files": 7
+  },
+  "drawioCommit": "17b367b91dbab91804f852645788d7ffb46dcb79",
+  "viewerSha256": "15777571ef7c042b2a4a6c6d29052f416fbaaaae5dcf868521c4a3a75f2147d8",
+  "textMode": "preserve",
+  "pages": [
+    {
+      "index": 1,
+      "id": "01-gateway-auth-pairing",
+      "name": "01 Đăng nhập, ghép nối thiết bị và cấp quyền qua Gateway",
+      "stem": "01-01-dang-nhap-ghep-noi-thiet-bi-va-cap-quyen-qua-gateway",
+      "svg": "01-01-dang-nhap-ghep-noi-thiet-bi-va-cap-quyen-qua-gateway.svg",
+      "png": "01-01-dang-nhap-ghep-noi-thiet-bi-va-cap-quyen-qua-gateway.png"
+    },
+    {
+      "index": 2,
+      "id": "02-generic-dispatch-retry",
+      "name": "02 Ghi nhận, hàng đợi cục bộ và gửi bản ghi qua Gateway",
+      "stem": "02-02-ghi-nhan-hang-doi-cuc-bo-va-gui-ban-ghi-qua-gateway",
+      "svg": "02-02-ghi-nhan-hang-doi-cuc-bo-va-gui-ban-ghi-qua-gateway.svg",
+      "png": "02-02-ghi-nhan-hang-doi-cuc-bo-va-gui-ban-ghi-qua-gateway.png"
+    },
+    {
+      "index": 3,
+      "id": "03-ai-routing-askback",
+      "name": "03 Chọn luồng trong chat và hỏi lại qua Gateway (HITL)",
+      "stem": "03-03-chon-luong-trong-chat-va-hoi-lai-qua-gateway-hitl",
+      "svg": "03-03-chon-luong-trong-chat-va-hoi-lai-qua-gateway-hitl.svg",
+      "png": "03-03-chon-luong-trong-chat-va-hoi-lai-qua-gateway-hitl.png"
+    }
+  ]
+}

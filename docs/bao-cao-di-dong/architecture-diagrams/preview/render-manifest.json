@@ -1,0 +1,30 @@
+{
+  "source": "/home/tuans-ubuntu/Projects/Study/ReactNative/.local/owner-reports/bao-cao-di-dong-da-nen-tang-2026-12-25/architecture-diagrams/evesense-navigation-and-architecture.drawio",
+  "sourceSha256": "e989cc95ad5fb17861c351854f2a66db3585cfae5e2b2df4c1389f56761d8492",
+  "tool": {
+    "version": "0.1.0",
+    "sha256": "2883ae24c94ecf134ec8176e15cd697e48d4573b766039310e8bcc557c76606f",
+    "files": 6
+  },
+  "drawioCommit": "17b367b91dbab91804f852645788d7ffb46dcb79",
+  "viewerSha256": "15777571ef7c042b2a4a6c6d29052f416fbaaaae5dcf868521c4a3a75f2147d8",
+  "textMode": "plain",
+  "pages": [
+    {
+      "index": 1,
+      "id": "nav-map",
+      "name": "01 So do dieu huong EveSense",
+      "stem": "01-01-so-do-dieu-huong-evesense",
+      "svg": "01-01-so-do-dieu-huong-evesense.svg",
+      "png": "01-01-so-do-dieu-huong-evesense.png"
+    },
+    {
+      "index": 2,
+      "id": "layered-arch",
+      "name": "02 Kien truc phan lop EveSense",
+      "stem": "02-02-kien-truc-phan-lop-evesense",
+      "svg": "02-02-kien-truc-phan-lop-evesense.svg",
+      "png": "02-02-kien-truc-phan-lop-evesense.png"
+    }
+  ]
+}

@@ -1,0 +1,1074 @@
+{
+  "sourceSha256": "7ec7d93854ed0a962c7a1b2ee6c839032a06668456d988093fee997327ad98cd",
+  "cells": 84,
+  "bounds": {
+    "x": 30,
+    "y": 14,
+    "width": 1300,
+    "height": 1563
+  },
+  "missingShapes": [],
+  "vertices": [
+    {
+      "id": "v1",
+      "x": 30,
+      "y": 14,
+      "width": 1300,
+      "height": 34
+    },
+    {
+      "id": "v2",
+      "x": 40,
+      "y": 554,
+      "width": 1220,
+      "height": 958
+    },
+    {
+      "id": "v3",
+      "x": 104,
+      "y": 556,
+      "width": 1150,
+      "height": 20
+    },
+    {
+      "id": "v5",
+      "x": 50,
+      "y": 768,
+      "width": 420,
+      "height": 18
+    },
+    {
+      "id": "v7",
+      "x": 50,
+      "y": 966,
+      "width": 420,
+      "height": 18
+    },
+    {
+      "id": "v9",
+      "x": 50,
+      "y": 1316,
+      "width": 420,
+      "height": 18
+    },
+    {
+      "id": "v10",
+      "x": 56,
+      "y": 1110,
+      "width": 1188,
+      "height": 186
+    },
+    {
+      "id": "v11",
+      "x": 120,
+      "y": 1112,
+      "width": 1118,
+      "height": 20
+    },
+    {
+      "id": "v12",
+      "x": 139,
+      "y": 52,
+      "width": 22,
+      "height": 34
+    },
+    {
+      "id": "v13",
+      "x": 40,
+      "y": 87,
+      "width": 220,
+      "height": 32
+    },
+    {
+      "id": "v15",
+      "x": 377,
+      "y": 52,
+      "width": 46,
+      "height": 34
+    },
+    {
+      "id": "v16",
+      "x": 290,
+      "y": 87,
+      "width": 220,
+      "height": 32
+    },
+    {
+      "id": "v18",
+      "x": 633,
+      "y": 52,
+      "width": 34,
+      "height": 34
+    },
+    {
+      "id": "v19",
+      "x": 540,
+      "y": 87,
+      "width": 220,
+      "height": 32
+    },
+    {
+      "id": "v21",
+      "x": 877,
+      "y": 52,
+      "width": 46,
+      "height": 34
+    },
+    {
+      "id": "v22",
+      "x": 790,
+      "y": 87,
+      "width": 220,
+      "height": 32
+    },
+    {
+      "id": "v24",
+      "x": 1139,
+      "y": 52,
+      "width": 22,
+      "height": 34
+    },
+    {
+      "id": "v25",
+      "x": 1040,
+      "y": 87,
+      "width": 220,
+      "height": 32
+    },
+    {
+      "id": "v27",
+      "x": 395,
+      "y": 208,
+      "width": 10,
+      "height": 544
+    },
+    {
+      "id": "v28",
+      "x": 645,
+      "y": 348,
+      "width": 10,
+      "height": 18
+    },
+    {
+      "id": "v29",
+      "x": 895,
+      "y": 390,
+      "width": 10,
+      "height": 278
+    },
+    {
+      "id": "v30",
+      "x": 1145,
+      "y": 530,
+      "width": 10,
+      "height": 96
+    },
+    {
+      "id": "v31",
+      "x": 645,
+      "y": 706,
+      "width": 10,
+      "height": 18
+    },
+    {
+      "id": "v32",
+      "x": 645,
+      "y": 1086,
+      "width": 10,
+      "height": 96
+    },
+    {
+      "id": "v33",
+      "x": 395,
+      "y": 1178,
+      "width": 10,
+      "height": 320
+    },
+    {
+      "id": "v34",
+      "x": 895,
+      "y": 1220,
+      "width": 10,
+      "height": 162
+    },
+    {
+      "id": "v35",
+      "x": 1145,
+      "y": 1278,
+      "width": 10,
+      "height": 18
+    },
+    {
+      "id": "v36",
+      "x": 645,
+      "y": 1436,
+      "width": 10,
+      "height": 18
+    },
+    {
+      "id": "v37",
+      "x": 895,
+      "y": 846,
+      "width": 10,
+      "height": 186
+    },
+    {
+      "id": "v38",
+      "x": 395,
+      "y": 888,
+      "width": 10,
+      "height": 62
+    },
+    {
+      "id": "v39",
+      "x": 395,
+      "y": 1028,
+      "width": 10,
+      "height": 62
+    },
+    {
+      "id": "v41",
+      "x": 154,
+      "y": 173,
+      "width": 242,
+      "height": 32
+    },
+    {
+      "id": "v43",
+      "x": 444,
+      "y": 250,
+      "width": 200,
+      "height": 40
+    },
+    {
+      "id": "v45",
+      "x": 404,
+      "y": 313,
+      "width": 242,
+      "height": 32
+    },
+    {
+      "id": "v47",
+      "x": 404,
+      "y": 371,
+      "width": 492,
+      "height": 16
+    },
+    {
+      "id": "v49",
+      "x": 944,
+      "y": 432,
+      "width": 200,
+      "height": 40
+    },
+    {
+      "id": "v51",
+      "x": 904,
+      "y": 495,
+      "width": 242,
+      "height": 32
+    },
+    {
+      "id": "v53",
+      "x": 904,
+      "y": 603,
+      "width": 242,
+      "height": 16
+    },
+    {
+      "id": "v55",
+      "x": 404,
+      "y": 645,
+      "width": 492,
+      "height": 16
+    },
+    {
+      "id": "v57",
+      "x": 404,
+      "y": 687,
+      "width": 242,
+      "height": 16
+    },
+    {
+      "id": "v59",
+      "x": 154,
+      "y": 729,
+      "width": 242,
+      "height": 16
+    },
+    {
+      "id": "v61",
+      "x": 904,
+      "y": 811,
+      "width": 242,
+      "height": 32
+    },
+    {
+      "id": "v63",
+      "x": 404,
+      "y": 869,
+      "width": 492,
+      "height": 16
+    },
+    {
+      "id": "v65",
+      "x": 154,
+      "y": 911,
+      "width": 242,
+      "height": 32
+    },
+    {
+      "id": "v67",
+      "x": 404,
+      "y": 1009,
+      "width": 492,
+      "height": 16
+    },
+    {
+      "id": "v69",
+      "x": 404,
+      "y": 1051,
+      "width": 242,
+      "height": 32
+    },
+    {
+      "id": "v71",
+      "x": 404,
+      "y": 1159,
+      "width": 242,
+      "height": 16
+    },
+    {
+      "id": "v73",
+      "x": 404,
+      "y": 1201,
+      "width": 492,
+      "height": 16
+    },
+    {
+      "id": "v75",
+      "x": 904,
+      "y": 1243,
+      "width": 242,
+      "height": 32
+    },
+    {
+      "id": "v77",
+      "x": 404,
+      "y": 1359,
+      "width": 492,
+      "height": 16
+    },
+    {
+      "id": "v79",
+      "x": 404,
+      "y": 1401,
+      "width": 242,
+      "height": 32
+    },
+    {
+      "id": "v81",
+      "x": 154,
+      "y": 1459,
+      "width": 242,
+      "height": 32
+    },
+    {
+      "id": "v82",
+      "x": 30,
+      "y": 1556,
+      "width": 1300,
+      "height": 20
+    }
+  ],
+  "edges": [
+    {
+      "id": "e4",
+      "points": [
+        {
+          "x": 40,
+          "y": 766
+        },
+        {
+          "x": 1260,
+          "y": 766
+        }
+      ]
+    },
+    {
+      "id": "e6",
+      "points": [
+        {
+          "x": 40,
+          "y": 964
+        },
+        {
+          "x": 1260,
+          "y": 964
+        }
+      ]
+    },
+    {
+      "id": "e8",
+      "points": [
+        {
+          "x": 40,
+          "y": 1314
+        },
+        {
+          "x": 1260,
+          "y": 1314
+        }
+      ]
+    },
+    {
+      "id": "e14",
+      "points": [
+        {
+          "x": 150,
+          "y": 126
+        },
+        {
+          "x": 150,
+          "y": 1542
+        }
+      ]
+    },
+    {
+      "id": "e17",
+      "points": [
+        {
+          "x": 400,
+          "y": 126
+        },
+        {
+          "x": 400,
+          "y": 1542
+        }
+      ]
+    },
+    {
+      "id": "e20",
+      "points": [
+        {
+          "x": 650,
+          "y": 126
+        },
+        {
+          "x": 650,
+          "y": 1542
+        }
+      ]
+    },
+    {
+      "id": "e23",
+      "points": [
+        {
+          "x": 900,
+          "y": 126
+        },
+        {
+          "x": 900,
+          "y": 1542
+        }
+      ]
+    },
+    {
+      "id": "e26",
+      "points": [
+        {
+          "x": 1150,
+          "y": 126
+        },
+        {
+          "x": 1150,
+          "y": 1542
+        }
+      ]
+    },
+    {
+      "id": "e40",
+      "points": [
+        {
+          "x": 150,
+          "y": 208
+        },
+        {
+          "x": 395,
+          "y": 208
+        }
+      ]
+    },
+    {
+      "id": "e42",
+      "points": [
+        {
+          "x": 405,
+          "y": 266
+        },
+        {
+          "x": 436,
+          "y": 266
+        },
+        {
+          "x": 436,
+          "y": 286
+        },
+        {
+          "x": 405,
+          "y": 286
+        }
+      ]
+    },
+    {
+      "id": "e44",
+      "points": [
+        {
+          "x": 405,
+          "y": 348
+        },
+        {
+          "x": 645,
+          "y": 348
+        }
+      ]
+    },
+    {
+      "id": "e46",
+      "points": [
+        {
+          "x": 405,
+          "y": 390
+        },
+        {
+          "x": 895,
+          "y": 390
+        }
+      ]
+    },
+    {
+      "id": "e48",
+      "points": [
+        {
+          "x": 905,
+          "y": 448
+        },
+        {
+          "x": 936,
+          "y": 448
+        },
+        {
+          "x": 936,
+          "y": 468
+        },
+        {
+          "x": 905,
+          "y": 468
+        }
+      ]
+    },
+    {
+      "id": "e50",
+      "points": [
+        {
+          "x": 905,
+          "y": 530
+        },
+        {
+          "x": 1145,
+          "y": 530
+        }
+      ]
+    },
+    {
+      "id": "e52",
+      "points": [
+        {
+          "x": 1145,
+          "y": 622
+        },
+        {
+          "x": 905,
+          "y": 622
+        }
+      ]
+    },
+    {
+      "id": "e54",
+      "points": [
+        {
+          "x": 895,
+          "y": 664
+        },
+        {
+          "x": 405,
+          "y": 664
+        }
+      ]
+    },
+    {
+      "id": "e56",
+      "points": [
+        {
+          "x": 405,
+          "y": 706
+        },
+        {
+          "x": 645,
+          "y": 706
+        }
+      ]
+    },
+    {
+      "id": "e58",
+      "points": [
+        {
+          "x": 395,
+          "y": 748
+        },
+        {
+          "x": 150,
+          "y": 748
+        }
+      ]
+    },
+    {
+      "id": "e60",
+      "points": [
+        {
+          "x": 1150,
+          "y": 846
+        },
+        {
+          "x": 905,
+          "y": 846
+        }
+      ]
+    },
+    {
+      "id": "e62",
+      "points": [
+        {
+          "x": 895,
+          "y": 888
+        },
+        {
+          "x": 405,
+          "y": 888
+        }
+      ]
+    },
+    {
+      "id": "e64",
+      "points": [
+        {
+          "x": 395,
+          "y": 946
+        },
+        {
+          "x": 150,
+          "y": 946
+        }
+      ]
+    },
+    {
+      "id": "e66",
+      "points": [
+        {
+          "x": 895,
+          "y": 1028
+        },
+        {
+          "x": 405,
+          "y": 1028
+        }
+      ]
+    },
+    {
+      "id": "e68",
+      "points": [
+        {
+          "x": 405,
+          "y": 1086
+        },
+        {
+          "x": 645,
+          "y": 1086
+        }
+      ]
+    },
+    {
+      "id": "e70",
+      "points": [
+        {
+          "x": 645,
+          "y": 1178
+        },
+        {
+          "x": 405,
+          "y": 1178
+        }
+      ]
+    },
+    {
+      "id": "e72",
+      "points": [
+        {
+          "x": 405,
+          "y": 1220
+        },
+        {
+          "x": 895,
+          "y": 1220
+        }
+      ]
+    },
+    {
+      "id": "e74",
+      "points": [
+        {
+          "x": 905,
+          "y": 1278
+        },
+        {
+          "x": 1145,
+          "y": 1278
+        }
+      ]
+    },
+    {
+      "id": "e76",
+      "points": [
+        {
+          "x": 895,
+          "y": 1378
+        },
+        {
+          "x": 405,
+          "y": 1378
+        }
+      ]
+    },
+    {
+      "id": "e78",
+      "points": [
+        {
+          "x": 405,
+          "y": 1436
+        },
+        {
+          "x": 645,
+          "y": 1436
+        }
+      ]
+    },
+    {
+      "id": "e80",
+      "points": [
+        {
+          "x": 395,
+          "y": 1494
+        },
+        {
+          "x": 150,
+          "y": 1494
+        }
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "id": "v1",
+      "text": "<b>02 Ghi nhận, hàng đợi cục bộ và gửi bản ghi qua Gateway</b>",
+      "x": 32,
+      "y": 18,
+      "width": 607,
+      "height": 26
+    },
+    {
+      "id": "v2",
+      "text": "<b>alt</b>",
+      "x": 60.5,
+      "y": 558,
+      "width": 15,
+      "height": 16
+    },
+    {
+      "id": "v3",
+      "text": "[SUCCESS / COMPLETED (khớp eventId)]",
+      "x": 106,
+      "y": 563,
+      "width": 249,
+      "height": 16
+    },
+    {
+      "id": "v5",
+      "text": "[Thiếu eventId xác nhận]",
+      "x": 52,
+      "y": 775,
+      "width": 142,
+      "height": 16
+    },
+    {
+      "id": "v7",
+      "text": "[Lỗi mạng, timeout, 408, 429 hoặc 5xx]",
+      "x": 52,
+      "y": 973,
+      "width": 224,
+      "height": 16
+    },
+    {
+      "id": "v9",
+      "text": "[Từ chối quyền hoặc 4xx không thử lại]",
+      "x": 52,
+      "y": 1323,
+      "width": 224,
+      "height": 16
+    },
+    {
+      "id": "v10",
+      "text": "<b>loop</b>",
+      "x": 70.5,
+      "y": 1114,
+      "width": 27,
+      "height": 16
+    },
+    {
+      "id": "v11",
+      "text": "[Tự gửi lại tối đa 5 lượt (5s, 30s, 2m, 10m, 1h)]",
+      "x": 122,
+      "y": 1119,
+      "width": 268,
+      "height": 16
+    },
+    {
+      "id": "v13",
+      "text": "<b>Người dùng</b>",
+      "x": 115.5,
+      "y": 94,
+      "width": 69,
+      "height": 14
+    },
+    {
+      "id": "v16",
+      "text": "«boundary»<br><b>Giao diện ghi nhận</b>",
+      "x": 346,
+      "y": 94,
+      "width": 108,
+      "height": 29
+    },
+    {
+      "id": "v19",
+      "text": "«entity»<br><b>Hàng đợi cục bộ</b>",
+      "x": 602.5,
+      "y": 94,
+      "width": 95,
+      "height": 29
+    },
+    {
+      "id": "v22",
+      "text": "«boundary: gateway»<br><b>EveSense Gateway</b>",
+      "x": 842.5,
+      "y": 94,
+      "width": 115,
+      "height": 29
+    },
+    {
+      "id": "v25",
+      "text": "«external system»<br><b>Workflow đích chung</b>",
+      "x": 1089.5,
+      "y": 94,
+      "width": 121,
+      "height": 29
+    },
+    {
+      "id": "v41",
+      "text": "1. chụp ảnh, nói hoặc nhập rồi xác<br>nhận gửi",
+      "x": 175.5,
+      "y": 171,
+      "width": 199,
+      "height": 31
+    },
+    {
+      "id": "v43",
+      "text": "2. sinh eventId và nén ảnh WebP<br>(nếu có)",
+      "x": 448.5,
+      "y": 256,
+      "width": 191,
+      "height": 31
+    },
+    {
+      "id": "v45",
+      "text": "3. lưu bản ghi cùng eventId trước<br>khi gửi",
+      "x": 428.5,
+      "y": 311,
+      "width": 193,
+      "height": 31
+    },
+    {
+      "id": "v47",
+      "text": "4. POST /v1/tasks/dispatch (header thiết bị, nonce, ký/mã hóa tùy chọn)",
+      "x": 443,
+      "y": 368,
+      "width": 414,
+      "height": 16
+    },
+    {
+      "id": "v49",
+      "text": "5. xác thực thiết bị và kiểm<br>tra yêu cầu",
+      "x": 966.5,
+      "y": 438,
+      "width": 155,
+      "height": 31
+    },
+    {
+      "id": "v51",
+      "text": "6. chuyển tiếp payload chuẩn tới<br>đích đã cấu hình",
+      "x": 931,
+      "y": 493,
+      "width": 188,
+      "height": 31
+    },
+    {
+      "id": "v53",
+      "text": "7. trả kết quả xử lý kèm eventId",
+      "x": 934,
+      "y": 600,
+      "width": 182,
+      "height": 16
+    },
+    {
+      "id": "v55",
+      "text": "8. trả trạng thái hoàn tất và nội dung phản hồi",
+      "x": 519,
+      "y": 642,
+      "width": 262,
+      "height": 16
+    },
+    {
+      "id": "v57",
+      "text": "9. xóa mục đã xong và ghi lịch sử",
+      "x": 428,
+      "y": 684,
+      "width": 194,
+      "height": 16
+    },
+    {
+      "id": "v59",
+      "text": "10. hiển thị hoàn tất và phản hồi",
+      "x": 182.5,
+      "y": 726,
+      "width": 185,
+      "height": 16
+    },
+    {
+      "id": "v61",
+      "text": "11. HTTP 200 nhưng thiếu eventId<br>xác nhận",
+      "x": 925.5,
+      "y": 809,
+      "width": 199,
+      "height": 31
+    },
+    {
+      "id": "v63",
+      "text": "12. chuyển phản hồi chưa đầy đủ",
+      "x": 553.5,
+      "y": 866,
+      "width": 193,
+      "height": 16
+    },
+    {
+      "id": "v65",
+      "text": "13. chỉ ghi nhận Đã tiếp nhận, chưa<br>báo hoàn tất",
+      "x": 172,
+      "y": 909,
+      "width": 206,
+      "height": 31
+    },
+    {
+      "id": "v67",
+      "text": "14. báo lỗi tạm thời hoặc hết hạn chờ",
+      "x": 542,
+      "y": 1006,
+      "width": 216,
+      "height": 16
+    },
+    {
+      "id": "v69",
+      "text": "15. giữ nguyên mục và eventId để<br>thử lại",
+      "x": 426.5,
+      "y": 1049,
+      "width": 197,
+      "height": 31
+    },
+    {
+      "id": "v71",
+      "text": "16. đến lịch thử lại",
+      "x": 472,
+      "y": 1156,
+      "width": 106,
+      "height": 16
+    },
+    {
+      "id": "v73",
+      "text": "17. gửi lại POST /v1/tasks/dispatch (giữ nguyên eventId)",
+      "x": 487,
+      "y": 1198,
+      "width": 326,
+      "height": 16
+    },
+    {
+      "id": "v75",
+      "text": "18. chuyển tiếp để đích chống trùng<br>theo eventId",
+      "x": 921.5,
+      "y": 1241,
+      "width": 207,
+      "height": 31
+    },
+    {
+      "id": "v77",
+      "text": "19. trả mã lỗi từ chối",
+      "x": 590.5,
+      "y": 1356,
+      "width": 119,
+      "height": 16
+    },
+    {
+      "id": "v79",
+      "text": "20. đánh dấu lỗi cần xử lý, dừng tự<br>gửi lại",
+      "x": 424,
+      "y": 1399,
+      "width": 202,
+      "height": 31
+    },
+    {
+      "id": "v81",
+      "text": "21. báo lỗi và hướng dẫn kiểm tra<br>kết nối",
+      "x": 177.5,
+      "y": 1457,
+      "width": 195,
+      "height": 31
+    },
+    {
+      "id": "v82",
+      "text": "Filled arrow: synchronous call · open solid: asynchronous message · dashed: reply",
+      "x": 32,
+      "y": 1563,
+      "width": 438,
+      "height": 14
+    }
+  ],
+  "pageIndex": 2,
+  "pageId": "02-generic-dispatch-retry",
+  "pageName": "02 Ghi nhận, hàng đợi cục bộ và gửi bản ghi qua Gateway",
+  "tool": {
+    "version": "0.1.0",
+    "sha256": "d68565c96e2abf049615172081da0877e5ab7a2ef847bb2e9a8e95e489df65a8",
+    "files": 7
+  },
+  "drawioCommit": "17b367b91dbab91804f852645788d7ffb46dcb79",
+  "viewerSha256": "15777571ef7c042b2a4a6c6d29052f416fbaaaae5dcf868521c4a3a75f2147d8",
+  "textMode": "preserve",
+  "flattenedLabels": [],
+  "svgSha256": "1f86e4f54d7511283f0eb30ec74fbac146b3666e4794d925b6b555ed85cafd1c"
+}

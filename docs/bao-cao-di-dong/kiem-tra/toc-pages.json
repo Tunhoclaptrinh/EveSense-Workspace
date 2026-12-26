@@ -1,0 +1,302 @@
+[
+  {
+    "label": "Bảng phân công công việc",
+    "page": 1,
+    "physical_page": 2,
+    "bookmark": "MobileReportRef40000"
+  },
+  {
+    "label": "CHƯƠNG 1. TỔNG QUAN ĐỀ TÀI",
+    "page": 4,
+    "physical_page": 5,
+    "bookmark": "MobileReportRef40001"
+  },
+  {
+    "label": "1.1 Bối cảnh và lý do chọn đề tài",
+    "page": 4,
+    "physical_page": 5,
+    "bookmark": "MobileReportRef40002"
+  },
+  {
+    "label": "1.2 Mục tiêu của ứng dụng",
+    "page": 4,
+    "physical_page": 5,
+    "bookmark": "MobileReportRef40003"
+  },
+  {
+    "label": "1.3 Phạm vi thực hiện",
+    "page": 4,
+    "physical_page": 5,
+    "bookmark": "MobileReportRef40004"
+  },
+  {
+    "label": "CHƯƠNG 2. PHÂN TÍCH VÀ THIẾT KẾ CHỨC NĂNG",
+    "page": 5,
+    "physical_page": 6,
+    "bookmark": "MobileReportRef40005"
+  },
+  {
+    "label": "2.1 Người sử dụng và nhóm chức năng",
+    "page": 5,
+    "physical_page": 6,
+    "bookmark": "MobileReportRef40006"
+  },
+  {
+    "label": "2.2 Quy trình ghi nhận và gửi",
+    "page": 5,
+    "physical_page": 6,
+    "bookmark": "MobileReportRef40007"
+  },
+  {
+    "label": "2.3 Use case của ứng dụng",
+    "page": 6,
+    "physical_page": 7,
+    "bookmark": "MobileReportRef40008"
+  },
+  {
+    "label": "2.3.1 UC-04: Ghi nhận và gửi",
+    "page": 6,
+    "physical_page": 7,
+    "bookmark": "MobileReportRef40009"
+  },
+  {
+    "label": "2.3.2 UC-06: Tự gửi lại",
+    "page": 9,
+    "physical_page": 10,
+    "bookmark": "MobileReportRef40010"
+  },
+  {
+    "label": "2.3.3 UC-08: Trả lời yêu cầu hỏi lại",
+    "page": 10,
+    "physical_page": 11,
+    "bookmark": "MobileReportRef40011"
+  },
+  {
+    "label": "2.4 Đặc tả các chức năng chính",
+    "page": 11,
+    "physical_page": 12,
+    "bookmark": "MobileReportRef40012"
+  },
+  {
+    "label": "2.4.1 Mẫu tác vụ và tác vụ nhanh",
+    "page": 11,
+    "physical_page": 12,
+    "bookmark": "MobileReportRef40013"
+  },
+  {
+    "label": "2.4.2 Kết nối và kiểm tra kết nối",
+    "page": 14,
+    "physical_page": 15,
+    "bookmark": "MobileReportRef40014"
+  },
+  {
+    "label": "2.4.3 Ghi nhận và xem lại",
+    "page": 17,
+    "physical_page": 18,
+    "bookmark": "MobileReportRef40015"
+  },
+  {
+    "label": "2.4.4 Hàng đợi và tự gửi lại",
+    "page": 19,
+    "physical_page": 20,
+    "bookmark": "MobileReportRef40016"
+  },
+  {
+    "label": "2.4.5 Hoạt động và lịch sử",
+    "page": 20,
+    "physical_page": 21,
+    "bookmark": "MobileReportRef40017"
+  },
+  {
+    "label": "2.4.6 Phản hồi và hỏi lại",
+    "page": 22,
+    "physical_page": 23,
+    "bookmark": "MobileReportRef40018"
+  },
+  {
+    "label": "2.4.7 Trò chuyện ghi nhận, bản nháp và đính kèm",
+    "page": 24,
+    "physical_page": 25,
+    "bookmark": "MobileReportRef40019"
+  },
+  {
+    "label": "2.5 Các chức năng hỗ trợ",
+    "page": 26,
+    "physical_page": 27,
+    "bookmark": "MobileReportRef40020"
+  },
+  {
+    "label": "2.6 Yêu cầu chất lượng",
+    "page": 26,
+    "physical_page": 27,
+    "bookmark": "MobileReportRef40021"
+  },
+  {
+    "label": "CHƯƠNG 3. THIẾT KẾ GIAO DIỆN, STORYBOOK VÀ THÀNH PHẦN DÙNG CHUNG",
+    "page": 27,
+    "physical_page": 28,
+    "bookmark": "MobileReportRef40022"
+  },
+  {
+    "label": "3.1 Quy trình thiết kế giao diện",
+    "page": 27,
+    "physical_page": 28,
+    "bookmark": "MobileReportRef40023"
+  },
+  {
+    "label": "3.2 Storybook và hệ thống thiết kế",
+    "page": 27,
+    "physical_page": 28,
+    "bookmark": "MobileReportRef40024"
+  },
+  {
+    "label": "3.3 Thành phần dùng chung",
+    "page": 29,
+    "physical_page": 30,
+    "bookmark": "MobileReportRef40025"
+  },
+  {
+    "label": "3.4 Ghi nhận và trò chuyện",
+    "page": 32,
+    "physical_page": 33,
+    "bookmark": "MobileReportRef40026"
+  },
+  {
+    "label": "3.5 Mẫu, hoạt động và cài đặt",
+    "page": 33,
+    "physical_page": 34,
+    "bookmark": "MobileReportRef40027"
+  },
+  {
+    "label": "CHƯƠNG 4. XÂY DỰNG ỨNG DỤNG",
+    "page": 37,
+    "physical_page": 38,
+    "bookmark": "MobileReportRef40028"
+  },
+  {
+    "label": "4.1 Công nghệ và phạm vi đa nền tảng",
+    "page": 37,
+    "physical_page": 38,
+    "bookmark": "MobileReportRef40029"
+  },
+  {
+    "label": "4.2 Tổ chức ứng dụng và quản lý dữ liệu",
+    "page": 38,
+    "physical_page": 39,
+    "bookmark": "MobileReportRef40030"
+  },
+  {
+    "label": "4.3 Luồng gửi và xử lý thông minh",
+    "page": 41,
+    "physical_page": 42,
+    "bookmark": "MobileReportRef40031"
+  },
+  {
+    "label": "4.3.1 Bộ chọn luồng trong ứng dụng",
+    "page": 41,
+    "physical_page": 42,
+    "bookmark": "MobileReportRef40032"
+  },
+  {
+    "label": "4.3.2 Phản hồi và hỏi lại",
+    "page": 42,
+    "physical_page": 43,
+    "bookmark": "MobileReportRef40033"
+  },
+  {
+    "label": "4.3.3 Hàng đợi và lưu trên máy",
+    "page": 42,
+    "physical_page": 43,
+    "bookmark": "MobileReportRef40034"
+  },
+  {
+    "label": "4.4 Hiện trạng triển khai",
+    "page": 42,
+    "physical_page": 43,
+    "bookmark": "MobileReportRef40035"
+  },
+  {
+    "label": "CHƯƠNG 5. KIỂM THỬ VÀ KẾT QUẢ",
+    "page": 43,
+    "physical_page": 44,
+    "bookmark": "MobileReportRef40036"
+  },
+  {
+    "label": "5.1 Kiểm thử và kết quả ghi nhận",
+    "page": 43,
+    "physical_page": 44,
+    "bookmark": "MobileReportRef40037"
+  },
+  {
+    "label": "5.2 Giới hạn và kiểm tra tiếp theo",
+    "page": 44,
+    "physical_page": 45,
+    "bookmark": "MobileReportRef40038"
+  },
+  {
+    "label": "CHƯƠNG 6. KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN",
+    "page": 45,
+    "physical_page": 46,
+    "bookmark": "MobileReportRef40039"
+  },
+  {
+    "label": "6.1 Kết quả đạt được",
+    "page": 45,
+    "physical_page": 46,
+    "bookmark": "MobileReportRef40040"
+  },
+  {
+    "label": "6.2 Hướng phát triển",
+    "page": 45,
+    "physical_page": 46,
+    "bookmark": "MobileReportRef40041"
+  },
+  {
+    "label": "TÀI LIỆU THAM KHẢO",
+    "page": 46,
+    "physical_page": 47,
+    "bookmark": "MobileReportRef40042"
+  },
+  {
+    "label": "PHỤ LỤC. TỔNG HỢP HÌNH ẢNH, SƠ ĐỒ VÀ BẢNG THIẾT KẾ",
+    "page": 47,
+    "physical_page": 48,
+    "bookmark": "MobileReportRef40043"
+  },
+  {
+    "label": "A.1 Sơ đồ quy trình nghiệp vụ bổ sung",
+    "page": 47,
+    "physical_page": 48,
+    "bookmark": "MobileReportRef40044"
+  },
+  {
+    "label": "A.2 Toàn cảnh các bộ khung Figma",
+    "page": 49,
+    "physical_page": 50,
+    "bookmark": "MobileReportRef40045"
+  },
+  {
+    "label": "A.3 Bảng Storybook / Design System bổ sung",
+    "page": 52,
+    "physical_page": 53,
+    "bookmark": "MobileReportRef40046"
+  },
+  {
+    "label": "A.4 Các màn hình ứng dụng bổ sung",
+    "page": 55,
+    "physical_page": 56,
+    "bookmark": "MobileReportRef40047"
+  },
+  {
+    "label": "A.5 Biểu đồ tuần tự App – Gateway",
+    "page": 56,
+    "physical_page": 57,
+    "bookmark": "MobileReportRef40048"
+  },
+  {
+    "label": "A.6 Cài đặt và kịch bản chạy thử trình diễn",
+    "page": 59,
+    "physical_page": 60,
+    "bookmark": "MobileReportRef40049"
+  }
+]

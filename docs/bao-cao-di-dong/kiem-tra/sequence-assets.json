@@ -1,0 +1,20 @@
+[
+  {
+    "source": "sequence-diagrams/preview/01-01-dang-nhap-ghep-noi-thiet-bi-va-cap-quyen-qua-gateway.png",
+    "media": "seq_01_auth_pairing.png",
+    "sha256": "d70bf6ad17abdc9c7769b42b45eb4cc400d7ce4c5e40d4380180d18f325755c9",
+    "bytes": 114743
+  },
+  {
+    "source": "sequence-diagrams/preview/02-02-ghi-nhan-hang-doi-cuc-bo-va-gui-ban-ghi-qua-gateway.png",
+    "media": "seq_02_dispatch_retry.png",
+    "sha256": "880b55c8b6932930ad1a739b7540216f861b931432f19c64c1ec20f589b65503",
+    "bytes": 151896
+  },
+  {
+    "source": "sequence-diagrams/preview/03-03-chon-luong-trong-chat-va-hoi-lai-qua-gateway-hitl.png",
+    "media": "seq_03_routing_askback.png",
+    "sha256": "de1b4a4b2f4d7fae7a4856c23224665225dfc58614be5ba427e57139388beda8",
+    "bytes": 124528
+  }
+]

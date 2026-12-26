@@ -1,0 +1,254 @@
+{
+  "groups": [
+    {
+      "before": "2.4.3 Ghi nhận và xem lại",
+      "caption": "Luồng ghép nối bằng QR theo đặc tả FRS",
+      "image_count": 1
+    },
+    {
+      "before": "2.4.5 Hoạt động và lịch sử",
+      "caption": "Luồng ghi nhận, lưu hàng đợi và gửi bản ghi",
+      "image_count": 1
+    },
+    {
+      "before": "2.4.5 Hoạt động và lịch sử",
+      "caption": "Vòng đời một lần gửi: bản nháp, gửi, hỏi lại và xử lý lỗi",
+      "image_count": 1
+    },
+    {
+      "before": "4.2 Tổ chức ứng dụng và quản lý dữ liệu",
+      "caption": "Ngữ cảnh hệ thống EveSense theo SRS gốc",
+      "image_count": 1
+    },
+    {
+      "before": "4.3 Luồng gửi và xử lý thông minh",
+      "caption": "Các khối chức năng và đường đi dữ liệu theo thiết kế SRS",
+      "image_count": 1
+    },
+    {
+      "before": "4.3 Luồng gửi và xử lý thông minh",
+      "caption": "Các nhóm dữ liệu và quan hệ ở mức khái niệm",
+      "image_count": 1
+    },
+    {
+      "before": "3.2 Storybook và hệ thống thiết kế",
+      "caption": "Wireframe Ghi nhận, Hoạt động và Thư viện mẫu (từ trái sang phải)",
+      "image_count": 3
+    },
+    {
+      "before": "3.3 Thành phần dùng chung",
+      "caption": "Bảng thành phần nguyên tử trong bộ Storybook/Design System",
+      "image_count": 1
+    },
+    {
+      "before": "3.3 Thành phần dùng chung",
+      "caption": "Các biến thể nút, ô nhập và thành phần lựa chọn trong bộ thiết kế",
+      "image_count": 1
+    },
+    {
+      "before": "3.4 Ghi nhận và trò chuyện",
+      "caption": "Tùy chỉnh màu, bề mặt và bố cục giao diện",
+      "image_count": 2
+    },
+    {
+      "before": "3.5 Mẫu, hoạt động và cài đặt",
+      "caption": "Ghi âm, đính kèm bản ghi và chỉnh sửa ảnh (từ trái sang phải)",
+      "image_count": 3
+    },
+    {
+      "before": "CHƯƠNG 4. XÂY DỰNG ỨNG DỤNG",
+      "caption": "Chi tiết mẫu, tùy chỉnh tác vụ và nhập mẫu (từ trái sang phải)",
+      "image_count": 3
+    },
+    {
+      "before": "CHƯƠNG 4. XÂY DỰNG ỨNG DỤNG",
+      "caption": "Hồ sơ, dữ liệu trên máy và tìm kiếm trong Hoạt động",
+      "image_count": 3
+    },
+    {
+      "before": "CHƯƠNG 4. XÂY DỰNG ỨNG DỤNG",
+      "caption": "Widget, cử chỉ/phím tắt và sao lưu/khôi phục (từ trái sang phải)",
+      "image_count": 3
+    }
+  ],
+  "assets": [
+    {
+      "source": "app/doc_BA/images/FRS_BPMN_Ghep_noi_QR_Co_mau.png",
+      "media": "report_visual_001.png",
+      "sha256": "98e4d1f2354c3e0035a404945c52c0be9b4f8ac6f0218da40ddc1dd3bea45d26",
+      "label": "Luồng ghép nối QR trong thiết kế FRS"
+    },
+    {
+      "source": "app/doc_BA/images/FRS_BPMN_Gui_ban_ghi_Co_mau.png",
+      "media": "report_visual_002.png",
+      "sha256": "87ea5693d46534cc859171f4f2112411a130a04969ea3e027ae95d90aca98688",
+      "label": "Luồng ghi nhận và gửi bản ghi"
+    },
+    {
+      "source": "app/doc_BA/images/SRS_03_Vong_doi_lan_gui.png",
+      "media": "report_visual_003.png",
+      "sha256": "153ef80609ccbe2b4ed645dc5ef77e69aa1064bb26d405341c7aeb2083cb836d",
+      "label": "Các trạng thái của một lần gửi"
+    },
+    {
+      "source": "app/doc_BA/images/SRS_01_Ngu_canh.png",
+      "media": "report_visual_004.png",
+      "sha256": "9285b1ea7c47ddf94498e3da88676571bc16ce333e637529e75e24d389420cfc",
+      "label": "Ngữ cảnh hệ thống EveSense"
+    },
+    {
+      "source": "app/doc_BA/images/SRS_02_Khoi_chuc_nang.png",
+      "media": "report_visual_005.png",
+      "sha256": "dbeb0c2a926709941cec2fd12463dd87398239c088baa5e107c730b8b517768d",
+      "label": "Các khối chức năng và đường đi dữ liệu"
+    },
+    {
+      "source": "app/doc_BA/images/SRS_04_ERD.png",
+      "media": "report_visual_006.png",
+      "sha256": "1694079617d5ed5ed8d951190f7f0f9c8112148a485bc923fcbdd35a93c4c5cb",
+      "label": "Mô hình dữ liệu khái niệm EveSense"
+    },
+    {
+      "source": "docs/ui-ux/figma-export/01-wireframe/a-wf-muc-do-thap/01-wf-01-ghi-nhan.png",
+      "media": "report_visual_007.png",
+      "sha256": "c3bb3e4286c785c7ddac6f60550a5ebd7d285c4bb80a8e37962448324a4e63ba",
+      "label": "Wireframe Ghi nhận"
+    },
+    {
+      "source": "docs/ui-ux/figma-export/01-wireframe/a-wf-muc-do-thap/02-wf-02-hoat-dong-lan-gui.png",
+      "media": "report_visual_008.png",
+      "sha256": "c7f83ff294784c4ccdac23efbb90b0750d6de36fa9181c20228cb93d9acee6b7",
+      "label": "Wireframe Hoạt động"
+    },
+    {
+      "source": "docs/ui-ux/figma-export/01-wireframe/a-wf-muc-do-thap/05-wf-05-thu-vien-mau.png",
+      "media": "report_visual_009.png",
+      "sha256": "43d33f3d60213e827deed459b613f235782243d66c68009140613165b11b289f",
+      "label": "Wireframe Thư viện mẫu"
+    },
+    {
+      "source": "docs/ui-ux/figma-export/02-storybook-design-system/04-base-01-nguyen-tu.png",
+      "media": "report_visual_010.png",
+      "sha256": "f4598e6e1a0440f138c6b553c72a5a626fd741c870347fe87bb0f0341831aeb0",
+      "label": "Bảng thành phần nguyên tử"
+    },
+    {
+      "source": "docs/ui-ux/figma-export/02-storybook-design-system/05-base-02-phan-tu.png",
+      "media": "report_visual_011.png",
+      "sha256": "7a8512356d697e933e3c6e6594b53ce6d495cf93aa3372cf61649cf468b6f7e8",
+      "label": "Bảng nút, ô nhập và lựa chọn"
+    },
+    {
+      "source": "docs/ui-ux/EveSense_TaiLieu_GiaoDien.docx#image16",
+      "media": "report_visual_012.jpg",
+      "sha256": "59bc31a217d55a42c85eb5c60d8a3808a50cf59123b5eb4e34933a7e1dea8877",
+      "label": "Giao diện của tôi: màu và chủ đề"
+    },
+    {
+      "source": "docs/ui-ux/EveSense_TaiLieu_GiaoDien.docx#image17",
+      "media": "report_visual_013.jpg",
+      "sha256": "d648f8c1838fd1313247cfe5bb79f8b646a82e76f56bcec1358c3cf89ec82b95",
+      "label": "Giao diện của tôi: bố cục và thành phần"
+    },
+    {
+      "source": "docs/ui-ux/EveSense_TaiLieu_GiaoDien.docx#image7",
+      "media": "report_visual_014.jpg",
+      "sha256": "71fcb7e1dbdac6b012dbf8a5fe3597e9b901cca4b951814208a84d75d9e890da",
+      "label": "Ghi âm trong màn trò chuyện"
+    },
+    {
+      "source": "docs/ui-ux/EveSense_TaiLieu_GiaoDien.docx#image8",
+      "media": "report_visual_015.jpg",
+      "sha256": "6ed1b4564957ae0858fa642c5aa70d996a826715c4f9bad6b3317f398f900739",
+      "label": "Bản ghi âm đính kèm"
+    },
+    {
+      "source": "docs/ui-ux/EveSense_TaiLieu_GiaoDien.docx#image13",
+      "media": "report_visual_016.jpg",
+      "sha256": "2ff1b1323714edf8ca5e9da4687f13f2057604bb68c7ebad87e22974ca536d53",
+      "label": "Chỉnh sửa và che ảnh"
+    },
+    {
+      "source": "docs/ui-ux/EveSense_TaiLieu_GiaoDien.docx#image29",
+      "media": "report_visual_017.jpg",
+      "sha256": "dfbedd1c6d6ba53d5a5234638828807976e7c7eedd7483826da225b0a3c069b2",
+      "label": "Chi tiết mẫu tác vụ"
+    },
+    {
+      "source": "docs/ui-ux/EveSense_TaiLieu_GiaoDien.docx#image32",
+      "media": "report_visual_018.jpg",
+      "sha256": "31edca0ab5e09f715f468dda45903f06da01190e19ad5c866e87d412d7dfeaac",
+      "label": "Tùy chỉnh mẫu tác vụ"
+    },
+    {
+      "source": "docs/ui-ux/EveSense_TaiLieu_GiaoDien.docx#image34",
+      "media": "report_visual_019.jpg",
+      "sha256": "f3039bb7cd7a9e7d5c301983f3ceec75087058ba02a16d4eb8dc4af0895478af",
+      "label": "Nhập mẫu tác vụ"
+    },
+    {
+      "source": "docs/ui-ux/EveSense_TaiLieu_GiaoDien.docx#image38",
+      "media": "report_visual_020.jpg",
+      "sha256": "6ce36f6ec2d1e80c8b0cf55a3a3a32bdab965273dd794ae8a5dcbc96208ae59f",
+      "label": "Hoạt động: Hồ sơ"
+    },
+    {
+      "source": "docs/ui-ux/EveSense_TaiLieu_GiaoDien.docx#image39",
+      "media": "report_visual_021.jpg",
+      "sha256": "649c500d1ba3b4ae3e96bf874d9819a284a3c9280733df826b8dc0e605c3f3e8",
+      "label": "Hoạt động: Trên máy"
+    },
+    {
+      "source": "docs/ui-ux/EveSense_TaiLieu_GiaoDien.docx#image40",
+      "media": "report_visual_022.jpg",
+      "sha256": "dd9b1dd7a9503f92f33a15a5a2a56a0b24f5b7c117f9eadaa94b2883b277a010",
+      "label": "Hoạt động: Tìm kiếm"
+    },
+    {
+      "source": "docs/ui-ux/EveSense_TaiLieu_GiaoDien.docx#image43",
+      "media": "report_visual_023.jpg",
+      "sha256": "ddb164af9e13548085c108fdd7c7df3cd97db1e6f2b524fed339c391befd82f7",
+      "label": "Thêm widget màn hình chính"
+    },
+    {
+      "source": "docs/ui-ux/EveSense_TaiLieu_GiaoDien.docx#image44",
+      "media": "report_visual_024.jpg",
+      "sha256": "fdfbe0578567c2560001f936f9c8be83990c2d9836cf34da70859910e86d89ad",
+      "label": "Cử chỉ và phím tắt"
+    },
+    {
+      "source": "docs/ui-ux/EveSense_TaiLieu_GiaoDien.docx#image51",
+      "media": "report_visual_025.jpg",
+      "sha256": "d231a4f8415290136cf77baea519846b12b8e9a4b17cc7c1573c40f6a921e529",
+      "label": "Sao lưu và khôi phục"
+    }
+  ],
+  "captions": [
+    "Hình 2.1 – TO-BE: luồng cốt lõi của một lần ghi nhận",
+    "Hình 2.2 – Sơ đồ use case tổng quát của EveSense",
+    "Hình 2.3 – Giao diện mẫu tác vụ và tác vụ nhanh (FR-01, FR-02)",
+    "Hình 2.4 – Giao diện cấu hình và kiểm tra kết nối (FR-03, FR-04, FR-26)",
+    "Hình 2.5 – Luồng ghép nối bằng QR theo đặc tả FRS",
+    "Hình 2.6 – Giao diện ghi nhận và xem lại (FR-07 – FR-11)",
+    "Hình 2.7 – Luồng ghi nhận, lưu hàng đợi và gửi bản ghi",
+    "Hình 2.8 – Vòng đời một lần gửi: bản nháp, gửi, hỏi lại và xử lý lỗi",
+    "Hình 2.9 – Giao diện mục chờ và lịch sử hoạt động (FR-17, FR-18)",
+    "Hình 2.10 – Sơ đồ BPMN – Hỏi lại người dùng",
+    "Hình 2.11 – Giao diện cách gửi, lưu bản nháp và widget (FR-36 – FR-43)",
+    "Hình 3.1 – Wireframe Ghi nhận, Hoạt động và Thư viện mẫu (từ trái sang phải)",
+    "Hình 3.2 – Token giao diện EveSense trong bộ thiết kế Figma",
+    "Hình 3.3 – Bảng thành phần nguyên tử trong bộ Storybook/Design System",
+    "Hình 3.4 – Các biến thể nút, ô nhập và thành phần lựa chọn trong bộ thiết kế",
+    "Hình 3.5 – Ví dụ nhóm thành phần dùng chung trong bộ thiết kế Figma",
+    "Hình 3.6 – Tùy chỉnh màu, bề mặt và bố cục giao diện",
+    "Hình 3.7 – Ghi nhận, trò chuyện và xem lại trước khi gửi (từ trái sang phải)",
+    "Hình 3.8 – Ghi âm, đính kèm bản ghi và chỉnh sửa ảnh (từ trái sang phải)",
+    "Hình 3.9 – Thư viện mẫu, Hoạt động và Cài đặt (từ trái sang phải)",
+    "Hình 3.10 – Chi tiết mẫu, tùy chỉnh tác vụ và nhập mẫu (từ trái sang phải)",
+    "Hình 3.11 – Hồ sơ, dữ liệu trên máy và tìm kiếm trong Hoạt động",
+    "Hình 3.12 – Widget, cử chỉ/phím tắt và sao lưu/khôi phục (từ trái sang phải)",
+    "Hình 4.1 – Ngữ cảnh hệ thống EveSense theo SRS gốc",
+    "Hình 4.2 – Các khối chức năng và đường đi dữ liệu theo thiết kế SRS",
+    "Hình 4.3 – Các nhóm dữ liệu và quan hệ ở mức khái niệm"
+  ]
+}

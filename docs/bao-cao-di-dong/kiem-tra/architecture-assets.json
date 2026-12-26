@@ -1,0 +1,14 @@
+[
+  {
+    "source": "architecture-diagrams/preview/01-01-so-do-dieu-huong-evesense.png",
+    "media": "arch_01_navigation_map.png",
+    "sha256": "c987655a9bf83f925ee1d00606cd1f41e2de2f8f408ad7dfd763e4bd90cfda46",
+    "bytes": 117052
+  },
+  {
+    "source": "architecture-diagrams/preview/02-02-kien-truc-phan-lop-evesense.png",
+    "media": "arch_02_layered_architecture.png",
+    "sha256": "bac15c50aeb1068e4c38c7b94f002830859125d2acf5f1bd4a8ab64d1bffb422",
+    "bytes": 121233
+  }
+]

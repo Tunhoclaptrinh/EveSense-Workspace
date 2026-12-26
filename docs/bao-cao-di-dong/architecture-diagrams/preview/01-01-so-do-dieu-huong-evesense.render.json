@@ -1,0 +1,599 @@
+{
+  "sourceSha256": "e989cc95ad5fb17861c351854f2a66db3585cfae5e2b2df4c1389f56761d8492",
+  "cells": 38,
+  "bounds": {
+    "x": 12.350000000000001,
+    "y": 18,
+    "width": 1068.5500000000002,
+    "height": 596
+  },
+  "missingShapes": [],
+  "vertices": [
+    {
+      "id": "t1",
+      "x": 30,
+      "y": 18,
+      "width": 900,
+      "height": 32
+    },
+    {
+      "id": "n2",
+      "x": 320,
+      "y": 68,
+      "width": 480,
+      "height": 56
+    },
+    {
+      "id": "n3",
+      "x": 40,
+      "y": 162,
+      "width": 245,
+      "height": 58
+    },
+    {
+      "id": "n5",
+      "x": 305,
+      "y": 162,
+      "width": 245,
+      "height": 58
+    },
+    {
+      "id": "n7",
+      "x": 570,
+      "y": 162,
+      "width": 245,
+      "height": 58
+    },
+    {
+      "id": "n9",
+      "x": 835,
+      "y": 162,
+      "width": 245,
+      "height": 58
+    },
+    {
+      "id": "n11",
+      "x": 40,
+      "y": 265,
+      "width": 245,
+      "height": 76
+    },
+    {
+      "id": "n12",
+      "x": 40,
+      "y": 363,
+      "width": 245,
+      "height": 64
+    },
+    {
+      "id": "n13",
+      "x": 40,
+      "y": 449,
+      "width": 245,
+      "height": 60
+    },
+    {
+      "id": "n17",
+      "x": 305,
+      "y": 265,
+      "width": 245,
+      "height": 68
+    },
+    {
+      "id": "n18",
+      "x": 305,
+      "y": 355,
+      "width": 245,
+      "height": 64
+    },
+    {
+      "id": "n19",
+      "x": 305,
+      "y": 441,
+      "width": 245,
+      "height": 68
+    },
+    {
+      "id": "n23",
+      "x": 570,
+      "y": 265,
+      "width": 245,
+      "height": 76
+    },
+    {
+      "id": "n24",
+      "x": 570,
+      "y": 363,
+      "width": 245,
+      "height": 76
+    },
+    {
+      "id": "n27",
+      "x": 835,
+      "y": 255,
+      "width": 245,
+      "height": 62
+    },
+    {
+      "id": "n28",
+      "x": 835,
+      "y": 329,
+      "width": 245,
+      "height": 48
+    },
+    {
+      "id": "n29",
+      "x": 835,
+      "y": 389,
+      "width": 245,
+      "height": 62
+    },
+    {
+      "id": "n30",
+      "x": 835,
+      "y": 463,
+      "width": 245,
+      "height": 62
+    },
+    {
+      "id": "n35",
+      "x": 40,
+      "y": 548,
+      "width": 1040,
+      "height": 42
+    },
+    {
+      "id": "t36",
+      "x": 40,
+      "y": 594,
+      "width": 1040,
+      "height": 20
+    }
+  ],
+  "edges": [
+    {
+      "id": "e4",
+      "points": [
+        {
+          "x": 377.5999999999997,
+          "y": 124
+        },
+        {
+          "x": 377.6,
+          "y": 143
+        },
+        {
+          "x": 162.5,
+          "y": 143
+        },
+        {
+          "x": 162.5,
+          "y": 162
+        }
+      ]
+    },
+    {
+      "id": "e6",
+      "points": [
+        {
+          "x": 427.5,
+          "y": 124
+        },
+        {
+          "x": 427.5,
+          "y": 162
+        }
+      ]
+    },
+    {
+      "id": "e8",
+      "points": [
+        {
+          "x": 692.5,
+          "y": 124
+        },
+        {
+          "x": 692.5,
+          "y": 162
+        }
+      ]
+    },
+    {
+      "id": "e10",
+      "points": [
+        {
+          "x": 742.3999999999997,
+          "y": 124
+        },
+        {
+          "x": 742.4,
+          "y": 143
+        },
+        {
+          "x": 957.5,
+          "y": 143
+        },
+        {
+          "x": 957.5,
+          "y": 162
+        }
+      ]
+    },
+    {
+      "id": "e14",
+      "points": [
+        {
+          "x": 162.5,
+          "y": 220
+        },
+        {
+          "x": 162.5,
+          "y": 265
+        }
+      ]
+    },
+    {
+      "id": "e15",
+      "points": [
+        {
+          "x": 162.5,
+          "y": 341
+        },
+        {
+          "x": 162.5,
+          "y": 363
+        }
+      ]
+    },
+    {
+      "id": "e16",
+      "points": [
+        {
+          "x": 40,
+          "y": 479
+        },
+        {
+          "x": 20,
+          "y": 479
+        },
+        {
+          "x": 20,
+          "y": 191
+        },
+        {
+          "x": 40,
+          "y": 191.00000000000003
+        }
+      ]
+    },
+    {
+      "id": "e20",
+      "points": [
+        {
+          "x": 427.5,
+          "y": 220
+        },
+        {
+          "x": 427.5,
+          "y": 265
+        }
+      ]
+    },
+    {
+      "id": "e21",
+      "points": [
+        {
+          "x": 427.5,
+          "y": 333
+        },
+        {
+          "x": 427.5,
+          "y": 355
+        }
+      ]
+    },
+    {
+      "id": "e22",
+      "points": [
+        {
+          "x": 427.5,
+          "y": 419
+        },
+        {
+          "x": 427.5,
+          "y": 441
+        }
+      ]
+    },
+    {
+      "id": "e25",
+      "points": [
+        {
+          "x": 692.5,
+          "y": 220
+        },
+        {
+          "x": 692.5,
+          "y": 265
+        }
+      ]
+    },
+    {
+      "id": "e26",
+      "points": [
+        {
+          "x": 692.5,
+          "y": 341
+        },
+        {
+          "x": 692.5,
+          "y": 363
+        }
+      ]
+    },
+    {
+      "id": "e31",
+      "points": [
+        {
+          "x": 957.5,
+          "y": 220
+        },
+        {
+          "x": 957.5,
+          "y": 255
+        }
+      ]
+    },
+    {
+      "id": "e32",
+      "points": [
+        {
+          "x": 957.5,
+          "y": 317
+        },
+        {
+          "x": 957.5,
+          "y": 329
+        }
+      ]
+    },
+    {
+      "id": "e33",
+      "points": [
+        {
+          "x": 957.5,
+          "y": 377
+        },
+        {
+          "x": 957.5,
+          "y": 389
+        }
+      ]
+    },
+    {
+      "id": "e34",
+      "points": [
+        {
+          "x": 957.5,
+          "y": 451
+        },
+        {
+          "x": 957.5,
+          "y": 463
+        }
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "id": "t1",
+      "text": "Sơ đồ điều hướng ứng dụng EveSense (từ AppNavigator & MainTabs)",
+      "x": 32,
+      "y": 22,
+      "width": 666,
+      "height": 24
+    },
+    {
+      "id": "n2",
+      "text": "MainTabs (Thanh tab nổi – AppBottomNav)\nMở mặc định tại tab Ghi nhận",
+      "x": 435.5,
+      "y": 80.5,
+      "width": 249,
+      "height": 31
+    },
+    {
+      "id": "n3",
+      "text": "1. Ghi nhận\nEveSenseHome",
+      "x": 115.5,
+      "y": 175.5,
+      "width": 94,
+      "height": 31
+    },
+    {
+      "id": "n5",
+      "text": "2. Hoạt động\nActivity",
+      "x": 390.5,
+      "y": 175.5,
+      "width": 74,
+      "height": 31
+    },
+    {
+      "id": "n7",
+      "text": "3. Thư viện mẫu\nTemplateLibrary",
+      "x": 645.5,
+      "y": 175.5,
+      "width": 94,
+      "height": 31
+    },
+    {
+      "id": "n9",
+      "text": "4. Cài đặt\nEveSenseSettings",
+      "x": 904.5,
+      "y": 175.5,
+      "width": 106,
+      "height": 31
+    },
+    {
+      "id": "n11",
+      "text": "Bảng trượt trò chuyện\nMultimodalDialogueSheet\nChữ, ảnh, ghi âm, sửa ảnh",
+      "x": 96.5,
+      "y": 283,
+      "width": 132,
+      "height": 40
+    },
+    {
+      "id": "n12",
+      "text": "Bộ chọn luồng & Xem lại\nGợi ý tác vụ, hỏi lại, chọn cách gửi",
+      "x": 78,
+      "y": 382,
+      "width": 169,
+      "height": 26
+    },
+    {
+      "id": "n13",
+      "text": "Cửa vào nhanh\nWidget · Chia sẻ · Giọng nói / Lắc máy",
+      "x": 68.5,
+      "y": 466,
+      "width": 188,
+      "height": 26
+    },
+    {
+      "id": "n17",
+      "text": "Lần gửi & Hàng đợi\nChờ gửi lại, Chờ xác nhận, Lịch sử",
+      "x": 341.5,
+      "y": 286,
+      "width": 172,
+      "height": 26
+    },
+    {
+      "id": "n18",
+      "text": "Hồ sơ & Trên máy\nBản nháp, tệp đã lưu, tìm kiếm",
+      "x": 352.5,
+      "y": 374,
+      "width": 150,
+      "height": 26
+    },
+    {
+      "id": "n19",
+      "text": "Trả lời hỏi lại (HITL)\nBảng chọn phương án & gửi bổ sung",
+      "x": 336.5,
+      "y": 462,
+      "width": 182,
+      "height": 26
+    },
+    {
+      "id": "n23",
+      "text": "Chi tiết mẫu\nTemplateDetails\nMô tả, trường dữ liệu, đích gửi",
+      "x": 617.5,
+      "y": 283,
+      "width": 150,
+      "height": 40
+    },
+    {
+      "id": "n24",
+      "text": "Tạo / Sửa tác vụ nhanh\nQuickTaskEditor\nBiểu tượng, tên, đích, nhập mẫu",
+      "x": 613.5,
+      "y": 381,
+      "width": 158,
+      "height": 40
+    },
+    {
+      "id": "n27",
+      "text": "Giao diện của tôi\nAppearanceSettings\nMàu, chủ đề, sáng/tối, bề mặt",
+      "x": 885,
+      "y": 266,
+      "width": 145,
+      "height": 40
+    },
+    {
+      "id": "n28",
+      "text": "Cử chỉ & Giọng nói\nGestureVoiceSettings",
+      "x": 904.5,
+      "y": 340,
+      "width": 106,
+      "height": 26
+    },
+    {
+      "id": "n29",
+      "text": "Cài đặt nâng cao\nAdvancedSettings\nKết nối, AI, sao lưu/khôi phục",
+      "x": 886,
+      "y": 400,
+      "width": 143,
+      "height": 40
+    },
+    {
+      "id": "n30",
+      "text": "Tài khoản & Gateway\nGoogleAccount · GatewayAuth\nGatewayDeviceAdmin",
+      "x": 882.5,
+      "y": 474,
+      "width": 150,
+      "height": 40
+    },
+    {
+      "id": "n35",
+      "text": "Công cụ phát triển (chỉ bật ở chế độ __DEV__):  Splash  ·  Home  ·  Details (StorybookShowcase & Theme Studio)  ·  LayoutLab  ·  Auth  ·  SecuritySettings",
+      "x": 198.5,
+      "y": 562.5,
+      "width": 723,
+      "height": 13
+    },
+    {
+      "id": "t36",
+      "text": "Nét liền: luồng điều hướng chính giữa tab và màn hình ngăn xếp/bảng trượt  ·  Nét đứt: lối vào ngoài ứng dụng và màn công cụ phát triển.",
+      "x": 42,
+      "y": 598,
+      "width": 606,
+      "height": 12
+    }
+  ],
+  "pageIndex": 1,
+  "pageId": "nav-map",
+  "pageName": "01 So do dieu huong EveSense",
+  "tool": {
+    "version": "0.1.0",
+    "sha256": "2883ae24c94ecf134ec8176e15cd697e48d4573b766039310e8bcc557c76606f",
+    "files": 6
+  },
+  "drawioCommit": "17b367b91dbab91804f852645788d7ffb46dcb79",
+  "viewerSha256": "15777571ef7c042b2a4a6c6d29052f416fbaaaae5dcf868521c4a3a75f2147d8",
+  "textMode": "plain",
+  "flattenedLabels": [
+    "t1",
+    "n2",
+    "n3",
+    "e4",
+    "n5",
+    "e6",
+    "n7",
+    "e8",
+    "n9",
+    "e10",
+    "n11",
+    "n12",
+    "n13",
+    "e14",
+    "e15",
+    "e16",
+    "n17",
+    "n18",
+    "n19",
+    "e20",
+    "e21",
+    "e22",
+    "n23",
+    "n24",
+    "e25",
+    "e26",
+    "n27",
+    "n28",
+    "n29",
+    "n30",
+    "e31",
+    "e32",
+    "e33",
+    "e34",
+    "n35",
+    "t36"
+  ],
+  "svgSha256": "4932ea508db38ed88748b6bb6b6124dc32a4330a21fa5ffe4972b24effa3b75d"
+}
