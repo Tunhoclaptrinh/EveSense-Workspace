@@ -671,3 +671,17 @@ ui-archive-refinement-2026-11-05;31suites/324tests and workspace17 pass.
 ## Form trường động — 11/12/2026
 
 Cấu hình form cục bộ của màn chat được sinh bằng `python3 -B scripts/gen_capture_fields.py` từ bảng schema workflow hiện có; chạy `--check` sau khi sửa bảng nguồn. Gateway chỉ chuyển tiếp các trường khai báo có giới hạn. Hợp đồng và kiểm chứng: `app/docs/eveSense/DYNAMIC_CAPTURE_FIELDS_2026-12-11.md`. Không cần sửa Core mobile hay triển khai workflow tự động.
+
+
+## Interaction workflow contracts — 2026-12-25
+
+The three Make adapters in server/deploy/make/workflows/11–13 use the shared Apps Script in server/deploy/make/interactions. Generate adapters/manifests with scripts/gen_make_interactions.py, then sync the existing catalog snapshots. Keep readiness setup_required until account/device UAT. Pings never call AI or write; completed replies echo eventId and use aiReply. Sheets values, fingerprint and acknowledgement share one locked row write so a lost response can retry without a second append. Explicit fields override text guesses; invalid explicit values ask for review. Conversation only answers text and never claims external actions. Preserve mobile Core/Base, manual confirmation and foreground mic/shake/TTS boundaries; shake-created captures still need the correct destination selected.
+
+
+## Chốt học phần và nhánh base — 26/12/2026
+
+Chủ dự án chọn giữ bản EveSense đầy đủ trên main và thêm nhánh base của App-CrossPlatform để tái sử dụng. Base lấy component hiện tại, tách domain sản phẩm khỏi shell/store/navigation và chia theme thành core dùng chung cùng hai preset: default (light/Apple Glass/Aurora theo tag archive/base/pre-evesense) và evesense (dark/Liquid/minimal). Hai preset dùng một store và cùng component, không sao chép UI theo theme. Xem hướng dẫn ở nhánh base; sửa shared code thành commit có phạm vi riêng trước khi đưa sang sản phẩm.
+
+Bản chốt đồng bộ 36 workflow, gồm ba interaction workflow setup_required. Nguồn generator form được cập nhật để giữ metadata family/money/routerFields đã có ở app; 30 form nghiệp vụ và hai định nghĩa chỉ phục vụ router. Fixture setup giữ rõ ngoại lệ .env.local.example để không phụ thuộc ignore toàn cục của từng máy. Kiểm thử app bổ sung xác nhận ba workflow mới và vẫn giữ readiness chưa nghiệm thu.
+
+Tài liệu cá nhân, cấu hình, bản sao và xưởng BA local được bảo toàn riêng; không đưa vào commit/push. Dọn local chỉ thực hiện sau khi kiểm tra bản GitHub và bộ khôi phục.

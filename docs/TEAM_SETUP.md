@@ -1,5 +1,8 @@
 # EveSense: repo workspace và thiết lập cho team
 
+> Cập nhật 26/12/2026: workspace/Gateway giữ main; repo app thêm nhánh base theo phê duyệt chủ dự án. main giữ EveSense đầy đủ, base là nền tái sử dụng. Xem docs/BASE_BRANCH_2026-12-26.md.
+
+
 > Từ 10/12/2026 mỗi repo chỉ còn một nhánh `main` (workspace, app, server). Các đoạn nhắc `feat/ba-user`, `feat/ba-master` hoặc `feat/evesense` là lịch sử; nhánh cũ còn trên tag `archive/*`. BA-Exam vẫn chỉ giữ local, không push.
 
 Cập nhật 04/11/2026. Hai repo đã được chủ tài khoản tạo: [EveSense-Workspace](https://github.com/Tunhoclaptrinh/EveSense-Workspace) và [EveSense-Gateway](https://github.com/Tunhoclaptrinh/EveSense-Gateway). Repo mobile [App-CrossPlatform](https://github.com/Tunhoclaptrinh/App-CrossPlatform/tree/feat/evesense) giữ nguyên lịch sử và nhánh `feat/evesense`. Git remotes dùng SSH; `.gitmodules` trỏ về đúng repo con.

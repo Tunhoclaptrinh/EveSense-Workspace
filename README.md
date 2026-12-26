@@ -62,6 +62,7 @@ Trước khi sửa repo con, chuyển khỏi detached HEAD sang nhánh của mì
 
 ## Tài liệu
 
+- [Giao việc hai thành viên: hoàn thiện UI và kiểm thử (20/12/2026)](docs/prompts/round7/README.md)
 - [Thiết lập repo GitHub và onboarding team](docs/TEAM_SETUP.md)
 - [Hướng dẫn mobile](app/README.md), [bàn giao hiện tại](app/HANDOVER_CONTEXT.md)
 - [Gateway](server/README.md), [Make blueprints](server/deploy/make/)
@@ -166,3 +167,19 @@ workspace17tests pass. [Báo cáo và ảnh Android](app/docs/eveSense/ho-so-du-
 
 ### Trường động trong chat (11/12/2026)
 App có form cho 30 mẫu và nhận thêm trường có cấu trúc từ workflow; Gateway chuyển tiếp schema/giá trị đã lọc. Sinh/kiểm tra form bằng `python3 -B scripts/gen_capture_fields.py [--check]`. Xem [hợp đồng và kiểm chứng](app/docs/eveSense/DYNAMIC_CAPTURE_FIELDS_2026-12-11.md).
+
+
+## Ba workflow cho lắc máy, đàm thoại và loa — 25/12/2026
+
+Đã thêm `shake-memory`, `voice-conversation`, `speaker-expense`: ba blueprint Make và Apps Script dùng chung, phản hồi đúng eventId/aiReply, form hỏi lại và chống ghi trùng trong cùng một dòng Sheets. Kho workflow Gateway/mobile được sinh đồng bộ; trạng thái vẫn setup_required tới khi cấu hình và UAT. Không sửa Core mobile, store, native hoặc dependencies.
+
+[Hướng dẫn cài và gắn tính năng](server/deploy/make/interactions/README.md). Sinh/kiểm tra bằng `python3 -B scripts/gen_make_interactions.py [--check]`, rồi `pnpm run workflows:sync` / `workflows:check`.
+
+
+## Chốt học phần và nhánh base — 26/12/2026
+
+Chủ dự án chọn giữ bản EveSense đầy đủ trên main và thêm nhánh base của App-CrossPlatform để tái sử dụng. Base lấy component hiện tại, tách domain sản phẩm khỏi shell/store/navigation và chia theme thành core dùng chung cùng hai preset: default (light/Apple Glass/Aurora theo tag archive/base/pre-evesense) và evesense (dark/Liquid/minimal). Hai preset dùng một store và cùng component, không sao chép UI theo theme. Xem hướng dẫn ở nhánh base; sửa shared code thành commit có phạm vi riêng trước khi đưa sang sản phẩm.
+
+Bản chốt đồng bộ 36 workflow, gồm ba interaction workflow setup_required. Nguồn generator form được cập nhật để giữ metadata family/money/routerFields đã có ở app; 30 form nghiệp vụ và hai định nghĩa chỉ phục vụ router. Fixture setup giữ rõ ngoại lệ .env.local.example để không phụ thuộc ignore toàn cục của từng máy. Kiểm thử app bổ sung xác nhận ba workflow mới và vẫn giữ readiness chưa nghiệm thu.
+
+Tài liệu cá nhân, cấu hình, bản sao và xưởng BA local được bảo toàn riêng; không đưa vào commit/push. Dọn local chỉ thực hiện sau khi kiểm tra bản GitHub và bộ khôi phục.

@@ -25,7 +25,7 @@ function fixture(t, names = ['app', 'server']) {
     git(child, 'add', 'README.md'); git(child, '-c', 'commit.gpgsign=false', 'commit', '-m', 'fixture');
     git(parent, 'submodule', 'add', child, name);
   }
-  fs.writeFileSync(path.join(parent, '.gitignore'), '.env.local\n');
+  fs.writeFileSync(path.join(parent, '.gitignore'), '.env.local\n!.env.local.example\n');
   fs.writeFileSync(path.join(parent, '.env.local.example'), 'EVESENSE_HOST_AUDIO=0\n');
   git(parent, 'add', '.'); git(parent, '-c', 'commit.gpgsign=false', 'commit', '-m', 'workspace');
   const clone = path.join(temp, 'clone'); git(temp, 'clone', parent, clone);

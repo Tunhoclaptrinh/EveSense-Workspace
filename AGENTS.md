@@ -50,3 +50,8 @@ BA-Exam at workshops/BA-Exam is the actual full local factory; read its AGENTS.m
 ## Branches and publishing (since 2026-12-10)
 
 Each repository (workspace, app, server) keeps a single `main` branch; this supersedes the earlier two-BA-branch and push-only-`feat/ba-user` policy. Work on short-lived feature branches and merge back into `main`. Earlier branches are kept as `archive/*` tags. BA-Exam and its eval kit stay local and are never pushed; the eval kit is stage-0 planning only: no model/network execution, production actions, fake scores or signoff. Keep original private changes out of commits.
+
+
+## Approved base extraction — 26/12/2026
+
+The owner explicitly approved Plan B: app/main retains full EveSense and app/base is a reusable starter. Workspace/server keep main. Base shares current common components and separates original pre-EveSense default and EveSense appearance presets; keep a single store. This is the authorized exception to the earlier one-branch app policy. Preserve private BA factories/credentials and publish child commits before parent gitlinks. Local cleanup ends with LUU_LAI only, after remote and recovery verification.

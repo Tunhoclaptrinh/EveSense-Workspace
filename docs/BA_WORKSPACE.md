@@ -1,5 +1,8 @@
 # BA user và BA master: đúng xưởng, đúng sản phẩm
 
+> Cập nhật 26/12/2026: workspace/Gateway giữ main; repo app thêm nhánh base theo phê duyệt chủ dự án. main giữ EveSense đầy đủ, base là nền tái sử dụng. Xem docs/BASE_BRANCH_2026-12-26.md.
+
+
 > Từ 10/12/2026 mỗi repo chỉ còn một nhánh `main` (workspace, app, server). Các đoạn nhắc `feat/ba-user`, `feat/ba-master` hoặc `feat/evesense` là lịch sử; nhánh cũ còn trên tag `archive/*`. BA-Exam vẫn chỉ giữ local, không push.
 
 Nhánh `main` của EveSense giữ nền hiện có. Hai nhánh BA dùng app/server cùng gitlinks; không sửa Core mobile.
